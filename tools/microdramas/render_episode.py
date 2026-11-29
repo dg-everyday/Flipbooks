@@ -475,7 +475,7 @@ def title_image(title, sub):
     size = 190
     big = font("TrajanPro-Bold.otf", size)
     scratch = ImageDraw.Draw(Image.new("L", (1, 1)))
-    while scratch.textlength(title, font=big) > W - 140:
+    while scratch.textlength(title, font=big) > CAPTION_WIDTH:     # text_block wraps at this width
         size -= 6
         big = font("TrajanPro-Bold.otf", size)
     return text_block([(title, big, (255, 250, 240), 6, 26),

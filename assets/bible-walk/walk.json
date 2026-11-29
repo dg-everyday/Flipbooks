@@ -5498,6 +5498,527 @@
     "6:23"
    ]
   },
+  "deuteronomy-00": {
+   "title": "Meet the Book of Deuteronomy",
+   "label": "Meet Deuteronomy",
+   "book": "Deuteronomy",
+   "chapter": null,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-00.webm?v=2453",
+   "seconds": 245.3,
+   "question": "Moses spent his last days reminding the people what God had done, and pleading with them to love him. If you could say one last thing to the people you love most about God, what would it be?",
+   "keys": []
+  },
+  "deuteronomy-01": {
+   "title": "As a Man Doth Bear His Son",
+   "label": "Deuteronomy 1",
+   "book": "Deuteronomy",
+   "chapter": 1,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-01.webm?v=4545",
+   "seconds": 454.5,
+   "question": "Moses said God carried his people through the wilderness as a father carries his son. When have you felt carried by God, through a time when you could not walk on your own?",
+   "keys": [
+    "1:21",
+    "1:30",
+    "1:31"
+   ]
+  },
+  "deuteronomy-02": {
+   "title": "Thou Hast Lacked Nothing",
+   "label": "Deuteronomy 2",
+   "book": "Deuteronomy",
+   "chapter": 2,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-02.webm?v=3943",
+   "seconds": 394.3,
+   "question": "Moses said, 'these forty years the LORD thy God hath been with thee; thou hast lacked nothing.' Looking back over your own life, how has God provided for you, even in wilderness times?",
+   "keys": [
+    "2:3",
+    "2:5",
+    "2:7"
+   ]
+  },
+  "deuteronomy-03": {
+   "title": "Let It Suffice Thee",
+   "label": "Deuteronomy 3",
+   "book": "Deuteronomy",
+   "chapter": 3,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-03.webm?v=4082",
+   "seconds": 408.2,
+   "question": "God told Moses, let it suffice thee, and then gave him the task of encouraging Joshua. How can we respond well when God says no to something we long for?",
+   "keys": [
+    "3:22",
+    "3:24",
+    "3:28"
+   ]
+  },
+  "deuteronomy-04": {
+   "title": "If Thou Seek Him with All Thy Heart",
+   "label": "Deuteronomy 4",
+   "book": "Deuteronomy",
+   "chapter": 4,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-04.webm?v=4568",
+   "seconds": 456.8,
+   "question": "Moses promised that if the people sought God with all their heart, even from far away, they would find him. What does it look like for you to seek God with all your heart?",
+   "keys": [
+    "4:9",
+    "4:29",
+    "4:39"
+   ]
+  },
+  "deuteronomy-05": {
+   "title": "O That There Were Such an Heart in Them",
+   "label": "Deuteronomy 5",
+   "book": "Deuteronomy",
+   "chapter": 5,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-05.webm?v=4320",
+   "seconds": 432.0,
+   "question": "God said, O that there were such an heart in them. Why do you think God cares so much about our hearts, and not just our actions?",
+   "keys": [
+    "5:3",
+    "5:6",
+    "5:29"
+   ]
+  },
+  "deuteronomy-06": {
+   "title": "Hear, O Israel: The LORD Our God Is One LORD",
+   "label": "Deuteronomy 6",
+   "book": "Deuteronomy",
+   "chapter": 6,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-06.webm?v=4278",
+   "seconds": 427.8,
+   "question": "Moses said God’s words should fill everyday life, at home, on the road, when you lie down and when you rise up. What would it look like to bring God into the ordinary moments of your day?",
+   "keys": [
+    "6:4",
+    "6:5",
+    "6:7"
+   ]
+  },
+  "deuteronomy-07": {
+   "title": "Because the LORD Loved You",
+   "label": "Deuteronomy 7",
+   "book": "Deuteronomy",
+   "chapter": 7,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-07.webm?v=4185",
+   "seconds": 418.5,
+   "question": "Moses said God chose Israel not because they were great, but simply because he loved them. How does it change you to know that God’s love for you does not depend on how impressive you are?",
+   "keys": [
+    "7:6",
+    "7:7",
+    "7:9"
+   ]
+  },
+  "deuteronomy-08": {
+   "title": "Man Doth Not Live by Bread Only",
+   "label": "Deuteronomy 8",
+   "book": "Deuteronomy",
+   "chapter": 8,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-08.webm?v=4310",
+   "seconds": 431.0,
+   "question": "Moses warned that plenty could be more dangerous than hunger, because it can make us forget God. Why do you think comfort and success can draw people away from God?",
+   "keys": [
+    "8:2",
+    "8:3",
+    "8:18"
+   ]
+  },
+  "deuteronomy-09": {
+   "title": "Not for Thy Righteousness",
+   "label": "Deuteronomy 9",
+   "book": "Deuteronomy",
+   "chapter": 9,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-09.webm?v=4406",
+   "seconds": 440.6,
+   "question": "Moses said, not for thy righteousness. Why is it so important to remember that God’s blessings are a gift, not a reward for being good?",
+   "keys": [
+    "9:5",
+    "9:6",
+    "9:29"
+   ]
+  },
+  "deuteronomy-10": {
+   "title": "What Doth the LORD Thy God Require of Thee?",
+   "label": "Deuteronomy 10",
+   "book": "Deuteronomy",
+   "chapter": 10,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-10.webm?v=4230",
+   "seconds": 423.0,
+   "question": "Moses asked, what doth the LORD thy God require of thee? How would you answer that question in your own words?",
+   "keys": [
+    "10:12",
+    "10:18",
+    "10:19"
+   ]
+  },
+  "deuteronomy-11": {
+   "title": "A Land Which the LORD Thy God Careth For",
+   "label": "Deuteronomy 11",
+   "book": "Deuteronomy",
+   "chapter": 11,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-11.webm?v=4232",
+   "seconds": 423.2,
+   "question": "In Egypt, the farmers controlled the water, but in the promised land they depended on rain from God. Why do you think God wanted his people to depend on him like this?",
+   "keys": [
+    "11:12",
+    "11:18",
+    "11:26"
+   ]
+  },
+  "deuteronomy-12": {
+   "title": "Ye Shall Rejoice Before the LORD Your God",
+   "label": "Deuteronomy 12",
+   "book": "Deuteronomy",
+   "chapter": 12,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-12.webm?v=4078",
+   "seconds": 407.8,
+   "question": "Moses told the people to rejoice before the LORD, with their whole households. What helps you to worship God with joy, and not just out of duty?",
+   "keys": [
+    "12:7",
+    "12:8",
+    "12:32"
+   ]
+  },
+  "deuteronomy-13": {
+   "title": "Ye Shall Serve Him, and Cleave unto Him",
+   "label": "Deuteronomy 13",
+   "book": "Deuteronomy",
+   "chapter": 13,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-13.webm?v=4167",
+   "seconds": 416.7,
+   "question": "Moses said that even a miracle was not proof that someone came from God. How can we test whether a teaching or voice is leading us toward God or away from him?",
+   "keys": [
+    "13:3",
+    "13:4",
+    "13:18"
+   ]
+  },
+  "deuteronomy-14": {
+   "title": "Ye Are the Children of the LORD Your God",
+   "label": "Deuteronomy 14",
+   "book": "Deuteronomy",
+   "chapter": 14,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-14.webm?v=3951",
+   "seconds": 395.1,
+   "question": "God built care for the poor into Israel’s tithe, so that the stranger, the fatherless and the widow would eat and be satisfied. How could you build generosity into the rhythm of your own life?",
+   "keys": [
+    "14:1",
+    "14:2",
+    "14:29"
+   ]
+  },
+  "deuteronomy-15": {
+   "title": "Thou Shalt Open Thine Hand Wide",
+   "label": "Deuteronomy 15",
+   "book": "Deuteronomy",
+   "chapter": 15,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-15.webm?v=3975",
+   "seconds": 397.5,
+   "question": "God told his people to give without a grudging heart, remembering that they had once been slaves. How does remembering what God has done for you change the way you give?",
+   "keys": [
+    "15:10",
+    "15:11",
+    "15:15"
+   ]
+  },
+  "deuteronomy-16": {
+   "title": "That Which Is Altogether Just Shalt Thou Follow",
+   "label": "Deuteronomy 16",
+   "book": "Deuteronomy",
+   "chapter": 16,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-16.webm?v=3958",
+   "seconds": 395.8,
+   "question": "Israel’s feasts included the servant, the stranger, the fatherless and the widow. Who might God want you to include at your table?",
+   "keys": [
+    "16:11",
+    "16:17",
+    "16:20"
+   ]
+  },
+  "deuteronomy-17": {
+   "title": "He Shall Read Therein All the Days of His Life",
+   "label": "Deuteronomy 17",
+   "book": "Deuteronomy",
+   "chapter": 17,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-17.webm?v=4139",
+   "seconds": 413.9,
+   "question": "The king was to read God’s law every day, so that his heart would not be lifted up above his brothers. How does reading God’s word help to keep us humble?",
+   "keys": [
+    "17:18",
+    "17:19",
+    "17:20"
+   ]
+  },
+  "deuteronomy-18": {
+   "title": "A Prophet Like unto Me",
+   "label": "Deuteronomy 18",
+   "book": "Deuteronomy",
+   "chapter": 18,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-18.webm?v=4133",
+   "seconds": 413.3,
+   "question": "God told his people not to seek the future through fortune tellers, but promised to speak through a Prophet. Why do you think God wants us to listen to him, rather than seeking guidance anywhere else?",
+   "keys": [
+    "18:13",
+    "18:15",
+    "18:18"
+   ]
+  },
+  "deuteronomy-19": {
+   "title": "At the Mouth of Two Witnesses",
+   "label": "Deuteronomy 19",
+   "book": "Deuteronomy",
+   "chapter": 19,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-19.webm?v=3777",
+   "seconds": 377.7,
+   "question": "God required two or three witnesses before anyone could be condemned. Why do you think it is so important to be careful before believing something bad about someone?",
+   "keys": [
+    "19:10",
+    "19:14",
+    "19:15"
+   ]
+  },
+  "deuteronomy-20": {
+   "title": "For the LORD Your God Is He That Goeth with You",
+   "label": "Deuteronomy 20",
+   "book": "Deuteronomy",
+   "chapter": 20,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-20.webm?v=4015",
+   "seconds": 401.5,
+   "question": "Before every battle, the priest said, let not your hearts faint, for the LORD goes with you. What would change if you faced your own battles believing that God goes with you?",
+   "keys": [
+    "20:1",
+    "20:4",
+    "20:10"
+   ]
+  },
+  "deuteronomy-21": {
+   "title": "He That Is Hanged Is Accursed of God",
+   "label": "Deuteronomy 21",
+   "book": "Deuteronomy",
+   "chapter": 21,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-21.webm?v=3976",
+   "seconds": 397.6,
+   "question": "Paul said that Christ became a curse for us, when he hung on the tree. What does it mean to you that Jesus took the curse you deserved?",
+   "keys": [
+    "21:8",
+    "21:17",
+    "21:23"
+   ]
+  },
+  "deuteronomy-22": {
+   "title": "Thou Shalt Not Hide Thyself",
+   "label": "Deuteronomy 22",
+   "book": "Deuteronomy",
+   "chapter": 22,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-22.webm?v=3925",
+   "seconds": 392.5,
+   "question": "God said, thou shalt not hide thyself, when you see your neighbour’s lost sheep. Why do you think it is so easy to look away from other people’s troubles?",
+   "keys": [
+    "22:1",
+    "22:7",
+    "22:8"
+   ]
+  },
+  "deuteronomy-23": {
+   "title": "The LORD Thy God Walketh in the Midst of Thy Camp",
+   "label": "Deuteronomy 23",
+   "book": "Deuteronomy",
+   "chapter": 23,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-23.webm?v=3884",
+   "seconds": 388.4,
+   "question": "God told his people to give refuge to a runaway servant, and let him live where he chose. What does this teach you about how God wants us to treat people who are fleeing hardship?",
+   "keys": [
+    "23:5",
+    "23:14",
+    "23:16"
+   ]
+  },
+  "deuteronomy-24": {
+   "title": "It Shall Be for the Stranger, for the Fatherless, and for the Widow",
+   "label": "Deuteronomy 24",
+   "book": "Deuteronomy",
+   "chapter": 24,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-24.webm?v=4242",
+   "seconds": 424.2,
+   "question": "God told farmers to leave the forgotten sheaf and the last fruit for the stranger, the fatherless and the widow. What could leaving something for others look like in your life?",
+   "keys": [
+    "24:5",
+    "24:15",
+    "24:19"
+   ]
+  },
+  "deuteronomy-25": {
+   "title": "Thou Shalt Not Muzzle the Ox When He Treadeth Out the Corn",
+   "label": "Deuteronomy 25",
+   "book": "Deuteronomy",
+   "chapter": 25,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-25.webm?v=3925",
+   "seconds": 392.5,
+   "question": "Amalek attacked the feeble at the back, who were faint and weary. How can you look out for those who are struggling and falling behind?",
+   "keys": [
+    "25:4",
+    "25:15",
+    "25:18"
+   ]
+  },
+  "deuteronomy-26": {
+   "title": "A Syrian Ready to Perish Was My Father",
+   "label": "Deuteronomy 26",
+   "book": "Deuteronomy",
+   "chapter": 26,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-26.webm?v=4229",
+   "seconds": 422.9,
+   "question": "Every year, the farmer retold the story of God’s rescue as he brought his firstfruits. What is the story of how God has rescued and blessed you, that you could tell?",
+   "keys": [
+    "26:5",
+    "26:7",
+    "26:18"
+   ]
+  },
+  "deuteronomy-27": {
+   "title": "And All the People Shall Say, Amen",
+   "label": "Deuteronomy 27",
+   "book": "Deuteronomy",
+   "chapter": 27,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-27.webm?v=4030",
+   "seconds": 403.0,
+   "question": "Many of the curses in this chapter were about secret sins that no court would ever discover. Why do you think God cares so much about what we do when no one is watching?",
+   "keys": [
+    "27:8",
+    "27:18",
+    "27:19"
+   ]
+  },
+  "deuteronomy-28": {
+   "title": "Blessed Shalt Thou Be When Thou Comest In",
+   "label": "Deuteronomy 28",
+   "book": "Deuteronomy",
+   "chapter": 28,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-28.webm?v=4392",
+   "seconds": 439.2,
+   "question": "Moses said the curses came because the people did not serve God with joyfulness and gladness of heart. Why do you think God cares so much about the joy in our hearts when we serve him?",
+   "keys": [
+    "28:2",
+    "28:6",
+    "28:47"
+   ]
+  },
+  "deuteronomy-29": {
+   "title": "The Secret Things Belong unto the LORD",
+   "label": "Deuteronomy 29",
+   "book": "Deuteronomy",
+   "chapter": 29,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-29.webm?v=4332",
+   "seconds": 433.2,
+   "question": "Moses said the secret things belong to the LORD, but the revealed things belong to us. What is one thing God has made clear in his word, that you can do this week?",
+   "keys": [
+    "29:5",
+    "29:11",
+    "29:29"
+   ]
+  },
+  "deuteronomy-30": {
+   "title": "Therefore Choose Life",
+   "label": "Deuteronomy 30",
+   "book": "Deuteronomy",
+   "chapter": 30,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-30.webm?v=3857",
+   "seconds": 385.7,
+   "question": "Moses said God’s word is not far away, but very near, in your mouth and in your heart. How can you keep God’s word close to you every day?",
+   "keys": [
+    "30:3",
+    "30:14",
+    "30:19"
+   ]
+  },
+  "deuteronomy-31": {
+   "title": "He Will Not Fail Thee, nor Forsake Thee",
+   "label": "Deuteronomy 31",
+   "book": "Deuteronomy",
+   "chapter": 31,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-31.webm?v=4046",
+   "seconds": 404.6,
+   "question": "Moses told Joshua that God would go before him, and be with him. How does it help to know that God is already ahead of you, in whatever you face?",
+   "keys": [
+    "31:6",
+    "31:8",
+    "31:12"
+   ]
+  },
+  "deuteronomy-32": {
+   "title": "As an Eagle Stirreth Up Her Nest",
+   "label": "Deuteronomy 32",
+   "book": "Deuteronomy",
+   "chapter": 32,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-32.webm?v=4589",
+   "seconds": 458.9,
+   "question": "Moses said God is like an eagle, stirring up her nest, but catching her young on her wings. Has there been a time when God let things become unsettled in your life, but then caught you and carried you?",
+   "keys": [
+    "32:4",
+    "32:10",
+    "32:11"
+   ]
+  },
+  "deuteronomy-33": {
+   "title": "Underneath Are the Everlasting Arms",
+   "label": "Deuteronomy 33",
+   "book": "Deuteronomy",
+   "chapter": 33,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-33.webm?v=4270",
+   "seconds": 427.0,
+   "question": "Moses said, underneath are the everlasting arms. How does that picture help you when you feel like you are falling, or afraid?",
+   "keys": [
+    "33:12",
+    "33:25",
+    "33:27"
+   ]
+  },
+  "deuteronomy-34": {
+   "title": "Whom the LORD Knew Face to Face",
+   "label": "Deuteronomy 34",
+   "book": "Deuteronomy",
+   "chapter": 34,
+   "art": "media:images/symbols/Deuteronomy-symbol.svg",
+   "audio": "media:audio/bible-walk/deuteronomy/deuteronomy-34.webm?v=4397",
+   "seconds": 439.7,
+   "question": "The last words about Moses say that the LORD knew him face to face. What do you think it means to know God as a friend?",
+   "keys": [
+    "34:4",
+    "34:9",
+    "34:10"
+   ]
+  },
   "ephesians-00": {
    "title": "Meet the Letter to the Ephesians",
    "label": "Meet Ephesians",

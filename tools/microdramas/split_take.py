@@ -2,6 +2,10 @@
 
     python tools/microdramas/split_take.py microdramas/01-framed/audio/wav/ep2-s05-09-joseph.wav
     python tools/microdramas/split_take.py <take.wav> --at 4.12,8.30,14.95,17.60
+    python tools/microdramas/split_take.py <drama>/audio/wav/ep01-narration.wav --parts <drama>/audio/tts/ep01-narration.json
+
+With --parts, the text and output names come from a JSON list of {"file", "text"} in reading order
+(the Exodus drama's source/build_tts_text.py writes one per episode) instead of the take's name.
 
 The take's name says which shots it covers and who speaks (ep2-s05-09-joseph = shots 5 to 9,
 Joseph). Its text comes from the episode's script/epN-vo.txt, on the line that starts with the
@@ -20,7 +24,7 @@ head and tail, and prints the cuts with each part's speaking rate: a part far fa
 than the others means a cut landed in the wrong pause. Then listen, and if needed pass the cut
 times yourself with --at (seconds into the take). The take itself is left as it is.
 """
-import os, re, subprocess, sys, wave
+import json, os, re, subprocess, sys, wave
 
 import numpy as np
 
@@ -277,7 +281,15 @@ def trim(samples, sr, a, b):
 def main():
     take = sys.argv[1]
     samples, sr = load(take)
-    ep, role, shots, parts = text_parts(take)
+    if "--parts" in sys.argv:
+        # a JSON list of {"file": output name, "text": what was read}, in reading order
+        spec = json.load(open(sys.argv[sys.argv.index("--parts") + 1], encoding="utf-8"))
+        parts = [p["text"] for p in spec]
+        names = [p["file"] for p in spec]
+        shots = [os.path.splitext(n)[0].split("-s")[-1] for n in names]
+    else:
+        ep, role, shots, parts = text_parts(take)
+        names = [f"ep{ep}-s{shot}-{role}.wav" for shot in shots]
     runs, start, end = pauses(samples, sr)
     runs = merge_blips(runs)
     if "--at" in sys.argv:
@@ -302,9 +314,9 @@ def main():
     bounds = [0.0] + cuts + [len(samples) / sr]
     folder = os.path.dirname(os.path.abspath(take))
     print(f"take: {len(samples) / sr:.2f} s, speech {start:.2f}-{end:.2f}, {len(runs)} pauses")
-    for shot, text, a, b in zip(shots, parts, bounds, bounds[1:]):
+    for shot, name, text, a, b in zip(shots, names, parts, bounds, bounds[1:]):
         seg = trim(samples, sr, a, b)
-        out = os.path.join(folder, f"ep{ep}-s{shot}-{role}.wav")
+        out = os.path.join(folder, name)
         with wave.open(out, "wb") as w:
             w.setnchannels(1)
             w.setsampwidth(2)

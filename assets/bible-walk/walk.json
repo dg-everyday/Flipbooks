@@ -2771,6 +2771,101 @@
      "label": "Deuteronomy 34"
     }
    ]
+  },
+  {
+   "id": "galatians",
+   "title": "Galatians",
+   "subtitle": "Stand Fast in the Liberty",
+   "about": "Paul’s urgent letter about grace: we are made right with God by faith in Christ, not by keeping the law. Christ has set us free, and his Spirit grows fruit in us: love, joy, peace.",
+   "cover": "media:images/symbols/Galatians-symbol.svg",
+   "episodes": [
+    {
+     "id": "galatians-00",
+     "label": "Meet Galatians"
+    },
+    {
+     "id": "galatians-01",
+     "label": "Galatians 1"
+    },
+    {
+     "id": "galatians-02",
+     "label": "Galatians 2"
+    },
+    {
+     "id": "galatians-03",
+     "label": "Galatians 3"
+    },
+    {
+     "id": "galatians-04",
+     "label": "Galatians 4"
+    },
+    {
+     "id": "galatians-05",
+     "label": "Galatians 5"
+    },
+    {
+     "id": "galatians-06",
+     "label": "Galatians 6"
+    }
+   ]
+  },
+  {
+   "id": "1thessalonians",
+   "title": "1 Thessalonians",
+   "subtitle": "So Shall We Ever Be with the Lord",
+   "about": "Paul writes to a young church that has suffered for its faith: thank God for you, keep growing in love, do not grieve without hope, for the Lord himself will come. Rejoice evermore, pray without ceasing, in every thing give thanks.",
+   "cover": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "episodes": [
+    {
+     "id": "1thessalonians-00",
+     "label": "Meet 1 Thessalonians"
+    },
+    {
+     "id": "1thessalonians-01",
+     "label": "1 Thessalonians 1"
+    },
+    {
+     "id": "1thessalonians-02",
+     "label": "1 Thessalonians 2"
+    },
+    {
+     "id": "1thessalonians-03",
+     "label": "1 Thessalonians 3"
+    },
+    {
+     "id": "1thessalonians-04",
+     "label": "1 Thessalonians 4"
+    },
+    {
+     "id": "1thessalonians-05",
+     "label": "1 Thessalonians 5"
+    }
+   ]
+  },
+  {
+   "id": "2thessalonians",
+   "title": "2 Thessalonians",
+   "subtitle": "The Lord Is Faithful",
+   "about": "Paul’s second letter to Thessalonica: your faith is growing, do not be shaken by rumours about the Lord’s coming, keep working while you wait, and be not weary in well doing.",
+   "cover": "media:images/symbols/2%20Thessalonians-symbol.svg",
+   "episodes": [
+    {
+     "id": "2thessalonians-00",
+     "label": "Meet 2 Thessalonians"
+    },
+    {
+     "id": "2thessalonians-01",
+     "label": "2 Thessalonians 1"
+    },
+    {
+     "id": "2thessalonians-02",
+     "label": "2 Thessalonians 2"
+    },
+    {
+     "id": "2thessalonians-03",
+     "label": "2 Thessalonians 3"
+    }
+   ]
   }
  ],
  "episodes": {
@@ -3677,6 +3772,92 @@
     "31:12"
    ]
   },
+  "1thessalonians-00": {
+   "title": "Meet the First Letter to the Thessalonians",
+   "label": "Meet 1 Thessalonians",
+   "book": "1 Thessalonians",
+   "chapter": null,
+   "art": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/1thessalonians/1thessalonians-00.webm?v=2129",
+   "seconds": 212.9,
+   "question": "Paul had to leave the Thessalonians suddenly, and he worried about them. Who is someone you care about, whose faith you could pray for, or check in on, this week?",
+   "keys": []
+  },
+  "1thessalonians-01": {
+   "title": "Ye Turned to God from Idols",
+   "label": "1 Thessalonians 1",
+   "book": "1 Thessalonians",
+   "chapter": 1,
+   "art": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/1thessalonians/1thessalonians-01.webm?v=3870",
+   "seconds": 387.0,
+   "question": "People everywhere were talking about the faith of the Thessalonians. If people talked about your faith, what would you hope they would say?",
+   "keys": [
+    "1:3",
+    "1:9",
+    "1:10"
+   ]
+  },
+  "1thessalonians-02": {
+   "title": "Gentle Among You, Even as a Nurse",
+   "label": "1 Thessalonians 2",
+   "book": "1 Thessalonians",
+   "chapter": 2,
+   "art": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/1thessalonians/1thessalonians-02.webm?v=4275",
+   "seconds": 427.5,
+   "question": "Paul said he shared not only the good news, but his own life, because the believers were dear to him. Who has shared their life with you, and helped you to know God?",
+   "keys": [
+    "2:7",
+    "2:8",
+    "2:13"
+   ]
+  },
+  "1thessalonians-03": {
+   "title": "For Now We Live, If Ye Stand Fast in the Lord",
+   "label": "1 Thessalonians 3",
+   "book": "1 Thessalonians",
+   "chapter": 3,
+   "art": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/1thessalonians/1thessalonians-03.webm?v=3788",
+   "seconds": 378.8,
+   "question": "Paul said, now we live, if ye stand fast in the Lord. Has anyone’s faithfulness ever encouraged you, when you were going through a hard time?",
+   "keys": [
+    "3:8",
+    "3:12",
+    "3:13"
+   ]
+  },
+  "1thessalonians-04": {
+   "title": "So Shall We Ever Be with the Lord",
+   "label": "1 Thessalonians 4",
+   "book": "1 Thessalonians",
+   "chapter": 4,
+   "art": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/1thessalonians/1thessalonians-04.webm?v=4007",
+   "seconds": 400.7,
+   "question": "Paul said we do not grieve like those who have no hope. How does knowing that Jesus rose again give us hope when someone we love dies?",
+   "keys": [
+    "4:11",
+    "4:13",
+    "4:17"
+   ]
+  },
+  "1thessalonians-05": {
+   "title": "In Every Thing Give Thanks",
+   "label": "1 Thessalonians 5",
+   "book": "1 Thessalonians",
+   "chapter": 5,
+   "art": "media:images/symbols/1%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/1thessalonians/1thessalonians-05.webm?v=4299",
+   "seconds": 429.9,
+   "question": "Paul said, in every thing give thanks. What is something hard in your life right now, where you could still find something to thank God for?",
+   "keys": [
+    "5:11",
+    "5:18",
+    "5:24"
+   ]
+  },
   "2kings-00": {
    "title": "Meet the Second Book of Kings",
    "label": "Meet 2 Kings",
@@ -4432,6 +4613,62 @@
     "24:10",
     "24:14",
     "24:24"
+   ]
+  },
+  "2thessalonians-00": {
+   "title": "Meet the Second Letter to the Thessalonians",
+   "label": "Meet 2 Thessalonians",
+   "book": "2 Thessalonians",
+   "chapter": null,
+   "art": "media:images/symbols/2%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/2thessalonians/2thessalonians-00.webm?v=1916",
+   "seconds": 191.6,
+   "question": "Some of the Thessalonians were shaken by a rumour, and some stopped working. Why do you think it matters to keep living faithfully, day by day, while we wait for Jesus?",
+   "keys": []
+  },
+  "2thessalonians-01": {
+   "title": "Your Faith Groweth Exceedingly",
+   "label": "2 Thessalonians 1",
+   "book": "2 Thessalonians",
+   "chapter": 1,
+   "art": "media:images/symbols/2%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/2thessalonians/2thessalonians-01.webm?v=3995",
+   "seconds": 399.5,
+   "question": "The faith of the Thessalonians grew exceedingly, even while they were being persecuted. How can hard times help our faith to grow stronger?",
+   "keys": [
+    "1:3",
+    "1:4",
+    "1:11"
+   ]
+  },
+  "2thessalonians-02": {
+   "title": "Stand Fast",
+   "label": "2 Thessalonians 2",
+   "book": "2 Thessalonians",
+   "chapter": 2,
+   "art": "media:images/symbols/2%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/2thessalonians/2thessalonians-02.webm?v=3898",
+   "seconds": 389.8,
+   "question": "Paul said, be not soon shaken in mind, and stand fast. What helps you to stay steady, when you hear things that worry or confuse you?",
+   "keys": [
+    "2:2",
+    "2:15",
+    "2:16"
+   ]
+  },
+  "2thessalonians-03": {
+   "title": "The Lord of Peace Himself Give You Peace Always",
+   "label": "2 Thessalonians 3",
+   "book": "2 Thessalonians",
+   "chapter": 3,
+   "art": "media:images/symbols/2%20Thessalonians-symbol.svg",
+   "audio": "media:audio/bible-walk/2thessalonians/2thessalonians-03.webm?v=4399",
+   "seconds": 439.9,
+   "question": "Paul said, the Lord is faithful, who shall stablish you, and keep you from evil. When have you seen God’s faithfulness in your life, even when people let you down?",
+   "keys": [
+    "3:3",
+    "3:13",
+    "3:16"
    ]
   },
   "acts-00": {
@@ -7051,6 +7288,107 @@
     "10:1",
     "10:2",
     "10:11"
+   ]
+  },
+  "galatians-00": {
+   "title": "Meet the Letter to the Galatians",
+   "label": "Meet Galatians",
+   "book": "Galatians",
+   "chapter": null,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-00.webm?v=2529",
+   "seconds": 252.9,
+   "question": "The teachers in Galatia said that believing in Jesus was not enough, and people had to add rules to be truly accepted by God. Why do you think it is so easy to believe that we have to earn God’s love?",
+   "keys": []
+  },
+  "galatians-01": {
+   "title": "Do I Seek to Please Men?",
+   "label": "Galatians 1",
+   "book": "Galatians",
+   "chapter": 1,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-01.webm?v=4395",
+   "seconds": 439.5,
+   "question": "The churches heard that the man who once attacked them was now preaching the faith, and they glorified God. Whose changed life have you seen, that made you praise God?",
+   "keys": [
+    "1:6",
+    "1:10",
+    "1:23"
+   ]
+  },
+  "galatians-02": {
+   "title": "Christ Liveth in Me",
+   "label": "Galatians 2",
+   "book": "Galatians",
+   "chapter": 2,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-02.webm?v=4464",
+   "seconds": 446.4,
+   "question": "Peter moved away from the Gentile believers because he was afraid of what others would think. Has fear of what people think ever made you treat someone unkindly? What could you do differently?",
+   "keys": [
+    "2:9",
+    "2:16",
+    "2:20"
+   ]
+  },
+  "galatians-03": {
+   "title": "Ye Are All One in Christ Jesus",
+   "label": "Galatians 3",
+   "book": "Galatians",
+   "chapter": 3,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-03.webm?v=4055",
+   "seconds": 405.5,
+   "question": "Paul said the law was like a schoolmaster to bring us to Christ. How has God’s law, his commands, helped you to see your need for Jesus?",
+   "keys": [
+    "3:11",
+    "3:24",
+    "3:28"
+   ]
+  },
+  "galatians-04": {
+   "title": "Thou Art No More a Servant, but a Son",
+   "label": "Galatians 4",
+   "book": "Galatians",
+   "chapter": 4,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-04.webm?v=4035",
+   "seconds": 403.5,
+   "question": "Paul said we are no more servants, but sons and daughters of God. What difference does it make to know you are God’s child, and not just his servant?",
+   "keys": [
+    "4:4",
+    "4:6",
+    "4:7"
+   ]
+  },
+  "galatians-05": {
+   "title": "The Fruit of the Spirit",
+   "label": "Galatians 5",
+   "book": "Galatians",
+   "chapter": 5,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-05.webm?v=4200",
+   "seconds": 420.0,
+   "question": "Paul said fruit grows, rather than being worked up by effort. How can you stay close to God, so that the Spirit can grow his fruit in your life?",
+   "keys": [
+    "5:1",
+    "5:13",
+    "5:22"
+   ]
+  },
+  "galatians-06": {
+   "title": "Let Us Not Be Weary in Well Doing",
+   "label": "Galatians 6",
+   "book": "Galatians",
+   "chapter": 6,
+   "art": "media:images/symbols/Galatians-symbol.svg",
+   "audio": "media:audio/bible-walk/galatians/galatians-06.webm?v=4467",
+   "seconds": 446.7,
+   "question": "Paul said, let us not be weary in well doing, for in due season we shall reap. Is there something good you have been doing that feels hard to keep going? What would help you not give up?",
+   "keys": [
+    "6:2",
+    "6:7",
+    "6:9"
    ]
   },
   "genesis-00": {

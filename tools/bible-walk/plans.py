@@ -334,6 +334,36 @@ PLANS = [
         "cover": {"symbol": "Deuteronomy"},
         "episodes": [f"deuteronomy-{n:02d}" for n in range(0, 35)],
     },
+    {
+        "id": "galatians",
+        "title": "Galatians",
+        "subtitle": "Stand Fast in the Liberty",
+        "about": "Paul’s urgent letter about grace: we are made right with God by faith in Christ, "
+                 "not by keeping the law. Christ has set us free, and his Spirit grows fruit in us: "
+                 "love, joy, peace.",
+        "cover": {"symbol": "Galatians"},
+        "episodes": [f"galatians-{n:02d}" for n in range(0, 7)],
+    },
+    {
+        "id": "1thessalonians",
+        "title": "1 Thessalonians",
+        "subtitle": "So Shall We Ever Be with the Lord",
+        "about": "Paul writes to a young church that has suffered for its faith: thank God for "
+                 "you, keep growing in love, do not grieve without hope, for the Lord himself "
+                 "will come. Rejoice evermore, pray without ceasing, in every thing give thanks.",
+        "cover": {"symbol": "1 Thessalonians"},
+        "episodes": [f"1thessalonians-{n:02d}" for n in range(0, 6)],
+    },
+    {
+        "id": "2thessalonians",
+        "title": "2 Thessalonians",
+        "subtitle": "The Lord Is Faithful",
+        "about": "Paul’s second letter to Thessalonica: your faith is growing, do not be shaken "
+                 "by rumours about the Lord’s coming, keep working while you wait, and be not "
+                 "weary in well doing.",
+        "cover": {"symbol": "2 Thessalonians"},
+        "episodes": [f"2thessalonians-{n:02d}" for n in range(0, 4)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

@@ -7,7 +7,8 @@ Reads <drama>/render/ep1.json … epN.json and their rendered ep1.mp4 … epN.mp
 episodes that were checked. Each episode keeps its hook and title card (they work as chapter
 breaks). The "Part N →" end cards are cut out, except:
 
-- an end card that carries sound (a door slam) keeps its black lead-in, so the sound still lands;
+- an end card that carries sound (a door slam) keeps its black lead-in, so the sound still lands, and its tail rings
+  out under the next episode's opening;
 - the last episode keeps its whole end card.
 
 The joined audio goes through a peak limiter (the episodes are already at -14 LUFS).
@@ -17,6 +18,8 @@ import glob, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_episode import FPS, layout   # noqa: E402
+
+TAIL = 2.0                                       # seconds an end card's sound rings on past the cut
 
 
 def srt_time(t):
@@ -56,39 +59,46 @@ def main():
     if not eps:
         raise SystemExit("no epN.json found")
 
-    parts = []                                   # (mp4, keep seconds, srt, title)
+    parts = []                                   # (mp4, keep seconds, srt, title, rings on)
     for i, path in enumerate(eps):
         with open(path, encoding="utf-8") as f:
             edit = json.load(f)
         total = layout(edit, drama)
         last = edit["shots"][-1]
-        keep = total
+        keep, rings = total, False
         if i < len(eps) - 1 and last.get("type") == "card":
             card_start = round(last["_t0"] * FPS) / FPS
             if last.get("sfx"):
                 keep = card_start + round(last.get("black", 0.6) * FPS) / FPS
+                rings = True
             else:
                 keep = card_start
         title = next((s.get("sub", "") for s in edit["shots"] if s.get("type") == "title"), "")
         mp4 = path[:-5] + ".mp4"
         if not os.path.exists(mp4):
             raise SystemExit(f"missing {mp4}: render it first")
-        parts.append((mp4, keep, path[:-5] + ".srt", title))
+        parts.append((mp4, keep, path[:-5] + ".srt", title, rings))
 
-    inputs, chains, t, cues, chapters = [], [], 0.0, [], []
-    for k, (mp4, keep, srt, title) in enumerate(parts):
+    inputs, chains, t, cues, chapters, tails = [], [], 0.0, [], [], []
+    for k, (mp4, keep, srt, title, rings) in enumerate(parts):
         inputs += ["-i", mp4]
         frames = int(round(keep * FPS))          # cut on a frame count: a time cut can let one
         keep = frames / FPS                      # black frame of the end card through
         chains.append(f"[{k}:v]trim=end_frame={frames},setpts=PTS-STARTPTS[v{k}];"
                       f"[{k}:a]atrim=end_sample={round(keep * 48000)},asetpts=PTS-STARTPTS[a{k}]")
         chapters.append((t, title))
+        if rings:
+            chains.append(f"[{k}:a]atrim=start_sample={round(keep * 48000)}:"
+                          f"end_sample={round((keep + TAIL) * 48000)},asetpts=PTS-STARTPTS,"
+                          f"afade=t=out:d={TAIL},adelay={round((t + keep) * 48000)}S:all=1[t{k}]")
+            tails.append(f"[t{k}]")
         for a, b, text in read_srt(srt):
             if a < keep:
                 cues.append((t + a, t + min(b, keep), text))
         t += keep
     joined = "".join(f"[v{k}][a{k}]" for k in range(len(parts)))
-    graph = (";".join(chains) + f";{joined}concat=n={len(parts)}:v=1:a=1[v][ac]"
+    graph = (";".join(chains) + f";{joined}concat=n={len(parts)}:v=1:a=1[v][aj]"
+             f";[aj]{''.join(tails)}amix=inputs={1 + len(tails)}:duration=first:normalize=0[ac]"
              # joining re-encodes the audio, which pushes the episodes' peaks (about -0.7 dB) to 0 dB:
              # a peak limiter at about -2 dB keeps the full cut under the -1 dBTP target
              ";[ac]alimiter=limit=0.8:attack=2:release=60:level=disabled[a]")

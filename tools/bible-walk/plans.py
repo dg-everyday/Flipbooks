@@ -364,6 +364,16 @@ PLANS = [
         "cover": {"symbol": "2 Thessalonians"},
         "episodes": [f"2thessalonians-{n:02d}" for n in range(0, 4)],
     },
+    {
+        "id": "romans",
+        "title": "Romans",
+        "subtitle": "Not Ashamed of the Gospel",
+        "about": "Paul’s fullest explanation of the good news: all have sinned, all may be made "
+                 "right with God by faith in Jesus, there is no condemnation in Christ, and nothing "
+                 "can separate us from the love of God. Then, a living sacrifice: how to live it out.",
+        "cover": {"symbol": "Romans"},
+        "episodes": [f"romans-{n:02d}" for n in range(0, 17)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

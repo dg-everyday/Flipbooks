@@ -330,13 +330,14 @@ const STYLES = /* css */ `
   .step svg { width: 22px; height: 22px; flex: none; }
   .back { justify-self: start; }
   .forward { justify-self: end; }
-  /* Share this episode: the share icon alone in the share red, with a background only on hover or focus, like the episode buttons. */
+  /* Share this episode: the share icon alone in a bright red that stands out on the black bar,
+     with a background only on hover or focus, like the episode buttons. */
   .share-ep {
     display: grid; place-items: center;
     width: 44px; height: 44px; padding: 0;
     border: 0; border-radius: 50%;
     background: transparent;
-    color: var(--action, #c62828);
+    color: #ff3b3b;
     cursor: pointer;
   }
   .share-ep svg { width: 22px; height: 22px; transition: transform .2s ease; }

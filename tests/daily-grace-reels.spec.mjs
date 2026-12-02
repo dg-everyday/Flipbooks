@@ -392,8 +392,8 @@ test("the player's share icon, between the episode buttons, shares the episode p
     await expect(share).toHaveText("");
     await expect(share).toHaveAttribute("aria-label", "Share this episode");
     expect(await share.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
-    // The icon itself is the share red (--action, #c62828).
-    expect(await share.evaluate((b) => getComputedStyle(b).color)).toBe("rgb(198, 40, 40)");
+    // The icon itself is a bright red (#ff3b3b), to stand out on the black bar.
+    expect(await share.evaluate((b) => getComputedStyle(b).color)).toBe("rgb(255, 59, 59)");
     // In the bottom row, between "‹ Ep. 1" and the (hidden) next button, near the middle.
     const boxes = await dialog(page).evaluate((d) => {
         const box = (sel) => d.querySelector(sel).getBoundingClientRect();

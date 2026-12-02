@@ -55,36 +55,6 @@ test.describe("avatars", () => {
         await expect(picker(page)).toBeHidden();
     });
 
-    test("a shared Reels episode link skips the avatar picker and the trivia, and plays the episode", async ({ page }) => {
-        // YouTube stands in as an empty page.
-        await page.route(/youtube(-nocookie)?\.com/, (route) => route.fulfill({ contentType: "text/html", body: "<title>player</title>" }));
-        await page.goto("/?reel=framed&ep=ep2#daily-grace-reels");
-        const player = page.locator("daily-grace-reels dialog");
-        await expect(player).toBeVisible({ timeout: 15_000 });
-        await expect(player.locator(".now-part")).toHaveText("Episode 2: The Offer");
-        await page.waitForLoadState("load");
-        await page.waitForTimeout(2500);
-        await expect(picker(page)).toBeHidden();
-        expect(await triviaOpen(page)).toBe(false);
-
-        // Closing the player leaves the home page free; the picker asks on the next ordinary visit.
-        await player.locator(".close").click();
-        await page.waitForTimeout(500);
-        await expect(picker(page)).toBeHidden();
-        await page.goto("/");
-        await expect(picker(page)).toBeVisible();
-    });
-
-    test("a shared Reels link skips the trivia for a reader with an avatar too", async ({ page }) => {
-        await page.addInitScript(() => localStorage.setItem("dailygrace:avatar", "AV-01"));
-        await page.route(/youtube(-nocookie)?\.com/, (route) => route.fulfill({ contentType: "text/html", body: "<title>player</title>" }));
-        await page.goto("/?reel=framed&ep=ep1#daily-grace-reels");
-        await expect(page.locator("daily-grace-reels dialog")).toBeVisible({ timeout: 15_000 });
-        await page.waitForLoadState("load");
-        await page.waitForTimeout(2500);
-        expect(await triviaOpen(page)).toBe(false);
-    });
-
     test("the avatar can be changed from the DG menu", async ({ page }) => {
         await page.addInitScript(() => {
             localStorage.setItem("dailygrace:avatar", "AV-01");

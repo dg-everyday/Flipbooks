@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover"
+        />
+        <meta
+            name="description"
+            content="Daily Grace Reels — Bible stories told as short vertical dramas, straight from the King James Bible."
+        />
+        <link
+            rel="canonical"
+            href="https://dailygrace.faith/apps/pages/reels-player.html"
+        />
+
+        <!-- Open Graph: how a link to this page looks when it is shared. A shared
+             drama or episode links to its own page instead (/r/<drama>.html,
+             /r/<drama>/<episode>.html, written on deploy by
+             assets/scripts/build-reel-pages.mjs), which previews with its own
+             picture and forwards here. -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Daily Grace" />
+        <meta property="og:locale" content="en_US" />
+        <meta
+            property="og:url"
+            content="https://dailygrace.faith/apps/pages/reels-player.html"
+        />
+        <meta property="og:title" content="Daily Grace Reels" />
+        <meta
+            property="og:description"
+            content="Bible stories told as short vertical dramas, straight from the King James Bible."
+        />
+        <meta
+            property="og:image"
+            content="https://dailygrace.faith/assets/images/reels/framed/share.jpg"
+        />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Daily Grace Reels" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#000000" />
+
+        <title>Daily Grace Reels</title>
+        <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+        <link
+            rel="apple-touch-icon"
+            href="../../assets/images/apple-touch-icon.png"
+        />
+        <link
+            rel="preload"
+            href="../../assets/fonts/GermaniaOne-Regular.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="../../assets/fonts/Roboto-Variable-Latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <style>
+            @font-face {
+                font-family: "Germania One";
+                src:
+                    url("../../assets/fonts/GermaniaOne-Regular.woff2") format("woff2"),
+                    url("../../assets/fonts/GermaniaOne-Regular.ttf") format("truetype");
+                font-style: normal;
+                font-weight: 400;
+                font-display: swap;
+            }
+            @font-face {
+                font-family: "Roboto";
+                src: url("../../assets/fonts/Roboto-Variable-Latin.woff2") format("woff2");
+                font-style: normal;
+                font-weight: 100 900;
+                font-display: swap;
+            }
+            html,
+            body {
+                margin: 0;
+                min-height: 100%;
+                background: #000;
+                color: #fff;
+                font-family: Roboto, Arial, sans-serif;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Daily Grace Reels' player on a page of its own, where a shared drama
+             or episode lands: ?reel=<drama>&ep=<episode> plays that episode,
+             ?reel=<drama> the reader's next one. Close goes to the home page's
+             Reels card (apps/components/daily-grace-reels.js). -->
+        <main>
+            <daily-grace-reels
+                player
+                src="../../assets/dg-reels.json"
+                home="../../"
+            ></daily-grace-reels>
+        </main>
+        <script
+            type="module"
+            src="../components/daily-grace-reels.js?v=20261202-7"
+        ></script>
+    </body>
+</html>

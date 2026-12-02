@@ -32,12 +32,18 @@
  * so a new youtube_id shows without a new ?v= token here.
  *
  * The red share button at the top right (the page's --action colour, like the
- * poster's) shares a link to the card (<page>#daily-grace-reels) through the
- * share sheet, or copies it; opening that link scrolls to the card once it shows.
- * The share icon in the middle of the player's bottom row shares the episode playing:
- * /r/<drama>/<episode>.html, which previews with the episode's own picture and opens the player
- * on that episode (?reel=<drama>&ep=<episode>). A visit from either link skips the home page's
- * avatar picker and trivia quiz (assets/scripts/reel-link.js).
+ * poster's) shares the drama, and the share icon in the middle of the player's bottom row
+ * shares the episode playing, through the share sheet, or copies the link. On the live site
+ * the links are /r/<drama>.html and /r/<drama>/<episode>.html (written on deploy by
+ * assets/scripts/build-reel-pages.mjs), which preview with the drama's or the episode's own
+ * picture and forward to the player page, apps/pages/reels-player.html?reel=<drama>[&ep=<episode>].
+ * Someone following a link lands straight in the player, not on the home page.
+ *
+ * Player page: with the `player` attribute the card is not shown; the element is the player
+ * alone, on a page of its own. It opens the episode in the address (?reel=<drama>&ep=<episode>),
+ * or for a drama alone the reader's next episode (Episode 1 for someone new), and keeps the
+ * address on the episode playing. Its Close goes to the home page's Reels card on that drama
+ * (`home`). On the home page, an address with ?ep= forwards to the player page.
  *
  * "Watch on YouTube" pauses the part in the player before YouTube opens in a new tab.
  * On a phone the player goes fullscreen where the browser allows it (not iPhone), so the video
@@ -55,8 +61,14 @@
  *   <daily-grace-reels id="daily-grace-reels" data-card-name="Daily Grace Reels" hidden></daily-grace-reels>
  *   <script type="module" src="./apps/components/daily-grace-reels.js"></script>
  *
+ * Player page
+ *   <daily-grace-reels player src="../../assets/dg-reels.json" home="../../"></daily-grace-reels>
+ *
  * Attributes
- *   src   the JSON file, resolved against the page. Default: assets/dg-reels.json
+ *   src          the JSON file, resolved against the page. Default: assets/dg-reels.json
+ *   player       the player alone, for the player page (see above)
+ *   player-page  the player page, resolved against the page. Default: apps/pages/reels-player.html
+ *   home         on the player page, the home page Close goes to. Default: ../../
  */
 
 import { resolveMedia } from "../settings/settings.js?v=20261009-1";
@@ -90,6 +102,12 @@ const YOUTUBE = `<span class="yt-logo" aria-hidden="true"><svg viewBox="0 0 28 2
 const STYLES = /* css */ `
   :host { display: block; padding-inline: 10px; }
   :host([hidden]) { display: none; }
+  /* The player page: the player alone, no card. */
+  :host([player]) { padding: 0; }
+  :host([player]) .card { display: none; }
+  .gone { margin: 0; padding: 48px 24px; text-align: center; color: #fff; font: 400 1.1rem/1.5 'Roboto', Arial, sans-serif; }
+  .gone[hidden] { display: none; }
+  .gone a { color: #f2c531; }
   * { box-sizing: border-box; }
   button { font: inherit; color: inherit; }
   .card {
@@ -261,6 +279,7 @@ const STYLES = /* css */ `
     font: 400 1rem/1.4 'Roboto', Arial, sans-serif;
   }
   dialog::backdrop { background: rgb(0 0 0 / 85%); }
+  dialog:focus { outline: none; }
   .sheet { display: flex; flex-direction: column; height: 100%; }
   .bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -471,8 +490,8 @@ export class DailyGraceReels extends HTMLElement {
     #noteTimer = 0;
     // Whether the card has shown itself yet (to answer a #daily-grace-reels link once).
     #shown = false;
-    // The episode a shared link asks for (?ep=), opened once the card has loaded.
-    #sharedEpisode = "";
+    // The player page: the episode its address asks for (?ep=), opened once the data has loaded.
+    #requested = null;
     // The page's own overflow style while the player holds it still (null when it doesn't).
     #pageOverflow = null;
 
@@ -500,6 +519,7 @@ export class DailyGraceReels extends HTMLElement {
             </div>
             <div class="more" hidden></div>
           </section>
+          <p class="gone" hidden></p>
           <dialog aria-label="${NAME} player">
             <div class="sheet">
               <header class="bar">
@@ -559,13 +579,20 @@ export class DailyGraceReels extends HTMLElement {
     connectedCallback() {
         const params = new URLSearchParams(location.search);
         this.#preview = params.has("reels-preview");
-        // A shared link (/r/<drama>.html forwards to ?reel=<drama>#daily-grace-reels) opens on that drama.
+        // ?reel=<drama> shows that drama: on the card, or in the player on the player page.
         if (params.get("reel")) {
             this.#dramaId = params.get("reel");
-            // A shared episode (/r/<drama>.html?ep=<episode> forwards to ?reel=<drama>&ep=<episode>) opens in the player.
-            this.#sharedEpisode = params.get("ep") ?? "";
         }
-        this.hidden = true;
+        if (this.#isPlayerPage) {
+            this.#requested = { episode: params.get("ep") ?? "" };
+        } else {
+            // An episode's address on the home page (an older shared link) belongs to the player page.
+            if (params.get("reel") && params.get("ep")) {
+                location.replace(this.#playerUrl(params.get("reel"), params.get("ep")));
+                return;
+            }
+            this.hidden = true;
+        }
         this.#load();
         window.addEventListener("pageshow", this.#onShow);
         window.addEventListener("message", this.#onMessage);
@@ -587,6 +614,26 @@ export class DailyGraceReels extends HTMLElement {
         if (before !== after && this.isConnected) {
             this.#load();
         }
+    }
+
+    /** The player page: the player alone, no card. */
+    get #isPlayerPage() {
+        return this.hasAttribute("player");
+    }
+
+    /** The player page's address, opening this drama, and this episode when one is named. */
+    #playerUrl(dramaId, episodeId = "") {
+        const page = this.#isPlayerPage
+            ? new URL(location.pathname, location.origin)
+            : new URL(this.getAttribute("player-page") || "apps/pages/reels-player.html", document.baseURI);
+        page.searchParams.set("reel", dramaId);
+        if (episodeId) {
+            page.searchParams.set("ep", episodeId);
+        }
+        if (this.#preview) {
+            page.searchParams.set("reels-preview", "");
+        }
+        return page;
     }
 
     #onShow = (event) => {
@@ -628,9 +675,12 @@ export class DailyGraceReels extends HTMLElement {
         clearTimeout(this.#timer);
         const now = Date.now();
         const live = this.#live(now);
-        this.hidden = live.length === 0;
+        if (!this.#isPlayerPage) {
+            this.hidden = live.length === 0;
+        }
         this.#schedule(now);
         if (live.length === 0) {
+            this.#openRequested(null, []);
             return;
         }
         let drama = live.find((item) => item.id === this.#dramaId);
@@ -707,30 +757,45 @@ export class DailyGraceReels extends HTMLElement {
                 .map((item) => `<button class="other" type="button" data-drama="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`)
                 .join("");
 
-        this.#openShared(drama, out);
+        this.#openRequested(drama, out);
     }
 
-    /** Open the episode a shared link names, once, if it is out; it then leaves the address. */
-    #openShared(drama, out) {
-        const wanted = this.#sharedEpisode;
-        if (!wanted) {
+    /**
+     * The player page, once loaded: open the episode its address names if it is out, else the
+     * reader's next episode of the drama; with nothing out, say so and link to the home page.
+     */
+    #openRequested(drama, out) {
+        const requested = this.#requested;
+        if (!requested) {
             return;
         }
-        this.#sharedEpisode = "";
-        const url = new URL(location.href);
-        url.searchParams.delete("ep");
-        history.replaceState(history.state, "", url);
-        if (out.some((episode) => episode.id === wanted)) {
-            this.#open(drama.id, wanted);
+        this.#requested = null;
+        if (!drama || out.length === 0) {
+            const gone = this.#root.querySelector(".gone");
+            gone.innerHTML = `This drama isn't out yet. <a href="${escapeHtml(this.#homeUrl().href)}">See what's on Daily Grace Reels</a>`;
+            gone.hidden = false;
+            return;
         }
+        const wanted = out.find((episode) => episode.id === requested.episode);
+        const episode = wanted ?? this.#nextFor(drama, new Set(readWatched()[drama.id] ?? []), Date.now());
+        if (episode) {
+            this.#open(drama.id, episode.id);
+        }
+    }
+
+    /** The player page's Close: the home page's Reels card, on the drama that was playing. */
+    #homeUrl(dramaId = this.#dramaId) {
+        const home = new URL(this.getAttribute("home") || "../../", document.baseURI);
+        if (dramaId) {
+            home.searchParams.set("reel", dramaId);
+        }
+        home.hash = "daily-grace-reels";
+        return home;
     }
 
     // ---------------------------------------------------------------- sharing
 
-    /**
-     * Share a link to the card, or (from the player) to one episode: the share sheet, else the clipboard.
-     * An episode's link is its drama's link with ?ep=<episode>, which opens the player on that episode.
-     */
+    /** Share a drama (the card's button) or one episode (the player's): the share sheet, else the clipboard. */
     async #share(episodeId = "") {
         const dramaId = episodeId ? this.#playing?.drama : this.#dramaId;
         const drama = this.#dramas.find((item) => item.id === dramaId);
@@ -765,9 +830,8 @@ export class DailyGraceReels extends HTMLElement {
     /**
      * On the live site: the drama's own page, /r/<drama>.html, or the episode's, /r/<drama>/<episode>.html
      * (written on deploy by assets/scripts/build-reel-pages.mjs), which previews with that drama's or
-     * episode's own picture and forwards to this card on that drama, opening the episode in the player.
-     * Anywhere else (localhost, a preview) those pages don't exist, so the link opens this page itself,
-     * on that drama and episode, to try it out.
+     * episode's own picture and forwards to the player page. Anywhere else (localhost, a preview)
+     * those pages don't exist, so the link is the player page itself, to try it out.
      */
     #shareUrl(drama, episode) {
         if (location.origin === SITE) {
@@ -776,12 +840,8 @@ export class DailyGraceReels extends HTMLElement {
                 : `/r/${encodeURIComponent(drama.id)}.html`;
             return new URL(path, SITE);
         }
-        const url = new URL(location.pathname, location.origin);
-        url.searchParams.set("reel", drama.id);
-        if (episode) {
-            url.searchParams.set("ep", episode.id);
-        }
-        url.hash = this.id || "daily-grace-reels";
+        const url = this.#playerUrl(drama.id, episode ? episode.id : "");
+        url.searchParams.delete("reels-preview");
         return url;
     }
 
@@ -989,6 +1049,12 @@ export class DailyGraceReels extends HTMLElement {
         this.#cancelCountdown();
         this.#playing = { drama: drama.id, episode: episode.id };
         markWatched(drama.id, episode.id);
+        if (this.#isPlayerPage) {
+            // The address and the tab follow the episode playing, so a reload or a copied address keeps it.
+            this.#dramaId = drama.id;
+            history.replaceState(history.state, "", this.#playerUrl(drama.id, episode.id));
+            document.title = `${drama.title}, ${partLabel(episode)}: ${episode.title} — ${NAME}`;
+        }
 
         const root = this.#root;
         const dialog = root.querySelector("dialog");
@@ -1049,6 +1115,12 @@ export class DailyGraceReels extends HTMLElement {
                 document.documentElement.style.overflow = "hidden";
             }
             dialog.showModal();
+            // The player page opens it without a tap, so the browser would ring its first link
+            // ("Watch on YouTube") as if reached by keyboard; the player itself takes the focus.
+            if (this.#isPlayerPage) {
+                dialog.tabIndex = -1;
+                dialog.focus({ preventScroll: true });
+            }
             // On a phone, fill the screen: the browser's bars go and the video can take the
             // whole width. Only where the browser allows it (not iPhone); this tap is the gesture.
             if (matchMedia("(pointer: coarse) and (max-width: 600px)").matches && document.fullscreenEnabled && !document.fullscreenElement) {
@@ -1129,6 +1201,15 @@ export class DailyGraceReels extends HTMLElement {
     }
 
     #stop() {
+        // The player page has nothing behind its player: closing goes to the home page's card.
+        if (this.#isPlayerPage) {
+            const dramaId = this.#playing?.drama ?? this.#dramaId;
+            this.#cancelCountdown();
+            this.#root.querySelector(".frame").replaceChildren();
+            this.#playing = null;
+            location.assign(this.#homeUrl(dramaId));
+            return;
+        }
         // The shadow root names its own fullscreen element; the document only sees this card.
         if (this.#root.fullscreenElement && this.#root.fullscreenElement === this.#root.querySelector("dialog")) {
             document.exitFullscreen().catch(() => {

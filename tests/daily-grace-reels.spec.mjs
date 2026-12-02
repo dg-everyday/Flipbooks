@@ -17,6 +17,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PAGE = "/tests/fixtures/daily-grace-reels.html";
+const PLAYER = "/apps/pages/reels-player.html";
 const WATCHED = "dailygrace:reels-watched";
 
 const episode = (id, part, title, youtubeId, release, extra = {}) => ({
@@ -430,7 +431,7 @@ test("with no share sheet, the player's share icon copies the link and says so o
     expect(await page.evaluate(() => window.__copied)).toEqual(["https://dailygrace.faith/r/framed/ep1.html"]);
 });
 
-test("off the live site (localhost), an episode's link is this page itself, and it opens the episode in the player", async ({ page, baseURL }) => {
+test("off the live site (localhost), the links are the player page, which plays the episode", async ({ page, baseURL }) => {
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await page.addInitScript(() => {
         window.__shared = [];
@@ -440,38 +441,77 @@ test("off the live site (localhost), an episode's link is this page itself, and 
     });
     await setUp(page);
     await page.goto(PAGE);
+    // The card's share button: the drama on the player page.
+    await card(page).locator(".share").click();
     await chip(page, "ep2").click();
     await dialog(page).locator(".share-ep").click();
-    const [shared] = await page.evaluate(() => window.__shared);
-    // The /r/ pages are only written on deploy, so the link names this page.
-    expect(shared.url).toBe(`${baseURL}${PAGE}?reel=framed&ep=ep2#daily-grace-reels`);
+    const [drama, episode] = await page.evaluate(() => window.__shared);
+    // The /r/ pages are only written on deploy, so the links name the player page.
+    expect(drama.url).toBe(`${baseURL}${PLAYER}?reel=framed`);
+    expect(episode.url).toBe(`${baseURL}${PLAYER}?reel=framed&ep=ep2`);
 
     await page.goto("about:blank");
-    await page.goto(shared.url);
+    await page.goto(episode.url);
     await expect(dialog(page)).toBeVisible();
     await expect(dialog(page).locator(".now-part")).toHaveText("Episode 2: The Offer");
 });
 
-test("a shared episode (?reel=…&ep=…) opens in the player, and the ep leaves the address", async ({ page }) => {
+test("the player page plays the episode in its address, with no card, and the address follows the episode", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await setUp(page);
-    await page.goto(`${PAGE}?reel=framed&ep=ep2#daily-grace-reels`);
+    await page.goto(`${PLAYER}?reel=framed&ep=ep2`);
     await expect(dialog(page)).toBeVisible();
     await expect(dialog(page).locator(".now-part")).toHaveText("Episode 2: The Offer");
     await expect(iframe(page)).toHaveAttribute("src", /embed\/FRAMED00002\?/);
-    expect(page.url()).toMatch(/\?reel=framed#daily-grace-reels$/);
+    await expect(card(page).locator(".card")).toBeHidden();
+    await expect(page).toHaveTitle("Framed, Episode 2: The Offer — Daily Grace Reels");
 
-    // Closed, it stays closed.
+    await dialog(page).locator(".back").click();
+    await expect(dialog(page).locator(".now-part")).toHaveText("Episode 1: Sold");
+    expect(page.url()).toMatch(/reels-player\.html\?reel=framed&ep=ep1$/);
+    const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), WATCHED);
+    expect(saved).toEqual({ framed: ["ep2", "ep1"] });
+    expect(errors).toEqual([]);
+});
+
+test("the player page, given a drama alone, plays the reader's next episode", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page);
+    await page.goto(`${PLAYER}?reel=framed`);
+    await expect(dialog(page).locator(".now-part")).toHaveText("Episode 1: Sold");
+
+    // Someone who has seen Episode 1 gets Episode 2; an episode not out yet does the same.
+    await page.goto(`${PLAYER}?reel=framed&ep=ep3`);
+    await expect(dialog(page).locator(".now-part")).toHaveText("Episode 2: The Offer");
+});
+
+test("the player page's Close goes to the home page's Reels card, on that drama", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page);
+    await page.goto(`${PLAYER}?reel=framed&ep=ep1`);
+    await expect(dialog(page)).toBeVisible();
+    await page.route(/\/\?reel=framed$/, (route) => route.fulfill({ contentType: "text/html", body: "<title>home</title>" }));
     await dialog(page).locator(".close").click();
+    await page.waitForURL(/\/\?reel=framed#daily-grace-reels$/);
+});
+
+test("the player page says so when nothing is out, and links to the home page", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page, { data: NOTHING_OUT });
+    await page.goto(`${PLAYER}?reel=framed&ep=ep1`);
+    await expect(card(page).locator(".gone")).toContainText("isn't out yet");
+    await expect(card(page).locator(".gone a")).toHaveAttribute("href", /\/\?reel=framed#daily-grace-reels$/);
     await expect(dialog(page)).toBeHidden();
 });
 
-test("a shared episode not out yet shows the card on its drama, with the player closed", async ({ page }) => {
+test("on the home page, an episode's address (an older shared link) goes to the player page", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await setUp(page);
-    await page.goto(`${PAGE}?reel=framed&ep=ep3#daily-grace-reels`);
-    await expect(card(page).locator(".title")).toHaveText("Framed");
-    await expect(dialog(page)).toBeHidden();
+    await page.goto(`${PAGE}?reel=framed&ep=ep2#daily-grace-reels`);
+    await page.waitForURL(/reels-player\.html\?reel=framed&ep=ep2$/);
+    await expect(dialog(page).locator(".now-part")).toHaveText("Episode 2: The Offer");
 });
 
 test("the card's name is larger than the drama's title, with the film strip", async ({ page }) => {
@@ -495,7 +535,7 @@ test("a shared link (?reel=…) opens the card on that drama", async ({ page }) 
     await expect(card(page).locator(".title")).toHaveText("An Older Reel");
 });
 
-test("each drama gets a share page that previews with its own picture and opens the card", async ({ page }) => {
+test("each drama gets a share page that previews with its own picture and opens the player page", async ({ page }) => {
     const folder = mkdtempSync(join(tmpdir(), "reel-pages-"));
     execFileSync(process.execPath, [fileURLToPath(new URL("../assets/scripts/build-reel-pages.mjs", import.meta.url)), folder]);
     const html = readFileSync(join(folder, "r", "framed.html"), "utf8");
@@ -512,14 +552,14 @@ test("each drama gets a share page that previews with its own picture and opens 
         route.fulfill({ path: join(folder, "r", "framed.html"), contentType: "text/html; charset=utf-8" }),
     );
     await page.goto("/r/framed.html", { waitUntil: "commit" });
-    await page.waitForURL(/\/\?reel=framed#daily-grace-reels$/);
+    await page.waitForURL(/\/apps\/pages\/reels-player\.html\?reel=framed$/);
 
     // A drama's link with ?ep= (shared before the episode pages) carries its episode along.
     await page.route("**/r/framed.html?ep=ep2", (route) =>
         route.fulfill({ path: join(folder, "r", "framed.html"), contentType: "text/html; charset=utf-8" }),
     );
     await page.goto("/r/framed.html?ep=ep2", { waitUntil: "commit" });
-    await page.waitForURL(/\/\?reel=framed&ep=ep2#daily-grace-reels$/);
+    await page.waitForURL(/\/apps\/pages\/reels-player\.html\?reel=framed&ep=ep2$/);
 });
 
 test("each episode gets a share page that previews with its own picture and opens it in the player", async ({ page }) => {
@@ -544,7 +584,7 @@ test("each episode gets a share page that previews with its own picture and open
         route.fulfill({ path: join(folder, "r", "framed", "ep2.html"), contentType: "text/html; charset=utf-8" }),
     );
     await page.goto("/r/framed/ep2.html", { waitUntil: "commit" });
-    await page.waitForURL(/\/\?reel=framed&ep=ep2#daily-grace-reels$/);
+    await page.waitForURL(/\/apps\/pages\/reels-player\.html\?reel=framed&ep=ep2$/);
 });
 
 test("on a phone the video takes the full width, with the episode buttons under it, and asks for fullscreen", async ({ page }) => {

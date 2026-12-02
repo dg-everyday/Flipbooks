@@ -2866,6 +2866,83 @@
      "label": "2 Thessalonians 3"
     }
    ]
+  },
+  {
+   "id": "romans",
+   "title": "Romans",
+   "subtitle": "Not Ashamed of the Gospel",
+   "about": "Paul’s fullest explanation of the good news: all have sinned, all may be made right with God by faith in Jesus, there is no condemnation in Christ, and nothing can separate us from the love of God. Then, a living sacrifice: how to live it out.",
+   "cover": "media:images/symbols/Romans-symbol.svg",
+   "episodes": [
+    {
+     "id": "romans-00",
+     "label": "Meet Romans"
+    },
+    {
+     "id": "romans-01",
+     "label": "Romans 1"
+    },
+    {
+     "id": "romans-02",
+     "label": "Romans 2"
+    },
+    {
+     "id": "romans-03",
+     "label": "Romans 3"
+    },
+    {
+     "id": "romans-04",
+     "label": "Romans 4"
+    },
+    {
+     "id": "romans-05",
+     "label": "Romans 5"
+    },
+    {
+     "id": "romans-06",
+     "label": "Romans 6"
+    },
+    {
+     "id": "romans-07",
+     "label": "Romans 7"
+    },
+    {
+     "id": "romans-08",
+     "label": "Romans 8"
+    },
+    {
+     "id": "romans-09",
+     "label": "Romans 9"
+    },
+    {
+     "id": "romans-10",
+     "label": "Romans 10"
+    },
+    {
+     "id": "romans-11",
+     "label": "Romans 11"
+    },
+    {
+     "id": "romans-12",
+     "label": "Romans 12"
+    },
+    {
+     "id": "romans-13",
+     "label": "Romans 13"
+    },
+    {
+     "id": "romans-14",
+     "label": "Romans 14"
+    },
+    {
+     "id": "romans-15",
+     "label": "Romans 15"
+    },
+    {
+     "id": "romans-16",
+     "label": "Romans 16"
+    }
+   ]
   }
  ],
  "episodes": {
@@ -12215,6 +12292,257 @@
     "150:1",
     "150:2",
     "150:6"
+   ]
+  },
+  "romans-00": {
+   "title": "Meet the Letter to the Romans",
+   "label": "Meet Romans",
+   "book": "Romans",
+   "chapter": null,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-00.webm?v=2224",
+   "seconds": 222.4,
+   "question": "Paul wanted to explain the good news about Jesus completely and carefully. If someone asked you what the good news about Jesus is, what would you say?",
+   "keys": []
+  },
+  "romans-01": {
+   "title": "I Am Not Ashamed of the Gospel of Christ",
+   "label": "Romans 1",
+   "book": "Romans",
+   "chapter": 1,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-01.webm?v=4184",
+   "seconds": 418.4,
+   "question": "Paul said he was not ashamed of the gospel, because it is the power of God to save. Have you ever felt shy or embarrassed about your faith? What could help you be bolder?",
+   "keys": [
+    "1:16",
+    "1:17",
+    "1:20"
+   ]
+  },
+  "romans-02": {
+   "title": "The Goodness of God Leadeth Thee to Repentance",
+   "label": "Romans 2",
+   "book": "Romans",
+   "chapter": 2,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-02.webm?v=3974",
+   "seconds": 397.4,
+   "question": "Paul said God’s goodness leads us to repentance. Why do you think God’s kindness, rather than fear, is what draws us back to him?",
+   "keys": [
+    "2:4",
+    "2:11",
+    "2:15"
+   ]
+  },
+  "romans-03": {
+   "title": "Justified Freely by His Grace",
+   "label": "Romans 3",
+   "book": "Romans",
+   "chapter": 3,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-03.webm?v=4271",
+   "seconds": 427.1,
+   "question": "Paul said we are justified freely by God’s grace. Why do you think it is so important that salvation is a free gift, and not something we earn?",
+   "keys": [
+    "3:10",
+    "3:23",
+    "3:24"
+   ]
+  },
+  "romans-04": {
+   "title": "Abraham Believed God",
+   "label": "Romans 4",
+   "book": "Romans",
+   "chapter": 4,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-04.webm?v=4313",
+   "seconds": 431.3,
+   "question": "Abraham believed God even when it seemed impossible. Is there a situation in your life where you need to trust God, against hope, believing in hope?",
+   "keys": [
+    "4:3",
+    "4:20",
+    "4:25"
+   ]
+  },
+  "romans-05": {
+   "title": "While We Were Yet Sinners, Christ Died for Us",
+   "label": "Romans 5",
+   "book": "Romans",
+   "chapter": 5,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-05.webm?v=4292",
+   "seconds": 429.2,
+   "question": "Paul said God showed his love by sending Jesus to die for us while we were still sinners. How does it make you feel to know God loved you before you ever loved him?",
+   "keys": [
+    "5:1",
+    "5:5",
+    "5:8"
+   ]
+  },
+  "romans-06": {
+   "title": "The Gift of God Is Eternal Life",
+   "label": "Romans 6",
+   "book": "Romans",
+   "chapter": 6,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-06.webm?v=4244",
+   "seconds": 424.4,
+   "question": "Paul said the wages of sin is death, but the gift of God is eternal life. What is the difference between earning wages and receiving a gift?",
+   "keys": [
+    "6:4",
+    "6:11",
+    "6:23"
+   ]
+  },
+  "romans-07": {
+   "title": "O Wretched Man That I Am",
+   "label": "Romans 7",
+   "book": "Romans",
+   "chapter": 7,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-07.webm?v=4032",
+   "seconds": 403.2,
+   "question": "Paul said, the good that I would I do not. Why do you think it is so important to be honest about our struggles, with God, and with people we trust?",
+   "keys": [
+    "7:12",
+    "7:19",
+    "7:24"
+   ]
+  },
+  "romans-08": {
+   "title": "Nothing Shall Be Able to Separate Us from the Love of God",
+   "label": "Romans 8",
+   "book": "Romans",
+   "chapter": 8,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-08.webm?v=4631",
+   "seconds": 463.1,
+   "question": "Paul said that nothing in all creation can separate us from the love of God. What are you most afraid of? How does this promise speak to that fear?",
+   "keys": [
+    "8:1",
+    "8:28",
+    "8:39"
+   ]
+  },
+  "romans-09": {
+   "title": "The Children of the Living God",
+   "label": "Romans 9",
+   "book": "Romans",
+   "chapter": 9,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-09.webm?v=4507",
+   "seconds": 450.7,
+   "question": "Paul said salvation is not of him that willeth, nor of him that runneth, but of God that sheweth mercy. How does it change things to know that being saved depends on God’s mercy, and not on our effort?",
+   "keys": [
+    "9:2",
+    "9:16",
+    "9:26"
+   ]
+  },
+  "romans-10": {
+   "title": "Whosoever Shall Call upon the Name of the Lord",
+   "label": "Romans 10",
+   "book": "Romans",
+   "chapter": 10,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-10.webm?v=4084",
+   "seconds": 408.4,
+   "question": "Paul asked, how shall they hear without someone to tell them? Who told you about Jesus? And who could you tell?",
+   "keys": [
+    "10:9",
+    "10:13",
+    "10:17"
+   ]
+  },
+  "romans-11": {
+   "title": "O the Depth of the Riches",
+   "label": "Romans 11",
+   "book": "Romans",
+   "chapter": 11,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-11.webm?v=4369",
+   "seconds": 436.9,
+   "question": "Paul said Gentile believers are like wild branches grafted into an olive tree, held up by its roots. Why did Paul warn them not to be proud?",
+   "keys": [
+    "11:29",
+    "11:33",
+    "11:36"
+   ]
+  },
+  "romans-12": {
+   "title": "A Living Sacrifice",
+   "label": "Romans 12",
+   "book": "Romans",
+   "chapter": 12,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-12.webm?v=4538",
+   "seconds": 453.8,
+   "question": "Paul said, be not conformed to this world, but be ye transformed by the renewing of your mind. In what ways does the world try to squeeze you into its mould?",
+   "keys": [
+    "12:1",
+    "12:2",
+    "12:21"
+   ]
+  },
+  "romans-13": {
+   "title": "Love Is the Fulfilling of the Law",
+   "label": "Romans 13",
+   "book": "Romans",
+   "chapter": 13,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-13.webm?v=4181",
+   "seconds": 418.1,
+   "question": "Paul said love is the one debt we should always owe. What does it mean to you that love is never finished, and there is always more to give?",
+   "keys": [
+    "13:8",
+    "13:10",
+    "13:12"
+   ]
+  },
+  "romans-14": {
+   "title": "Whether We Live or Die, We Are the Lord’s",
+   "label": "Romans 14",
+   "book": "Romans",
+   "chapter": 14,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-14.webm?v=4157",
+   "seconds": 415.7,
+   "question": "Paul said the kingdom of God is not about food and drink, but righteousness, peace, and joy. Why do you think Christians sometimes argue about smaller things, and forget what matters most?",
+   "keys": [
+    "14:8",
+    "14:17",
+    "14:19"
+   ]
+  },
+  "romans-15": {
+   "title": "The God of Hope",
+   "label": "Romans 15",
+   "book": "Romans",
+   "chapter": 15,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-15.webm?v=4457",
+   "seconds": 445.7,
+   "question": "Paul said the scriptures were written for our learning, that we might have hope. Which part of the Bible has given you the most hope so far on this walk?",
+   "keys": [
+    "15:4",
+    "15:7",
+    "15:13"
+   ]
+  },
+  "romans-16": {
+   "title": "Wise unto That Which Is Good",
+   "label": "Romans 16",
+   "book": "Romans",
+   "chapter": 16,
+   "art": "media:images/symbols/Romans-symbol.svg",
+   "audio": "media:audio/bible-walk/romans/romans-16.webm?v=4854",
+   "seconds": 485.4,
+   "question": "Paul’s list of names reminds us that the church is made of real people, each one loved by God. Who are the people who have helped you in your faith, and how could you thank them?",
+   "keys": [
+    "16:1",
+    "16:19",
+    "16:20"
    ]
   },
   "ruth-00": {

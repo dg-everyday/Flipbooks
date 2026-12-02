@@ -93,6 +93,15 @@ async function setUp(page, { data = DATA, watched = null } = {}) {
     return youtube;
 }
 
+/** The test page as if on the live site (https://dailygrace.faith), served from the test server. */
+const LIVE_PAGE = `https://dailygrace.faith${PAGE}`;
+async function onLiveSite(page, baseURL) {
+    await page.route("https://dailygrace.faith/**", async (route) => {
+        const local = route.request().url().replace("https://dailygrace.faith", baseURL);
+        await route.fulfill({ response: await route.fetch({ url: local }) });
+    });
+}
+
 const card = (page) => page.locator("daily-grace-reels");
 const chip = (page, id) => page.locator(`daily-grace-reels .part[data-ep="${id}"]`);
 const dialog = (page) => page.locator("daily-grace-reels dialog");
@@ -129,6 +138,8 @@ test("the newest drama shows its parts: out, scheduled and still to come", async
     await expect(card(page).locator(".other")).toHaveText("An Older Reel");
     // No link out to the YouTube playlist: everything plays here.
     await expect(card(page).locator(".playlist")).toHaveCount(0);
+    // The cover is the picture alone, with no play badge over it.
+    await expect(card(page).locator(".cover .play")).toHaveCount(0);
 
     // Our own covers only: nothing is fetched from YouTube until a part is opened.
     expect(youtube).toEqual([]);
@@ -316,7 +327,7 @@ test("the episodes slide sideways with no scrollbar and no buttons; a mouse drag
     await expect(dialog(page)).toBeVisible();
 });
 
-test("the share button, top right in the share red, shares a link to the card", async ({ page }) => {
+test("the share button, top right in the share red, shares a link to the card", async ({ page, baseURL }) => {
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await page.addInitScript(() => {
         window.__shared = [];
@@ -325,7 +336,8 @@ test("the share button, top right in the share red, shares a link to the card", 
         };
     });
     await setUp(page);
-    await page.goto(PAGE);
+    await onLiveSite(page, baseURL);
+    await page.goto(LIVE_PAGE);
     const share = card(page).locator(".share");
     await expect(share).toBeVisible();
     await expect(share).toHaveAttribute("aria-label", "Share Framed");
@@ -344,7 +356,7 @@ test("the share button, top right in the share red, shares a link to the card", 
     expect(shared[0].title).toContain("Framed");
 });
 
-test("with no share sheet, the share button copies the link", async ({ page }) => {
+test("with no share sheet, the share button copies the link", async ({ page, baseURL }) => {
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await page.addInitScript(() => {
         window.__copied = [];
@@ -355,10 +367,111 @@ test("with no share sheet, the share button copies the link", async ({ page }) =
         });
     });
     await setUp(page);
-    await page.goto(PAGE);
+    await onLiveSite(page, baseURL);
+    await page.goto(LIVE_PAGE);
     await card(page).locator(".share").click();
     await expect(page.locator(".reels-share-note")).toHaveText("Link copied");
     expect(await page.evaluate(() => window.__copied)).toEqual(["https://dailygrace.faith/r/framed.html"]);
+});
+
+test("the player's share icon, between the episode buttons, shares the episode playing", async ({ page, baseURL }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await page.addInitScript(() => {
+        window.__shared = [];
+        navigator.share = async (data) => {
+            window.__shared.push(data);
+        };
+    });
+    await setUp(page);
+    await onLiveSite(page, baseURL);
+    await page.goto(LIVE_PAGE);
+    await chip(page, "ep2").click();
+    const share = dialog(page).locator(".share-ep");
+    await expect(share).toBeVisible();
+    // The icon alone: no word and no background.
+    await expect(share).toHaveText("");
+    await expect(share).toHaveAttribute("aria-label", "Share this episode");
+    expect(await share.evaluate((b) => getComputedStyle(b).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    // The icon itself is the share red (--action, #c62828).
+    expect(await share.evaluate((b) => getComputedStyle(b).color)).toBe("rgb(198, 40, 40)");
+    // In the bottom row, between "‹ Ep. 1" and the (hidden) next button, near the middle.
+    const boxes = await dialog(page).evaluate((d) => {
+        const box = (sel) => d.querySelector(sel).getBoundingClientRect();
+        return { share: box(".share-ep"), back: box(".back"), controls: box(".controls"), width: innerWidth };
+    });
+    expect(boxes.share.top).toBeGreaterThanOrEqual(boxes.controls.top);
+    expect(boxes.share.left).toBeGreaterThan(boxes.back.right);
+    expect(Math.abs(boxes.share.left + boxes.share.width / 2 - boxes.width / 2)).toBeLessThan(4);
+
+    await share.click();
+    const shared = await page.evaluate(() => window.__shared);
+    expect(shared).toHaveLength(1);
+    expect(shared[0].url).toBe("https://dailygrace.faith/r/framed/ep2.html");
+    expect(shared[0].title).toBe("Framed, Episode 2: The Offer - a Bible drama from Daily Grace Reels");
+});
+
+test("with no share sheet, the player's share icon copies the link and says so over the player", async ({ page, baseURL }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await page.addInitScript(() => {
+        window.__copied = [];
+        Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+        Object.defineProperty(navigator, "clipboard", {
+            value: { writeText: async (text) => window.__copied.push(text) },
+            configurable: true,
+        });
+    });
+    await setUp(page);
+    await onLiveSite(page, baseURL);
+    await page.goto(LIVE_PAGE);
+    await chip(page, "ep1").click();
+    await dialog(page).locator(".share-ep").click();
+    await expect(dialog(page).locator(".reels-share-note")).toHaveText("Link copied");
+    await expect(dialog(page).locator(".reels-share-note")).toBeVisible();
+    expect(await page.evaluate(() => window.__copied)).toEqual(["https://dailygrace.faith/r/framed/ep1.html"]);
+});
+
+test("off the live site (localhost), an episode's link is this page itself, and it opens the episode in the player", async ({ page, baseURL }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await page.addInitScript(() => {
+        window.__shared = [];
+        navigator.share = async (data) => {
+            window.__shared.push(data);
+        };
+    });
+    await setUp(page);
+    await page.goto(PAGE);
+    await chip(page, "ep2").click();
+    await dialog(page).locator(".share-ep").click();
+    const [shared] = await page.evaluate(() => window.__shared);
+    // The /r/ pages are only written on deploy, so the link names this page.
+    expect(shared.url).toBe(`${baseURL}${PAGE}?reel=framed&ep=ep2#daily-grace-reels`);
+
+    await page.goto("about:blank");
+    await page.goto(shared.url);
+    await expect(dialog(page)).toBeVisible();
+    await expect(dialog(page).locator(".now-part")).toHaveText("Episode 2: The Offer");
+});
+
+test("a shared episode (?reel=…&ep=…) opens in the player, and the ep leaves the address", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page);
+    await page.goto(`${PAGE}?reel=framed&ep=ep2#daily-grace-reels`);
+    await expect(dialog(page)).toBeVisible();
+    await expect(dialog(page).locator(".now-part")).toHaveText("Episode 2: The Offer");
+    await expect(iframe(page)).toHaveAttribute("src", /embed\/FRAMED00002\?/);
+    expect(page.url()).toMatch(/\?reel=framed#daily-grace-reels$/);
+
+    // Closed, it stays closed.
+    await dialog(page).locator(".close").click();
+    await expect(dialog(page)).toBeHidden();
+});
+
+test("a shared episode not out yet shows the card on its drama, with the player closed", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page);
+    await page.goto(`${PAGE}?reel=framed&ep=ep3#daily-grace-reels`);
+    await expect(card(page).locator(".title")).toHaveText("Framed");
+    await expect(dialog(page)).toBeHidden();
 });
 
 test("the card's name is larger than the drama's title, with the film strip", async ({ page }) => {
@@ -400,6 +513,38 @@ test("each drama gets a share page that previews with its own picture and opens 
     );
     await page.goto("/r/framed.html", { waitUntil: "commit" });
     await page.waitForURL(/\/\?reel=framed#daily-grace-reels$/);
+
+    // A drama's link with ?ep= (shared before the episode pages) carries its episode along.
+    await page.route("**/r/framed.html?ep=ep2", (route) =>
+        route.fulfill({ path: join(folder, "r", "framed.html"), contentType: "text/html; charset=utf-8" }),
+    );
+    await page.goto("/r/framed.html?ep=ep2", { waitUntil: "commit" });
+    await page.waitForURL(/\/\?reel=framed&ep=ep2#daily-grace-reels$/);
+});
+
+test("each episode gets a share page that previews with its own picture and opens it in the player", async ({ page }) => {
+    const folder = mkdtempSync(join(tmpdir(), "reel-pages-"));
+    execFileSync(process.execPath, [fileURLToPath(new URL("../assets/scripts/build-reel-pages.mjs", import.meta.url)), folder]);
+    const html = readFileSync(join(folder, "r", "framed", "ep2.html"), "utf8");
+    expect(html).toContain('<meta property="og:url" content="https://dailygrace.faith/r/framed/ep2.html" />');
+    expect(html).toContain('<meta property="og:image" content="https://dailygrace.faith/assets/images/reels/framed/share-ep2.jpg" />');
+    expect(html).toContain('<meta property="og:title" content="Framed, Episode 2: The Offer - a Bible drama from Daily Grace Reels" />');
+    expect(html).toContain('<meta name="robots" content="noindex" />');
+    expect(html).not.toContain("http-equiv");
+    expect(readFileSync(join(folder, "r", "framed", "full.html"), "utf8")).toContain("Framed, The Full Story");
+    // Every episode's picture is in the site (tools/microdramas/make_share_cards.py).
+    const data = JSON.parse(readFileSync("assets/dg-reels.json", "utf8"));
+    for (const drama of data.dramas) {
+        for (const item of drama.episodes) {
+            expect(readFileSync(`assets/images/reels/${drama.id}/share-${item.id}.jpg`).length).toBeGreaterThan(10_000);
+        }
+    }
+
+    await page.route("**/r/framed/ep2.html", (route) =>
+        route.fulfill({ path: join(folder, "r", "framed", "ep2.html"), contentType: "text/html; charset=utf-8" }),
+    );
+    await page.goto("/r/framed/ep2.html", { waitUntil: "commit" });
+    await page.waitForURL(/\/\?reel=framed&ep=ep2#daily-grace-reels$/);
 });
 
 test("on a phone the video takes the full width, with the episode buttons under it, and asks for fullscreen", async ({ page }) => {

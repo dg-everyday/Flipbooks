@@ -8,7 +8,8 @@
  * they are; "Choose …" keeps the choice (assets/scripts/avatar-store.js).
  * Opened later with open(), to change the avatar, it can be closed as usual.
  * If the list of avatars cannot be loaded (offline, say), the reader can
- * close it and is asked again next time.
+ * close it and is asked again next time. A visit from a shared Daily Grace Reels
+ * link (?reel=, assets/scripts/reel-link.js) is not asked: they came to watch.
  *
  * The chosen avatar replaces the picture of the `icon` <img>: on the home
  * page, the DG emblem to the right of the hamburger, which keeps opening the
@@ -40,6 +41,7 @@ import {
     hasAvatar,
     loadAvatars,
 } from "../../assets/scripts/avatar-store.js?v=20261023-1";
+import { arrivedFromReelLink } from "../../assets/scripts/reel-link.js?v=20261202-1";
 
 const ICON_ATTRS =
     'viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -228,7 +230,8 @@ export class AvatarPicker extends HTMLElement {
         const id = chosenAvatarId();
         if (id) {
             this.#showIcon(id);
-        } else {
+        } else if (!arrivedFromReelLink()) {
+            // Someone following a shared Reels link came to watch: they are asked on their next visit.
             this.#required = true;
             this.#open();
         }

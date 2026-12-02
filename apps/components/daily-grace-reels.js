@@ -34,6 +34,10 @@
  * The red share button at the top right (the page's --action colour, like the
  * poster's) shares a link to the card (<page>#daily-grace-reels) through the
  * share sheet, or copies it; opening that link scrolls to the card once it shows.
+ * The share icon in the middle of the player's bottom row shares the episode playing:
+ * /r/<drama>/<episode>.html, which previews with the episode's own picture and opens the player
+ * on that episode (?reel=<drama>&ep=<episode>). A visit from either link skips the home page's
+ * avatar picker and trivia quiz (assets/scripts/reel-link.js).
  *
  * "Watch on YouTube" pauses the part in the player before YouTube opens in a new tab.
  * On a phone the player goes fullscreen where the browser allows it (not iPhone), so the video
@@ -69,7 +73,6 @@ const MAX_TIMER = 2 ** 31 - 1;
 
 // A film strip: the frame with sprocket holes down both sides.
 const REEL = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.5" width="18" height="19" rx="2"/><path d="M7 2.5v19M17 2.5v19M3 7h4M3 12h4M3 17h4M17 7h4M17 12h4M17 17h4"/></svg>`;
-const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg>`;
 const TICK = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const CLOSE = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 // The player's previous and next episode: one chevron when that is the last episode that way,
@@ -145,17 +148,6 @@ const STYLES = /* css */ `
   }
   .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .cover.nocover img { display: none; }
-  .cover .play {
-    position: absolute; left: 50%; top: 50%;
-    translate: -50% -50%;
-    display: grid; place-items: center;
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    background: rgb(242 197 49 / 92%);
-    color: #001b34;
-    box-shadow: 0 4px 14px rgb(0 0 0 / 40%);
-  }
-  .cover .play svg { width: 20px; height: 20px; margin-left: 3px; }
   .cover:focus-visible, .part:focus-visible, .other:focus-visible { outline: 3px solid #f2c531; outline-offset: 2px; }
   .info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   /* The drama's own title: smaller than the card's name, and it wraps, so longer titles fit. */
@@ -314,9 +306,9 @@ const STYLES = /* css */ `
     cursor: pointer;
   }
   .stay { min-height: 44px; padding: 8px 16px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 999px; background: transparent; cursor: pointer; }
-  /* The previous and next episode, at the two ends of the bottom row. */
+  /* The previous and next episode at the two ends of the bottom row, the share button between them. */
   .controls {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
     padding: 6px 10px;
     padding-bottom: max(6px, env(safe-area-inset-bottom));
     white-space: nowrap;
@@ -336,6 +328,21 @@ const STYLES = /* css */ `
   .step:focus-visible { outline: 3px solid #f2c531; outline-offset: 2px; }
   .step[hidden] { visibility: hidden; display: inline-flex; }
   .step svg { width: 22px; height: 22px; flex: none; }
+  .back { justify-self: start; }
+  .forward { justify-self: end; }
+  /* Share this episode: the share icon alone in the share red, with a background only on hover or focus, like the episode buttons. */
+  .share-ep {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 50%;
+    background: transparent;
+    color: var(--action, #c62828);
+    cursor: pointer;
+  }
+  .share-ep svg { width: 22px; height: 22px; transition: transform .2s ease; }
+  .share-ep:hover, .share-ep:focus-visible { background: rgb(255 255 255 / 12%); }
+  .share-ep:hover svg, .share-ep:focus-visible svg { transform: scale(1.08); }
+  .share-ep:focus-visible { outline: 3px solid #f2c531; outline-offset: 2px; }
   .yt {
     display: inline-flex; align-items: center; gap: 7px;
     min-height: 44px; padding: 6px 12px;
@@ -463,6 +470,8 @@ export class DailyGraceReels extends HTMLElement {
     #noteTimer = 0;
     // Whether the card has shown itself yet (to answer a #daily-grace-reels link once).
     #shown = false;
+    // The episode a shared link asks for (?ep=), opened once the card has loaded.
+    #sharedEpisode = "";
     // The page's own overflow style while the player holds it still (null when it doesn't).
     #pageOverflow = null;
 
@@ -477,7 +486,6 @@ export class DailyGraceReels extends HTMLElement {
               <button class="cover" type="button">
                 <span class="fallback"></span>
                 <img alt="" loading="lazy" decoding="async" />
-                <span class="play">${PLAY}</span>
               </button>
               <div class="info">
                 <h3 class="title"></h3>
@@ -509,6 +517,7 @@ export class DailyGraceReels extends HTMLElement {
               </div>
               <footer class="controls">
                 <button class="step back" type="button"></button>
+                <button class="share-ep" type="button" aria-label="Share this episode" title="Share this episode">${SHARE}</button>
                 <button class="step forward" type="button"></button>
               </footer>
             </div>
@@ -518,6 +527,7 @@ export class DailyGraceReels extends HTMLElement {
         cover.querySelector("img").addEventListener("error", () => cover.classList.add("nocover"));
         cover.addEventListener("click", () => this.#playNext());
         this.#root.querySelector(".share").addEventListener("click", () => this.#share());
+        this.#root.querySelector(".share-ep").addEventListener("click", () => this.#share(this.#playing?.episode));
         const parts = this.#root.querySelector(".parts");
         parts.addEventListener("click", (event) => {
             const chip = event.target.closest(".part");
@@ -551,6 +561,8 @@ export class DailyGraceReels extends HTMLElement {
         // A shared link (/r/<drama>.html forwards to ?reel=<drama>#daily-grace-reels) opens on that drama.
         if (params.get("reel")) {
             this.#dramaId = params.get("reel");
+            // A shared episode (/r/<drama>.html?ep=<episode> forwards to ?reel=<drama>&ep=<episode>) opens in the player.
+            this.#sharedEpisode = params.get("ep") ?? "";
         }
         this.hidden = true;
         this.#load();
@@ -693,20 +705,43 @@ export class DailyGraceReels extends HTMLElement {
             others
                 .map((item) => `<button class="other" type="button" data-drama="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`)
                 .join("");
+
+        this.#openShared(drama, out);
+    }
+
+    /** Open the episode a shared link names, once, if it is out; it then leaves the address. */
+    #openShared(drama, out) {
+        const wanted = this.#sharedEpisode;
+        if (!wanted) {
+            return;
+        }
+        this.#sharedEpisode = "";
+        const url = new URL(location.href);
+        url.searchParams.delete("ep");
+        history.replaceState(history.state, "", url);
+        if (out.some((episode) => episode.id === wanted)) {
+            this.#open(drama.id, wanted);
+        }
     }
 
     // ---------------------------------------------------------------- sharing
 
-    /** Share a link to the card: the share sheet, else the clipboard. */
-    async #share() {
-        const drama = this.#dramas.find((item) => item.id === this.#dramaId);
+    /**
+     * Share a link to the card, or (from the player) to one episode: the share sheet, else the clipboard.
+     * An episode's link is its drama's link with ?ep=<episode>, which opens the player on that episode.
+     */
+    async #share(episodeId = "") {
+        const dramaId = episodeId ? this.#playing?.drama : this.#dramaId;
+        const drama = this.#dramas.find((item) => item.id === dramaId);
         if (!drama || this.#sharing) {
             return;
         }
-        // Its own page (written on deploy by assets/scripts/build-reel-pages.mjs) previews with the
-        // drama's picture and forwards to this card with that drama showing.
-        const url = new URL(`/r/${encodeURIComponent(drama.id)}.html`, SITE);
-        const title = `${drama.title} - a Bible drama from Daily Grace Reels`;
+        const episode = episodeId ? drama.episodes.find((item) => item.id === episodeId) : null;
+        const url = this.#shareUrl(drama, episode);
+        let title = `${drama.title} - a Bible drama from Daily Grace Reels`;
+        if (episode) {
+            title = `${drama.title}, ${partLabel(episode)}: ${episode.title} - a Bible drama from Daily Grace Reels`;
+        }
         if (!navigator.share) {
             await this.#copy(url.href);
             return;
@@ -726,6 +761,29 @@ export class DailyGraceReels extends HTMLElement {
         }
     }
 
+    /**
+     * On the live site: the drama's own page, /r/<drama>.html, or the episode's, /r/<drama>/<episode>.html
+     * (written on deploy by assets/scripts/build-reel-pages.mjs), which previews with that drama's or
+     * episode's own picture and forwards to this card on that drama, opening the episode in the player.
+     * Anywhere else (localhost, a preview) those pages don't exist, so the link opens this page itself,
+     * on that drama and episode, to try it out.
+     */
+    #shareUrl(drama, episode) {
+        if (location.origin === SITE) {
+            const path = episode
+                ? `/r/${encodeURIComponent(drama.id)}/${encodeURIComponent(episode.id)}.html`
+                : `/r/${encodeURIComponent(drama.id)}.html`;
+            return new URL(path, SITE);
+        }
+        const url = new URL(location.pathname, location.origin);
+        url.searchParams.set("reel", drama.id);
+        if (episode) {
+            url.searchParams.set("ep", episode.id);
+        }
+        url.hash = this.id || "daily-grace-reels";
+        return url;
+    }
+
     async #copy(url) {
         try {
             await navigator.clipboard.writeText(url);
@@ -735,8 +793,13 @@ export class DailyGraceReels extends HTMLElement {
         }
     }
 
-    /** A short word at the foot of the screen, on the page so nothing in the card can clip it. */
+    /**
+     * A short word at the foot of the screen, on the page so nothing in the card can clip it;
+     * inside the player while it is open, since the player sits above the whole page.
+     */
     #say(words) {
+        const dialog = this.#root.querySelector("dialog");
+        const host = dialog.open ? dialog : document.body;
         if (!this.#note) {
             const note = document.createElement("p");
             note.className = "reels-share-note";
@@ -756,8 +819,10 @@ export class DailyGraceReels extends HTMLElement {
                 boxShadow: "0 4px 14px rgb(0 0 0 / 30%)",
                 pointerEvents: "none",
             });
-            document.body.append(note);
             this.#note = note;
+        }
+        if (this.#note.parentNode !== host) {
+            host.append(this.#note);
         }
         this.#note.textContent = words;
         this.#note.hidden = false;

@@ -1,13 +1,17 @@
-"""Make each Daily Grace Reels drama's link-preview card: assets/images/reels/<drama>/share.jpg.
+"""Make each Daily Grace Reels drama's and episode's link-preview cards:
+assets/images/reels/<drama>/share.jpg, and share-<episode>.jpg for each episode.
 
     python tools/microdramas/make_share_cards.py
 
-A shared drama links to its own page, /r/<drama>.html (written on deploy by
+A shared drama links to its own page, /r/<drama>.html, and a shared episode (the player's share
+button) to /r/<drama>/<episode>.html (both written on deploy by
 assets/scripts/build-reel-pages.mjs), and Messenger, Facebook and the like show this card for it:
 1200 x 630, the drama's cover whole on the left over a dimmed, blurred spread of itself, and on
 the right the film strip and "Daily Grace Reels", the drama's title, its passage and how many
-episodes, and where to watch. Reads assets/dg-reels.json; the cover is the drama's "cover" (a
-path in the repo). Run it again when a drama is added or its cover changes.
+episodes, and where to watch. An episode's card has the episode's cover, and under the drama's
+title the episode ("Episode 2: The Offer") and its passage. Reads assets/dg-reels.json; the covers
+are the drama's and each episode's "cover" (paths in the repo). Run it again when a drama or an
+episode is added or a cover changes.
 """
 import json, os
 
@@ -49,7 +53,7 @@ def wrap(draw, text, font, width):
     return lines
 
 
-def card(drama, cover_path):
+def card(drama, cover_path, episode=None):
     cover = Image.open(cover_path).convert("RGB")
     # The spread: the cover stretched across, blurred and dimmed.
     spread = cover.resize((W, round(W * cover.height / cover.width)), Image.LANCZOS)
@@ -84,12 +88,24 @@ def card(drama, cover_path):
         d.text((tx + 3, y + 4), line, font=title_font, fill=(0, 0, 0))
         d.text((tx, y), line, font=title_font, fill=WHITE)
         y += round(title_font.size * 1.02)
-    parts = [e for e in drama.get("episodes", []) if e.get("kind") != "full"]
-    has_full = any(e.get("kind") == "full" for e in drama.get("episodes", []))
-    count = f"{len(parts)} episodes" + (" and the full story" if has_full else "")
     info = ImageFont.truetype(BOLD, 34)
     y += 18
-    for line in wrap(d, f"{drama.get('passage', '')} · {count}", info, tw):
+    if episode:
+        # The episode under the drama's title: "Episode 2: The Offer", then its passage.
+        label = "The Full Story" if episode.get("kind") == "full" else f"Episode {episode.get('part')}: {episode.get('title', '')}"
+        heading = ImageFont.truetype(BOLD, 44)
+        for line in wrap(d, label, heading, tw)[:2]:
+            d.text((tx + 2, y + 3), line, font=heading, fill=(0, 0, 0))
+            d.text((tx, y), line, font=heading, fill=GOLD)
+            y += 56
+        y += 6
+        detail = episode.get("passage", "") or drama.get("passage", "")
+    else:
+        parts = [e for e in drama.get("episodes", []) if e.get("kind") != "full"]
+        has_full = any(e.get("kind") == "full" for e in drama.get("episodes", []))
+        count = f"{len(parts)} episodes" + (" and the full story" if has_full else "")
+        detail = f"{drama.get('passage', '')} · {count}"
+    for line in wrap(d, detail, info, tw):
         d.text((tx, y), line, font=info, fill=SOFT)
         y += 44
     d.text((tx, H - 104), "Watch free on dailygrace.faith", font=ImageFont.truetype(BOLD, 32), fill=GOLD)
@@ -107,6 +123,15 @@ def main():
         out = os.path.join(ROOT, "assets", "images", "reels", drama["id"], "share.jpg")
         card(drama, path).save(out, "JPEG", quality=84, optimize=True, progressive=True)
         print(f"  {drama['id']}: {os.path.relpath(out, ROOT)}")
+        for episode in drama.get("episodes", []):
+            ep_cover = episode.get("cover", "")
+            ep_path = os.path.join(ROOT, ep_cover)
+            if not ep_cover or ep_cover.startswith("media:") or not os.path.exists(ep_path):
+                # No cover of its own in the repo: the drama's cover stands in.
+                ep_path = path
+            out = os.path.join(ROOT, "assets", "images", "reels", drama["id"], f"share-{episode['id']}.jpg")
+            card(drama, ep_path, episode).save(out, "JPEG", quality=84, optimize=True, progressive=True)
+            print(f"  {drama['id']}/{episode['id']}: {os.path.relpath(out, ROOT)}")
 
 
 if __name__ == "__main__":

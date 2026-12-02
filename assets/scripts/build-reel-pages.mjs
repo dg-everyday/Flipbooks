@@ -1,18 +1,23 @@
-// A page for each Daily Grace Reels drama, written into the copy of the site being published, so
-// a shared drama shows its own picture. The share button on the home page's Reels card
-// (daily-grace-reels.js) sends /r/<drama>.html. Crawlers such as Messenger's do not run scripts,
-// and the home page's own preview is the day's banner, so each drama gets a page of its own
-// carrying its picture, title and description in its meta tags. It sends a reader on to the home
-// page's Reels card, opened on that drama (/?reel=<drama>#daily-grace-reels), by script at once.
+// A page for each Daily Grace Reels drama, and for each of its episodes, written into the copy of
+// the site being published, so a shared drama or episode shows its own picture. The share button on
+// the home page's Reels card (daily-grace-reels.js) sends /r/<drama>.html; the share button in its
+// player sends /r/<drama>/<episode>.html. Crawlers such as Messenger's do not run scripts, and the
+// home page's own preview is the day's banner, so each gets a page of its own carrying its picture,
+// title and description in its meta tags. It sends a reader on to the home page's Reels card by
+// script at once: a drama's page opens the card on that drama (/?reel=<drama>#daily-grace-reels),
+// an episode's page opens that episode in the player (/?reel=<drama>&ep=<episode>#…). A visit
+// from either skips the home page's avatar picker and trivia quiz (assets/scripts/reel-link.js).
+// A drama's page given ?ep=<episode> (links shared before the episode pages) forwards the same way.
 // It forwards by script only: crawlers follow a <meta http-equiv="refresh"> and would then preview
 // the home page instead. It asks search engines not to index it.
 //
 //   node assets/scripts/build-reel-pages.mjs _site      on deploy
 //
-// The picture is the drama's 1200 x 630 card, assets/images/reels/<drama>/share.jpg (made by
-// tools/microdramas/make_share_cards.py and committed); a drama without one names its cover.
-// The dramas are those in assets/dg-reels.json. The pages are never committed; only the published
-// copy has them. Nothing here may stop the day's devotional from going out: a failure is a warning.
+// The picture is the drama's 1200 x 630 card, assets/images/reels/<drama>/share.jpg, or the
+// episode's, share-<episode>.jpg (made by tools/microdramas/make_share_cards.py and committed);
+// one without a card names its cover. The dramas are those in assets/dg-reels.json. The pages are
+// never committed; only the published copy has them. Nothing here may stop the day's devotional
+// from going out: a failure is a warning.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -20,7 +25,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const SITE = "https://dailygrace.faith";
 const CARD = { width: 1200, height: 630 };
-// A drama id becomes a file name and a URL; anything else is skipped.
+// A drama or episode id becomes a file name and a URL; anything else is skipped.
 const SAFE_ID = /^[a-z0-9][a-z0-9-]*$/;
 
 const escapeHtml = (text) =>
@@ -41,22 +46,42 @@ function absolute(value) {
     return text ? `${SITE}/${text.replace(/^\/+/, "")}` : "";
 }
 
-export function page(drama, hasCard) {
-    const url = `${SITE}/r/${drama.id}.html`;
-    const reader = `/?reel=${drama.id}#daily-grace-reels`;
-    const title = `${drama.title} - a Bible drama from Daily Grace Reels`;
+/** "Episode 2: The Offer", or "The Full Story" for the full cut. */
+const episodeName = (episode) =>
+    episode.kind === "full" ? episode.title || "The Full Story" : `Episode ${episode.part}: ${episode.title}`;
+
+/**
+ * The share page of a drama, or of one of its episodes.
+ * @param drama    the drama from assets/dg-reels.json
+ * @param hasCard  whether its share card (share.jpg, or share-<episode>.jpg) is in the site
+ * @param episode  the episode, for an episode's page
+ */
+export function page(drama, hasCard, episode = null) {
+    const url = episode ? `${SITE}/r/${drama.id}/${episode.id}.html` : `${SITE}/r/${drama.id}.html`;
+    const reader = episode ? `/?reel=${drama.id}&ep=${episode.id}#daily-grace-reels` : `/?reel=${drama.id}#daily-grace-reels`;
+    const name = episode ? `${drama.title}, ${episodeName(episode)}` : drama.title;
+    const title = `${name} - a Bible drama from Daily Grace Reels`;
     const description =
-        drama.description || "A Bible story told as a short drama, straight from the King James Bible, on Daily Grace.";
-    const alt = `${drama.title}, from Daily Grace Reels`;
-    const cover = absolute(drama.cover);
+        (episode && episode.description) ||
+        drama.description ||
+        "A Bible story told as a short drama, straight from the King James Bible, on Daily Grace.";
+    const alt = `${name}, from Daily Grace Reels`;
+    const cover = absolute((episode && episode.cover) || drama.cover);
+    const cardFile = episode ? `share-${episode.id}.jpg` : "share.jpg";
     const image = hasCard
-        ? { src: `${SITE}/assets/images/reels/${drama.id}/share.jpg`, type: "image/jpeg", size: CARD }
+        ? { src: `${SITE}/assets/images/reels/${drama.id}/${cardFile}`, type: "image/jpeg", size: CARD }
         : { src: cover, type: "image/webp", size: null };
     const size = image.size
         ? `
     <meta property="og:image:width" content="${image.size.width}" />
     <meta property="og:image:height" content="${image.size.height}" />`
         : "";
+    // An episode's page goes straight to its episode; a drama's page passes on an ?ep= it is given.
+    const forward = episode
+        ? `location.replace(${JSON.stringify(reader)});`
+        : `// A shared episode (?ep=<episode>) opens in the player.
+      var ep = new URLSearchParams(location.search).get("ep");
+      location.replace(ep ? ${JSON.stringify(`/?reel=${drama.id}&ep=`)} + encodeURIComponent(ep) + "#daily-grace-reels" : ${JSON.stringify(reader)});`;
     return `<!doctype html>
 <html lang="en">
   <head>
@@ -78,7 +103,7 @@ export function page(drama, hasCard) {
     <meta name="theme-color" content="#001b34" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <script>
-      location.replace(${JSON.stringify(reader)});
+      ${forward}
     </script>
     <style>
       body { margin: 0; padding: 24px 16px 40px; background: #001b34; color: #fff;
@@ -91,8 +116,8 @@ export function page(drama, hasCard) {
   </head>
   <body>
     <main>
-      <a href="${reader}"><img src="${escapeHtml(cover)}" alt="${escapeHtml(alt)}" /></a>
-      <a class="open" href="${reader}">Watch ${escapeHtml(drama.title)}</a>
+      <a href="${escapeHtml(reader)}"><img src="${escapeHtml(cover)}" alt="${escapeHtml(alt)}" /></a>
+      <a class="open" href="${escapeHtml(reader)}">Watch ${escapeHtml(name)}</a>
     </main>
   </body>
 </html>
@@ -121,6 +146,22 @@ function build(out) {
         }
         writeFileSync(resolve(folder, `${drama.id}.html`), page(drama, hasCard));
         written += 1;
+        const episodes = Array.isArray(drama.episodes) ? drama.episodes : [];
+        if (episodes.length) {
+            mkdirSync(resolve(folder, drama.id), { recursive: true });
+        }
+        for (const episode of episodes) {
+            if (!episode?.id || !SAFE_ID.test(episode.id)) {
+                console.log(`::warning::episode id "${episode?.id}" of the reel ${drama.id} is not a plain slug; it gets no share page`);
+                continue;
+            }
+            const hasEpisodeCard = existsSync(resolve(ROOT, "assets/images/reels", drama.id, `share-${episode.id}.jpg`));
+            if (!hasEpisodeCard) {
+                console.log(`::warning::no share card for ${drama.id}/${episode.id}; its page names the cover`);
+            }
+            writeFileSync(resolve(folder, drama.id, `${episode.id}.html`), page(drama, hasEpisodeCard, episode));
+            written += 1;
+        }
     }
     console.log(`Wrote ${written} Daily Grace Reels share page(s) into ${folder}`);
 }

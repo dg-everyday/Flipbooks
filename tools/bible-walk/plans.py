@@ -374,6 +374,36 @@ PLANS = [
         "cover": {"symbol": "Romans"},
         "episodes": [f"romans-{n:02d}" for n in range(0, 17)],
     },
+    {
+        "id": "1timothy",
+        "title": "1 Timothy",
+        "subtitle": "Let No Man Despise Thy Youth",
+        "about": "Paul writes to young Timothy, leading the church in Ephesus: Christ Jesus came "
+                 "into the world to save sinners; pray for everyone; be an example; godliness with "
+                 "contentment is great gain; fight the good fight of faith.",
+        "cover": {"symbol": "1 Timothy"},
+        "episodes": [f"1timothy-{n:02d}" for n in range(0, 7)],
+    },
+    {
+        "id": "2timothy",
+        "title": "2 Timothy",
+        "subtitle": "I Have Fought a Good Fight",
+        "about": "Paul’s last letter, written from prison in Rome to his dear son in the faith: "
+                 "God hath not given us the spirit of fear; be a good soldier; all scripture is "
+                 "given by inspiration of God; I have finished my course, I have kept the faith.",
+        "cover": {"symbol": "2 Timothy"},
+        "episodes": [f"2timothy-{n:02d}" for n in range(0, 5)],
+    },
+    {
+        "id": "titus",
+        "title": "Titus",
+        "subtitle": "The Grace of God That Bringeth Salvation",
+        "about": "Paul writes to Titus on the island of Crete: choose good leaders, teach sound "
+                 "doctrine to young and old, and be ready to every good work, because God saved us "
+                 "not by works of righteousness, but according to his mercy.",
+        "cover": {"symbol": "Titus"},
+        "episodes": [f"titus-{n:02d}" for n in range(0, 4)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

@@ -98,6 +98,11 @@ async function setUp(page, { data = DATA, watched = null } = {}) {
 const LIVE_PAGE = `https://dailygrace.faith${PAGE}`;
 async function onLiveSite(page, baseURL) {
     await page.route("https://dailygrace.faith/**", async (route) => {
+        // The card's data stays the test's own (setUp), not the site's.
+        if (new URL(route.request().url()).pathname.endsWith("/assets/dg-reels.json")) {
+            await route.fallback();
+            return;
+        }
         const local = route.request().url().replace("https://dailygrace.faith", baseURL);
         await route.fulfill({ response: await route.fetch({ url: local }) });
     });
@@ -649,4 +654,95 @@ test.describe("on a 24-hour clock", () => {
         await page.goto(PAGE);
         await expect(chip(page, "ep3")).toContainText("Wed 19:00");
     });
+});
+
+// ---------------------------------------------------------------- Now Showing and the shelf page
+
+/** The older drama marked Now Showing (current_drama_id), while Framed is the newest. */
+const SHOWING_OLDER = { ...DATA, current_drama_id: "older" };
+
+test("the card shows the drama Now Showing, with its badge, over the newest", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page, { data: SHOWING_OLDER });
+    await page.goto(PAGE);
+    await expect(card(page).locator(".title")).toHaveText("An Older Reel");
+    await expect(card(page).locator(".body .showing")).toBeVisible();
+    await expect(card(page).locator(".body .showing")).toHaveText(/Now Showing/i);
+    await expect(card(page).locator(".body .showing svg")).toHaveCount(1);
+    // Another drama, picked under "More reels", has no badge.
+    await card(page).locator(".other").click();
+    await expect(card(page).locator(".title")).toHaveText("Framed");
+    await expect(card(page).locator(".body .showing")).toBeHidden();
+});
+
+test("a drama Now Showing with nothing out yet gives way to the newest drama", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-10T12:00:00+08:00"));
+    await setUp(page, { data: { ...DATA, current_drama_id: "framed" } });
+    await page.goto(PAGE);
+    await expect(card(page).locator(".title")).toHaveText("An Older Reel");
+    await expect(card(page).locator(".body .showing")).toBeHidden();
+});
+
+const SHELF = "/apps/pages/daily-grace-reels.html";
+
+test("the Reels page lists every drama, the one Now Showing first, and plays a part over the page", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
+    await setUp(page, { data: SHOWING_OLDER });
+    await page.goto(SHELF);
+    await expect(page).toHaveTitle("Daily Grace Reels");
+    const cards = page.locator("daily-grace-reels .shelf .card");
+    await expect(cards).toHaveCount(2);
+    await expect(cards.nth(0).locator(".title")).toHaveText("An Older Reel");
+    await expect(cards.nth(0).locator(".showing")).toBeVisible();
+    await expect(cards.nth(1).locator(".title")).toHaveText("Framed");
+    await expect(cards.nth(1).locator(".showing")).toHaveCount(0);
+    // The home page's single card is not on this page.
+    await expect(page.locator("daily-grace-reels > .card, daily-grace-reels .card:not([data-drama])")).toBeHidden();
+
+    // A part still to come can't be played; one that is out plays in the player, here.
+    await expect(cards.nth(1).locator('.part[data-ep="ep3"]')).toBeDisabled();
+    await cards.nth(1).locator('.part[data-ep="ep2"]').click();
+    await expect(dialog(page)).toBeVisible();
+    await expect(iframe(page)).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/FRAMED00002/);
+    await expect(page.locator("daily-grace-reels .now-drama")).toHaveText("Framed");
+    await page.locator("daily-grace-reels .close").click();
+    await expect(dialog(page)).toBeHidden();
+    await expect(page).toHaveURL(new RegExp(`${SHELF}$`));
+    // Opened, so ticked.
+    await expect(page.locator('daily-grace-reels .shelf .card[data-drama="framed"] .part[data-ep="ep2"]')).toHaveClass(/watched/);
+    expect(errors).toEqual([]);
+});
+
+test("the Reels page releases a scheduled part at its time", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-16T18:59:00+08:00") });
+    await setUp(page);
+    await page.goto(SHELF);
+    const ep3 = page.locator('daily-grace-reels .shelf .card[data-drama="framed"] .part[data-ep="ep3"]');
+    await expect(ep3).toBeDisabled();
+    await page.clock.runFor(2 * 60 * 1000);
+    await expect(ep3).toBeEnabled();
+});
+
+test("the Reels page is in the Bible Study Guides menu, after the Archives", async ({ page }) => {
+    await page.goto("/");
+    const items = page.locator("study-guide-menu .menu-grid a.menu-item");
+    await expect(items.filter({ hasText: "Daily Grace Reels" })).toHaveCount(1, { timeout: 15000 });
+    const hrefs = await items.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const archives = hrefs.findIndex((href) => href.endsWith("library.html"));
+    expect(hrefs[archives + 1]).toMatch(/daily-grace-reels\.html$/);
+});
+
+test("the live data: The Fourth Man is Now Showing, and Part 4 and the full cut wait for their days", () => {
+    const data = JSON.parse(readFileSync(new URL("../assets/dg-reels.json", import.meta.url), "utf8"));
+    expect(data.current_drama_id).toBe("fourth-man");
+    const drama = data.dramas.find((item) => item.id === data.current_drama_id);
+    expect(drama).toBeTruthy();
+    const release = Object.fromEntries(drama.episodes.map((item) => [item.id, Date.parse(item.release)]));
+    expect(release.ep4).toBe(Date.parse("2026-12-04T20:00:00+08:00"));
+    expect(release.full).toBe(Date.parse("2026-12-05T20:00:00+08:00"));
+    for (const item of drama.episodes) {
+        expect(item.youtube_id).toMatch(/^[\w-]{11}$/);
+    }
 });

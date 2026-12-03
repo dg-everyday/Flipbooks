@@ -12,6 +12,7 @@ const PAGES = [
     { path: "/apps/pages/daily-grace-kids.html", title: "Daily Grace Kids" },
     { path: "/apps/pages/flipbook.html" },
     { path: "/apps/pages/library.html", title: "Daily Grace Archives" },
+    { path: "/apps/pages/daily-grace-reels.html", title: "Daily Grace Reels" },
 ];
 
 for (const { path, title } of PAGES) {

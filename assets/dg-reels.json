@@ -1,6 +1,7 @@
 {
     "series": "Daily Grace Reels",
     "playlist_id": "",
+    "current_drama_id": "fourth-man",
     "dramas": [
         {
             "id": "framed",
@@ -69,6 +70,76 @@
                     "release": "2026-11-26T20:00:00+08:00",
                     "duration": 322,
                     "cover": "assets/images/reels/framed/full.webp"
+                }
+            ]
+        },
+        {
+            "id": "fourth-man",
+            "title": "The Fourth Man",
+            "passage": "Daniel 3",
+            "description": "King Nebuchadnezzar sets up a golden image and orders every nation to bow to it, or burn. Three young men stay standing. A four-part vertical drama from Daniel 3, King James Version.",
+            "cover": "assets/images/reels/fourth-man/cover.webp",
+            "playlist_id": "PLAID4zJmDXn4",
+            "episodes": [
+                {
+                    "id": "ep1",
+                    "part": 1,
+                    "title": "The Image",
+                    "name": "The Fourth Man · Part 1: The Image",
+                    "passage": "Daniel 3:1–12",
+                    "description": "On the plain of Dura, Nebuchadnezzar sets up an image of gold and summons every official in his empire. When the music plays, every knee must bow, or the furnace waits. Every knee goes down. Three men stay standing.",
+                    "youtube_id": "313d8zVOG6M",
+                    "release": "2026-12-03T00:00:00+08:00",
+                    "duration": 117,
+                    "cover": "assets/images/reels/fourth-man/ep1.webp"
+                },
+                {
+                    "id": "ep2",
+                    "part": 2,
+                    "title": "Before the King",
+                    "name": "The Fourth Man · Part 2: Before the King",
+                    "passage": "Daniel 3:12–15",
+                    "description": "Shadrach, Meshach and Abed-nego are accused and brought before the king in his rage. He gives them one more chance to bow, and asks who is that God that shall deliver them out of his hands.",
+                    "youtube_id": "UHUvmCfsP3w",
+                    "release": "2026-12-03T00:00:00+08:00",
+                    "duration": 85,
+                    "cover": "assets/images/reels/fourth-man/ep2.webp"
+                },
+                {
+                    "id": "ep3",
+                    "part": 3,
+                    "title": "But If Not",
+                    "name": "The Fourth Man · Part 3: But If Not",
+                    "passage": "Daniel 3:16–23",
+                    "description": "For the first time, the three young men answer. Their God is able to deliver them, they say, but if not, they will not bow. The furnace is heated seven times hotter, and they are bound and cast into the fire.",
+                    "youtube_id": "aG67gm7br7s",
+                    "release": "2026-12-03T00:00:00+08:00",
+                    "duration": 126,
+                    "cover": "assets/images/reels/fourth-man/ep3.webp"
+                },
+                {
+                    "id": "ep4",
+                    "part": 4,
+                    "title": "Four Men Loose",
+                    "name": "The Fourth Man · Part 4: Four Men Loose",
+                    "passage": "Daniel 3:24–30",
+                    "description": "Three men were cast bound into the fire. The king looks in and rises up in haste: he sees four, loose, walking, and unhurt. He calls the three out, and not an hair of their head is singed.",
+                    "youtube_id": "TX0-9GqRkds",
+                    "release": "2026-12-04T20:00:00+08:00",
+                    "duration": 145,
+                    "cover": "assets/images/reels/fourth-man/ep4.webp"
+                },
+                {
+                    "id": "full",
+                    "kind": "full",
+                    "title": "The Full Story",
+                    "name": "The Fourth Man · The Full Story",
+                    "passage": "Daniel 3",
+                    "description": "A golden image, one command to bow, and three men who stay standing. Brought before the king, they answer him calmly, and are bound and cast into a furnace heated seven times hotter. Then the king looks into the fire and counts again. All four parts of The Fourth Man in one video, from Daniel 3, King James Version.",
+                    "youtube_id": "zdk5YfyCMxE",
+                    "release": "2026-12-05T20:00:00+08:00",
+                    "duration": 462,
+                    "cover": "assets/images/reels/fourth-man/full.webp"
                 }
             ]
         }

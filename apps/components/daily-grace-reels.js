@@ -2,8 +2,9 @@
  * <daily-grace-reels> — Daily Grace Reels: short vertical dramas of Bible
  * stories (four parts and a full cut each), hosted on YouTube and played here.
  *
- * The card shows the newest drama that has a part out: its cover, title,
- * passage and description, the reader's next part ("Start here", "New",
+ * The card shows the drama "Now Showing" (the file's current_drama_id, marked with
+ * a film-strip badge), or the newest drama that has a part out when that one
+ * has none: its cover, title, passage and description, the reader's next part ("Start here", "New",
  * "Up next", "Continue"), and a thumbnail for every part on a strip that
  * slides sideways like the banner (swipe it, drag it with the mouse, or use
  * the arrow keys; no scrollbar and no buttons), moved along to the reader's
@@ -19,15 +20,16 @@
  * starts after a short countdown, which the reader can cancel.
  *
  * Data: assets/dg-reels.json (see microdramas/RELEASE-PLAN.md §3).
- *   { "series", "playlist_id", "dramas": [ { "id", "title", "passage",
+ *   { "series", "playlist_id", "current_drama_id", "dramas": [ { "id", "title", "passage",
  *     "description", "cover", "playlist_id", "episodes": [ { "id", "part",
  *     "kind" ("full" for the full cut), "title", "name", "passage",
  *     "description", "youtube_id", "release", "duration", "cover" } ] } ] }
  * (playlist_id is kept for reference; the card no longer links to the playlist.)
  * A part is out once it has a youtube_id and its release time (ISO 8601 with
  * its time zone) has passed, so a scheduled upload can be listed ahead of
- * time and appears at the moment YouTube makes it public. Covers are paths
- * resolved against the page (assets/images/reels/<drama>/) or "media:" URLs
+ * time and appears at the moment YouTube makes it public. Covers are paths from
+ * the site's root (assets/images/reels/<drama>/; the root is the folder above
+ * the data file's assets/ folder, so they work from any page) or "media:" URLs
  * (settings.js); the player fits the largest 9:16 frame in the window. The file is fetched with cache revalidation,
  * so a new youtube_id shows without a new ?v= token here.
  *
@@ -38,6 +40,11 @@
  * assets/scripts/build-reel-pages.mjs), which preview with the drama's or the episode's own
  * picture and forward to the player page, apps/pages/reels-player.html?reel=<drama>[&ep=<episode>].
  * Someone following a link lands straight in the player, not on the home page.
+ *
+ * Shelf page: with the `shelf` attribute the element lists every drama with a part out, as cards like
+ * the home page's (the drama Now Showing first, then the newest), each with its parts strip and share
+ * button; a part plays in the same player, over the page (apps/pages/daily-grace-reels.html, in the
+ * Bible Study Guides menu). ?reel=<drama> scrolls to that drama.
  *
  * Player page: with the `player` attribute the card is not shown; the element is the player
  * alone, on a page of its own. It opens the episode in the address (?reel=<drama>&ep=<episode>),
@@ -61,12 +68,16 @@
  *   <daily-grace-reels id="daily-grace-reels" data-card-name="Daily Grace Reels" hidden></daily-grace-reels>
  *   <script type="module" src="./apps/components/daily-grace-reels.js"></script>
  *
+ * Shelf page
+ *   <daily-grace-reels shelf src="../../assets/dg-reels.json" player-page="reels-player.html"></daily-grace-reels>
+ *
  * Player page
  *   <daily-grace-reels player src="../../assets/dg-reels.json" home="../../"></daily-grace-reels>
  *
  * Attributes
  *   src          the JSON file, resolved against the page. Default: assets/dg-reels.json
  *   player       the player alone, for the player page (see above)
+ *   shelf        every drama, for the shelf page (see above)
  *   player-page  the player page, resolved against the page. Default: apps/pages/reels-player.html
  *   home         on the player page, the home page Close goes to. Default: ../../
  */
@@ -105,6 +116,26 @@ const STYLES = /* css */ `
   /* The player page: the player alone, no card. */
   :host([player]) { padding: 0; }
   :host([player]) .card { display: none; }
+  .card[hidden] { display: none; }
+  /* The shelf page: one card per drama. */
+  .shelf { display: grid; gap: 18px; }
+  .shelf[hidden] { display: none; }
+  .shelf .card { scroll-margin-top: 80px; }
+  .shelf .brand { padding-top: 10px; min-height: 48px; }
+  .shelf .empty { margin: 0; padding: 32px 16px; text-align: center; color: #fff; }
+  /* "Now Showing": the drama the home page plays, with the film strip. */
+  .showing {
+    display: inline-flex; align-items: center; gap: 6px;
+    align-self: flex-start;
+    margin: 0 0 2px;
+    padding: 3px 10px 3px 8px;
+    border-radius: 999px;
+    background: #f2c531;
+    color: #001b34;
+    font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .showing[hidden] { display: none; }
+  .showing svg { width: 15px; height: 15px; flex: none; }
   .gone { margin: 0; padding: 48px 24px; text-align: center; color: #fff; font: 400 1.1rem/1.5 'Roboto', Arial, sans-serif; }
   .gone[hidden] { display: none; }
   .gone a { color: #f2c531; }
@@ -421,20 +452,34 @@ function arrives(episode, now) {
     return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(when);
 }
 
-/** The dramas from the JSON, cleaned: media URLs resolved, parts in order, the full cut last. */
-export function readDramas(data) {
+/**
+ * The dramas from the JSON, cleaned: covers resolved (media URLs, and paths from the site's root,
+ * `root`), parts in order, the full cut last.
+ */
+export function readDramas(data, root = document.baseURI) {
     const list = Array.isArray(data?.dramas) ? data.dramas : [];
+    const picture = (path) => {
+        const url = resolveMedia(path ?? "");
+        if (!url) {
+            return "";
+        }
+        try {
+            return new URL(url, root).href;
+        } catch {
+            return url;
+        }
+    };
     return list
         .filter((drama) => drama?.id && Array.isArray(drama.episodes))
         .map((drama) => ({
             ...drama,
-            cover: resolveMedia(drama.cover ?? ""),
+            cover: picture(drama.cover),
             episodes: drama.episodes
                 .filter((episode) => episode?.id)
                 .map((episode) => ({
                     ...episode,
                     youtube_id: String(episode.youtube_id ?? "").trim(),
-                    cover: resolveMedia(episode.cover ?? ""),
+                    cover: picture(episode.cover),
                     releaseAt: Date.parse(episode.release ?? ""),
                 }))
                 .sort((a, b) => (a.kind === "full") - (b.kind === "full") || (a.part ?? 0) - (b.part ?? 0)),
@@ -478,6 +523,8 @@ export class DailyGraceReels extends HTMLElement {
 
     #root;
     #dramas = [];
+    // The drama Now Showing (the file's current_drama_id).
+    #current = "";
     #dramaId = "";
     #preview = false;
     #timer = 0;
@@ -508,6 +555,7 @@ export class DailyGraceReels extends HTMLElement {
                 <img alt="" loading="lazy" decoding="async" />
               </button>
               <div class="info">
+                <p class="showing" hidden>${REEL}<span>Now Showing</span></p>
                 <h3 class="title"></h3>
                 <p class="passage"></p>
                 <p class="desc"></p>
@@ -519,6 +567,7 @@ export class DailyGraceReels extends HTMLElement {
             </div>
             <div class="more" hidden></div>
           </section>
+          <div class="shelf" hidden></div>
           <p class="gone" hidden></p>
           <dialog aria-label="${NAME} player">
             <div class="sheet">
@@ -574,6 +623,30 @@ export class DailyGraceReels extends HTMLElement {
         // Leaving for YouTube pauses the part here first, so it doesn't keep playing behind the new tab;
         // the player stays open at the same moment for when the reader comes back.
         this.#root.querySelector(".yt").addEventListener("click", () => this.#pause());
+        const shelf = this.#root.querySelector(".shelf");
+        shelf.addEventListener("click", (event) => {
+            const card = event.target.closest(".card[data-drama]");
+            if (!card) {
+                return;
+            }
+            const dramaId = card.dataset.drama;
+            const chip = event.target.closest(".part");
+            if (chip) {
+                if (!chip.disabled) {
+                    this.#open(dramaId, chip.dataset.ep);
+                }
+                return;
+            }
+            if (event.target.closest(".cover")) {
+                this.#dramaId = dramaId;
+                this.#playNext();
+                return;
+            }
+            if (event.target.closest(".share")) {
+                this.#dramaId = dramaId;
+                this.#share();
+            }
+        });
     }
 
     connectedCallback() {
@@ -585,6 +658,9 @@ export class DailyGraceReels extends HTMLElement {
         }
         if (this.#isPlayerPage) {
             this.#requested = { episode: params.get("ep") ?? "" };
+        } else if (this.#isShelf) {
+            this.#root.querySelector(".card").hidden = true;
+            this.#root.querySelector(".shelf").hidden = false;
         } else {
             // An episode's address on the home page (an older shared link) belongs to the player page.
             if (params.get("reel") && params.get("ep")) {
@@ -619,6 +695,11 @@ export class DailyGraceReels extends HTMLElement {
     /** The player page: the player alone, no card. */
     get #isPlayerPage() {
         return this.hasAttribute("player");
+    }
+
+    /** The shelf page: every drama, each as a card. */
+    get #isShelf() {
+        return this.hasAttribute("shelf") && !this.#isPlayerPage;
     }
 
     /** The player page's address, opening this drama, and this episode when one is named. */
@@ -660,7 +741,9 @@ export class DailyGraceReels extends HTMLElement {
         if (loadId !== this.#loadId) {
             return;
         }
-        this.#dramas = readDramas(data);
+        // The covers' paths start at the site's root: the folder that holds assets/dg-reels.json's assets/.
+        this.#dramas = readDramas(data, new URL("../", src));
+        this.#current = String(data?.current_drama_id ?? "");
         this.#render();
     }
 
@@ -675,6 +758,11 @@ export class DailyGraceReels extends HTMLElement {
         clearTimeout(this.#timer);
         const now = Date.now();
         const live = this.#live(now);
+        if (this.#isShelf) {
+            this.#schedule(now);
+            this.#renderShelf(live, now);
+            return;
+        }
         if (!this.#isPlayerPage) {
             this.hidden = live.length === 0;
         }
@@ -683,11 +771,12 @@ export class DailyGraceReels extends HTMLElement {
             this.#openRequested(null, []);
             return;
         }
-        let drama = live.find((item) => item.id === this.#dramaId);
+        // The drama asked for (?reel=, "More reels"), else the one Now Showing, else the newest.
+        let drama = live.find((item) => item.id === this.#dramaId) ?? live.find((item) => item.id === this.#current);
         if (!drama) {
             drama = live[live.length - 1];
-            this.#dramaId = drama.id;
         }
+        this.#dramaId = drama.id;
         this.#root.querySelector(".share").setAttribute("aria-label", `Share ${drama.title}`);
         if (!this.#shown) {
             this.#shown = true;
@@ -713,12 +802,33 @@ export class DailyGraceReels extends HTMLElement {
         cover.querySelector(".fallback").textContent = drama.title ?? "";
         cover.disabled = out.length === 0;
         cover.setAttribute("aria-label", next ? `Play ${drama.title}, ${partLabel(next)}: ${next.title}` : `${drama.title}`);
+        root.querySelector(".showing").hidden = drama.id !== this.#current;
         root.querySelector(".title").textContent = drama.title ?? "";
         root.querySelector(".passage").textContent = drama.passage ? `${drama.passage} · KJV` : "";
         root.querySelector(".desc").textContent = drama.description ?? "";
         root.querySelector(".status").innerHTML = this.#statusLine(drama, out, watched, next, now);
 
-        root.querySelector(".parts").innerHTML = drama.episodes
+        root.querySelector(".parts").innerHTML = this.#chips(drama, out, watched, next, now);
+        root.querySelectorAll(".part img").forEach((picture) =>
+            picture.addEventListener("error", () => picture.remove(), { once: true }),
+        );
+        this.#bringIntoView(root.querySelector(".part.next"));
+
+        const more = root.querySelector(".more");
+        const others = live.filter((item) => item.id !== drama.id);
+        more.hidden = others.length === 0;
+        more.innerHTML =
+            (others.length ? `<span>More reels:</span>` : "") +
+            others
+                .map((item) => `<button class="other" type="button" data-drama="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`)
+                .join("");
+
+        this.#openRequested(drama, out);
+    }
+
+    /** The thumbnails of a drama's parts, for its strip. */
+    #chips(drama, out, watched, next, now) {
+        return drama.episodes
             .map((episode) => {
                 const isPlayable = out.includes(episode);
                 const seen = watched.has(episode.id);
@@ -743,21 +853,59 @@ export class DailyGraceReels extends HTMLElement {
                   </button>`;
             })
             .join("");
-        root.querySelectorAll(".part img").forEach((picture) =>
+    }
+
+    /** The shelf page: a card for every drama with a part out, the one Now Showing first, then the newest. */
+    #renderShelf(live, now) {
+        const shelf = this.#root.querySelector(".shelf");
+        const order = [...live].reverse().sort((a, b) => (b.id === this.#current) - (a.id === this.#current));
+        if (order.length === 0) {
+            shelf.innerHTML = `<p class="empty">The first Daily Grace Reels drama is coming soon.</p>`;
+            return;
+        }
+        const watchedAll = readWatched();
+        shelf.innerHTML = order
+            .map((drama) => {
+                const watched = new Set(watchedAll[drama.id] ?? []);
+                const out = drama.episodes.filter((episode) => isOut(episode, now, this.#preview));
+                const next = this.#nextFor(drama, watched, now);
+                const label = next ? `Play ${drama.title}, ${partLabel(next)}: ${next.title}` : drama.title ?? "";
+                const picture = drama.cover ? `<img src="${escapeHtml(drama.cover)}" alt="" loading="lazy" decoding="async" />` : "";
+                return `<article class="card" data-drama="${escapeHtml(drama.id)}" id="reel-${escapeHtml(drama.id)}" aria-label="${escapeHtml(drama.title)}">
+                    <div class="brand">${drama.id === this.#current ? `<p class="showing">${REEL}<span>Now Showing</span></p>` : ""}<button class="share" type="button" aria-label="${escapeHtml(`Share ${drama.title}`)}" title="Share">${SHARE}</button></div>
+                    <div class="body">
+                      <button class="cover${drama.cover ? "" : " nocover"}" type="button" aria-label="${escapeHtml(label)}"${out.length ? "" : " disabled"}>
+                        <span class="fallback">${escapeHtml(drama.title)}</span>${picture}
+                      </button>
+                      <div class="info">
+                        <h2 class="title">${escapeHtml(drama.title)}</h2>
+                        <p class="passage">${drama.passage ? `${escapeHtml(drama.passage)} · KJV` : ""}</p>
+                        <p class="desc">${escapeHtml(drama.description)}</p>
+                        <p class="status">${this.#statusLine(drama, out, watched, next, now)}</p>
+                      </div>
+                    </div>
+                    <div class="rail"><div class="parts" role="list" aria-label="${escapeHtml(`${drama.title}: episodes`)}">${this.#chips(drama, out, watched, next, now)}</div></div>
+                  </article>`;
+            })
+            .join("");
+        shelf.querySelectorAll(".cover img").forEach((picture) =>
+            picture.addEventListener("error", () => picture.closest(".cover").classList.add("nocover"), { once: true }),
+        );
+        shelf.querySelectorAll(".part img").forEach((picture) =>
             picture.addEventListener("error", () => picture.remove(), { once: true }),
         );
-        this.#bringIntoView(root.querySelector(".part.next"));
-
-        const more = root.querySelector(".more");
-        const others = live.filter((item) => item.id !== drama.id);
-        more.hidden = others.length === 0;
-        more.innerHTML =
-            (others.length ? `<span>More reels:</span>` : "") +
-            others
-                .map((item) => `<button class="other" type="button" data-drama="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`)
-                .join("");
-
-        this.#openRequested(drama, out);
+        shelf.querySelectorAll(".parts").forEach((parts) => {
+            this.#setUpRail(parts);
+            this.#bringIntoView(parts.querySelector(".part.next"), parts);
+        });
+        if (!this.#shown) {
+            this.#shown = true;
+            // A link to one drama (?reel=<drama>) lands on its card.
+            const target = this.#dramaId && shelf.querySelector(`#reel-${CSS.escape(this.#dramaId)}`);
+            if (target) {
+                requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+            }
+        }
     }
 
     /**
@@ -959,8 +1107,7 @@ export class DailyGraceReels extends HTMLElement {
     }
 
     /** Slide the strip so this part shows (the reader's next one), without moving the page. */
-    #bringIntoView(chip) {
-        const parts = this.#root.querySelector(".parts");
+    #bringIntoView(chip, parts = this.#root.querySelector(".parts")) {
         if (chip) {
             const left = chip.offsetLeft - parts.offsetLeft - 14;
             const right = left + chip.offsetWidth + 28;

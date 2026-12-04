@@ -23,11 +23,13 @@
  *   { "series", "playlist_id", "current_drama_id", "dramas": [ { "id", "title", "passage",
  *     "description", "cover", "playlist_id", "episodes": [ { "id", "part",
  *     "kind" ("full" for the full cut), "title", "name", "passage",
- *     "description", "youtube_id", "release", "duration", "cover" } ] } ] }
+ *     "description", "youtube_id", "showing_date", "release", "duration", "cover" } ] } ] }
  * (playlist_id is kept for reference; the card no longer links to the playlist.)
- * A part is out once it has a youtube_id and its release time (ISO 8601 with
- * its time zone) has passed, so a scheduled upload can be listed ahead of
- * time and appears at the moment YouTube makes it public. Covers are paths from
+ * A part is out once it has a youtube_id and its showing_date ("2026-12-04") has come in the
+ * reader's own time zone: from that day on it plays and its thumbnail is enabled; before it, the
+ * thumbnail is disabled and says when ("See it Saturday", "See it Dec 14"). A part with no
+ * showing_date falls back to its release time (ISO 8601 with its time zone), so a scheduled upload
+ * can appear at the moment YouTube makes it public. Covers are paths from
  * the site's root (assets/images/reels/<drama>/; the root is the folder above
  * the data file's assets/ folder, so they work from any page) or "media:" URLs
  * (settings.js); the player fits the largest 9:16 frame in the window. The file is fetched with cache revalidation,
@@ -434,13 +436,19 @@ const shortLabel = (episode) => (episode.kind === "full" ? "Full story" : `Ep. $
 /** "Episode 2" for a part, "Full story" for the full cut. */
 const partLabel = (episode) => (episode.kind === "full" ? "Full story" : `Episode ${episode.part}`);
 
-/** When a part still to come arrives: "Wed 7 PM" within the week, "Dec 14" after, "Soon" when unknown. */
+/**
+ * When a part still to come arrives: "Wed 7 PM" within the week ("Wednesday" for a showing date,
+ * which has no time), "Dec 14" after, "Soon" when unknown.
+ */
 function arrives(episode, now) {
     if (!Number.isFinite(episode.releaseAt)) {
         return "Soon";
     }
     const when = new Date(episode.releaseAt);
     if (episode.releaseAt - now < WEEK) {
+        if (episode.dateOnly) {
+            return new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(when);
+        }
         const day = new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(when);
         let time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(when);
         // "7:00 PM" reads as "7 PM"; a 24-hour "19:00" keeps its minutes.
@@ -450,6 +458,21 @@ function arrives(episode, now) {
         return `${day} ${time}`;
     }
     return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(when);
+}
+
+/**
+ * When a part comes out: the start of its showing_date ("2026-12-04") in the reader's own time
+ * zone, or else its release time. dateOnly marks a showing date, which has no time to show.
+ */
+function releaseOf(episode) {
+    const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(episode.showing_date ?? "").trim());
+    if (day) {
+        return {
+            releaseAt: new Date(Number(day[1]), Number(day[2]) - 1, Number(day[3])).getTime(),
+            dateOnly: true,
+        };
+    }
+    return { releaseAt: Date.parse(episode.release ?? ""), dateOnly: false };
 }
 
 /**
@@ -480,13 +503,13 @@ export function readDramas(data, root = document.baseURI) {
                     ...episode,
                     youtube_id: String(episode.youtube_id ?? "").trim(),
                     cover: picture(episode.cover),
-                    releaseAt: Date.parse(episode.release ?? ""),
+                    ...releaseOf(episode),
                 }))
                 .sort((a, b) => (a.kind === "full") - (b.kind === "full") || (a.part ?? 0) - (b.part ?? 0)),
         }));
 }
 
-/** Out: it has a YouTube ID and its release time has passed (in preview, the ID is enough). */
+/** Out: it has a YouTube ID and its showing date (or release time) has come (in preview, the ID is enough). */
 export function isOut(episode, now, preview = false) {
     if (!episode.youtube_id) {
         return false;
@@ -841,6 +864,8 @@ export class DailyGraceReels extends HTMLElement {
                 }
                 const length = clock(episode.duration);
                 const when = isPlayable ? "" : arrives(episode, now);
+                // A part with a showing date reads "See it Saturday" (or "See it Dec 14") under its thumbnail.
+                const comingLabel = episode.dateOnly && Number.isFinite(episode.releaseAt) ? `See it ${when}` : when;
                 const num = seen ? TICK : escapeHtml(episode.kind === "full" ? "★" : episode.part);
                 const state = isPlayable ? (seen ? ", watched" : "") : `, arrives ${when}`;
                 const picture = episode.cover ? `<img src="${escapeHtml(episode.cover)}" alt="" loading="lazy" decoding="async" draggable="false" />` : "";
@@ -849,7 +874,7 @@ export class DailyGraceReels extends HTMLElement {
                     aria-label="${escapeHtml(`${partLabel(episode)}: ${episode.title}${state}`)}">
                     <span class="thumb">${picture}<span class="num">${num}</span>${isPlayable && length ? `<span class="dur">${length}</span>` : ""}</span>
                     <span class="label">${escapeHtml(partLabel(episode))}</span>
-                    <span class="meta">${escapeHtml(isPlayable ? episode.title : when)}</span>
+                    <span class="meta">${escapeHtml(isPlayable ? episode.title : comingLabel)}</span>
                   </button>`;
             })
             .join("");

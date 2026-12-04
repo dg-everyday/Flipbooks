@@ -249,6 +249,32 @@ test("a scheduled part appears at its release time", async ({ page }) => {
     await expect(chip(page, "ep3")).toContainText("The Garment");
 });
 
+test("a part with a showing_date plays from the start of that day, whatever its release time", async ({ page }) => {
+    // Part 3 shows on Dec 16, so its release time that evening no longer holds it back.
+    const data = {
+        ...DATA,
+        dramas: [
+            DATA.dramas[0],
+            {
+                ...DATA.dramas[1],
+                episodes: DATA.dramas[1].episodes.map((item) =>
+                    item.id === "ep3" ? { ...item, showing_date: "2026-12-16" } : item,
+                ),
+            },
+        ],
+    };
+    await page.clock.install({ time: new Date("2026-12-15T23:59:30+08:00") });
+    await setUp(page, { data });
+    await page.goto(PAGE);
+    await expect(chip(page, "ep3")).toBeDisabled();
+    // A showing date has no time of day: the thumbnail says the day only, in full.
+    await expect(chip(page, "ep3").locator(".meta")).toHaveText("See it Wednesday");
+    await expect(chip(page, "ep3")).toHaveAttribute("aria-label", "Episode 3: The Garment, arrives Wednesday");
+    await page.clock.runFor(60_000);
+    await expect(chip(page, "ep3")).toBeEnabled();
+    await expect(chip(page, "ep3")).toContainText("The Garment");
+});
+
 test("?reels-preview shows every uploaded part before launch", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-11-30T12:00:00+08:00"));
     await setUp(page);
@@ -734,15 +760,22 @@ test("the Reels page is in the Bible Study Guides menu, after the Archives", asy
     expect(hrefs[archives + 1]).toMatch(/daily-grace-reels\.html$/);
 });
 
-test("the live data: The Fourth Man is Now Showing, and Part 4 and the full cut wait for their days", () => {
+test("the live data: The Fourth Man is Now Showing, one part a day from Dec 1, the full cut on Dec 5", () => {
     const data = JSON.parse(readFileSync(new URL("../assets/dg-reels.json", import.meta.url), "utf8"));
     expect(data.current_drama_id).toBe("fourth-man");
-    const drama = data.dramas.find((item) => item.id === data.current_drama_id);
-    expect(drama).toBeTruthy();
-    const release = Object.fromEntries(drama.episodes.map((item) => [item.id, Date.parse(item.release)]));
-    expect(release.ep4).toBe(Date.parse("2026-12-04T20:00:00+08:00"));
-    expect(release.full).toBe(Date.parse("2026-12-05T20:00:00+08:00"));
-    for (const item of drama.episodes) {
-        expect(item.youtube_id).toMatch(/^[\w-]{11}$/);
+    const showing = (id) =>
+        Object.fromEntries(data.dramas.find((item) => item.id === id).episodes.map((item) => [item.id, item.showing_date]));
+    expect(showing("fourth-man")).toEqual({
+        ep1: "2026-12-01",
+        ep2: "2026-12-02",
+        ep3: "2026-12-03",
+        ep4: "2026-12-04",
+        full: "2026-12-05",
+    });
+    expect(Object.values(showing("framed"))).toEqual(Array(5).fill("2026-12-01"));
+    for (const drama of data.dramas) {
+        for (const item of drama.episodes) {
+            expect(item.youtube_id).toMatch(/^[\w-]{11}$/);
+        }
     }
 });

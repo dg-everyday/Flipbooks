@@ -404,6 +404,56 @@ PLANS = [
         "cover": {"symbol": "Titus"},
         "episodes": [f"titus-{n:02d}" for n in range(0, 4)],
     },
+    {
+        "id": "1peter",
+        "title": "1 Peter",
+        "subtitle": "A Lively Hope",
+        "about": "Peter writes to believers scattered far from home and suffering for their faith: "
+                 "a living hope through the risen Jesus, a chosen people, ready to give an answer, "
+                 "and casting all your care upon him, for he careth for you.",
+        "cover": {"symbol": "1 Peter"},
+        "episodes": [f"1peter-{n:02d}" for n in range(0, 6)],
+    },
+    {
+        "id": "2peter",
+        "title": "2 Peter",
+        "subtitle": "Grow in Grace",
+        "about": "Peter’s last letter: add to your faith, remember that we saw his majesty on the "
+                 "holy mount, beware of false teachers, and wait patiently, for one day is with the "
+                 "Lord as a thousand years, and he is not willing that any should perish.",
+        "cover": {"symbol": "2 Peter"},
+        "episodes": [f"2peter-{n:02d}" for n in range(0, 4)],
+    },
+    {
+        "id": "2john",
+        "title": "2 John",
+        "subtitle": "Walking in Truth and Love",
+        "about": "A short letter from John the elder to the elect lady and her children: walk in "
+                 "truth, love one another, and do not be fooled by those who deny that Jesus Christ "
+                 "is come in the flesh.",
+        "cover": {"symbol": "2 John"},
+        "episodes": [f"2john-{n:02d}" for n in range(0, 2)],
+    },
+    {
+        "id": "3john",
+        "title": "3 John",
+        "subtitle": "No Greater Joy",
+        "about": "John the elder writes to his friend Gaius: I have no greater joy than to hear "
+                 "that my children walk in truth. Welcome travelling believers, and follow not that "
+                 "which is evil, but that which is good.",
+        "cover": {"symbol": "3 John"},
+        "episodes": [f"3john-{n:02d}" for n in range(0, 2)],
+    },
+    {
+        "id": "jude",
+        "title": "Jude",
+        "subtitle": "Able to Keep You from Falling",
+        "about": "A short, urgent letter from Jude, brother of James: earnestly contend for the "
+                 "faith, keep yourselves in the love of God, and trust him that is able to keep you "
+                 "from falling.",
+        "cover": {"symbol": "Jude"},
+        "episodes": [f"jude-{n:02d}" for n in range(0, 2)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

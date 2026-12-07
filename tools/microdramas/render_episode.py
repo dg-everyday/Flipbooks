@@ -15,7 +15,9 @@ those shots, silent, to render/<name>-preview.mp4 (quick to check a move or an e
 Shot length is the narration length plus a lead-in (vo_at) and a tail, unless the shot gives
 "dur". Times inside a shot are seconds from the shot's start, or "vo+1.2" for seconds from the
 start of its narration. Times in music cues are "s8" (start of shot 8), "e8" (end of shot 8),
-optionally with +/- seconds ("s8+1.5", "e14-0.6").
+optionally with +/- seconds ("s8+1.5", "e14-0.6"). A music cue's "lowpass": 600 keeps only
+what is below 600 Hz (music heard from far away); its "lufs" is still measured on the unfiltered
+track, so a filtered cue comes out quieter than the number says.
 
 Pictures
   move      {"z": [z0, z1], "c": [[x0, y0], [x1, y1]], "ease", "span", "shake"}: camera zoom and
@@ -50,7 +52,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
 FONTS = "C:/Windows/Fonts/"
-CAPTION_BOTTOM = 1450          # captions sit above the platform UI at the bottom
+CAPTION_BOTTOM = 1450          # captions sit above the platform UI at the bottom (a shot's
+                               # "cap_bottom": 0.45 moves its caption up, as a fraction of H)
 CAPTION_WIDTH = 860            # and clear of the button column on the right
 UPSCALE = 2                    # stills are upscaled once so slow zooms stay sharp
 
@@ -575,7 +578,8 @@ def render_shot(job):
                 c0 = local_time(shot, shot.get("cap_at", "vo+0"))
                 if lt >= c0:
                     a = min((lt - c0) / 0.15, 1.0)
-                    overlay(frame, cap, 0, CAPTION_BOTTOM - cap.shape[0] + int(10 * (1 - a)), a)
+                    bottom = int(shot["cap_bottom"] * H) if "cap_bottom" in shot else CAPTION_BOTTOM
+                    overlay(frame, cap, 0, bottom - cap.shape[0] + int(10 * (1 - a)), a)
         if grains and kind != "card":
             frame += grains[f % len(grains)]
         enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
@@ -707,6 +711,10 @@ def render_audio(edit, root, total, mix_path, stem_path):
         t0, t1 = global_time(edit, cue["start"]), global_time(edit, cue["end"])
         offset = t0 if cue.get("offset") == "sync" else float(cue.get("offset", 0))
         part = fit(clip, t1 - t0, offset)
+        if cue.get("lowpass"):                 # heard from far off: only the low end carries
+            from scipy.signal import butter, sosfilt
+            sos = butter(2, cue["lowpass"], "lowpass", fs=SR, output="sos")
+            part = sosfilt(sos, part, axis=0).astype(np.float32)
         gain = db(cue["lufs"] - lufs(clip[:min(len(clip), 60 * SR)]))
         place(music, part, t0, gain, cue.get("fade_in", 0), cue.get("fade_out", 0))
     music *= duck_curve(vo, mix["duck_db"])

@@ -10,6 +10,7 @@ import json
 import os
 import subprocess
 import time
+import urllib.error
 import urllib.request
 
 URL = "https://mcp.higgsfield.ai/mcp"
@@ -39,7 +40,22 @@ class Session:
         req.add_header("Accept", "application/json, text/event-stream")
         if self.session:
             req.add_header("Mcp-Session-Id", self.session)
-        with urllib.request.urlopen(req, timeout=120) as r:
+        # urlopen raises URLError only while connecting and sending (the TCP connect, the TLS
+        # handshake, the request bytes), before any response; an error while waiting for the
+        # response is raised bare. So a URLError means the request never fully reached the server,
+        # and retrying it cannot submit a job twice. (Some networks drop about half of new
+        # connections to Cloudflare, Higgsfield's front end: 2026-12-07.)
+        for attempt in range(8):
+            try:
+                r = urllib.request.urlopen(req, timeout=120)
+                break
+            except urllib.error.HTTPError:
+                raise
+            except urllib.error.URLError:
+                if attempt == 7:
+                    raise
+                time.sleep(2 + 2 * attempt)
+        with r:
             self.session = r.headers.get("Mcp-Session-Id") or self.session
             raw = r.read().decode()
         data = raw

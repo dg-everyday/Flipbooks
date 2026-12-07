@@ -3034,6 +3034,115 @@
      "label": "Titus 3"
     }
    ]
+  },
+  {
+   "id": "1peter",
+   "title": "1 Peter",
+   "subtitle": "A Lively Hope",
+   "about": "Peter writes to believers scattered far from home and suffering for their faith: a living hope through the risen Jesus, a chosen people, ready to give an answer, and casting all your care upon him, for he careth for you.",
+   "cover": "media:images/symbols/1%20Peter-symbol.svg",
+   "episodes": [
+    {
+     "id": "1peter-00",
+     "label": "Meet 1 Peter"
+    },
+    {
+     "id": "1peter-01",
+     "label": "1 Peter 1"
+    },
+    {
+     "id": "1peter-02",
+     "label": "1 Peter 2"
+    },
+    {
+     "id": "1peter-03",
+     "label": "1 Peter 3"
+    },
+    {
+     "id": "1peter-04",
+     "label": "1 Peter 4"
+    },
+    {
+     "id": "1peter-05",
+     "label": "1 Peter 5"
+    }
+   ]
+  },
+  {
+   "id": "2peter",
+   "title": "2 Peter",
+   "subtitle": "Grow in Grace",
+   "about": "Peter’s last letter: add to your faith, remember that we saw his majesty on the holy mount, beware of false teachers, and wait patiently, for one day is with the Lord as a thousand years, and he is not willing that any should perish.",
+   "cover": "media:images/symbols/2%20Peter-symbol.svg",
+   "episodes": [
+    {
+     "id": "2peter-00",
+     "label": "Meet 2 Peter"
+    },
+    {
+     "id": "2peter-01",
+     "label": "2 Peter 1"
+    },
+    {
+     "id": "2peter-02",
+     "label": "2 Peter 2"
+    },
+    {
+     "id": "2peter-03",
+     "label": "2 Peter 3"
+    }
+   ]
+  },
+  {
+   "id": "2john",
+   "title": "2 John",
+   "subtitle": "Walking in Truth and Love",
+   "about": "A short letter from John the elder to the elect lady and her children: walk in truth, love one another, and do not be fooled by those who deny that Jesus Christ is come in the flesh.",
+   "cover": "media:images/symbols/2%20John-symbol.svg",
+   "episodes": [
+    {
+     "id": "2john-00",
+     "label": "Meet 2 John"
+    },
+    {
+     "id": "2john-01",
+     "label": "2 John 1"
+    }
+   ]
+  },
+  {
+   "id": "3john",
+   "title": "3 John",
+   "subtitle": "No Greater Joy",
+   "about": "John the elder writes to his friend Gaius: I have no greater joy than to hear that my children walk in truth. Welcome travelling believers, and follow not that which is evil, but that which is good.",
+   "cover": "media:images/symbols/3%20John-symbol.svg",
+   "episodes": [
+    {
+     "id": "3john-00",
+     "label": "Meet 3 John"
+    },
+    {
+     "id": "3john-01",
+     "label": "3 John 1"
+    }
+   ]
+  },
+  {
+   "id": "jude",
+   "title": "Jude",
+   "subtitle": "Able to Keep You from Falling",
+   "about": "A short, urgent letter from Jude, brother of James: earnestly contend for the faith, keep yourselves in the love of God, and trust him that is able to keep you from falling.",
+   "cover": "media:images/symbols/Jude-symbol.svg",
+   "episodes": [
+    {
+     "id": "jude-00",
+     "label": "Meet Jude"
+    },
+    {
+     "id": "jude-01",
+     "label": "Jude 1"
+    }
+   ]
   }
  ],
  "episodes": {
@@ -3462,6 +3571,92 @@
     "22:14",
     "22:17",
     "22:34"
+   ]
+  },
+  "1peter-00": {
+   "title": "Meet the First Letter of Peter",
+   "label": "Meet 1 Peter",
+   "book": "1 Peter",
+   "chapter": null,
+   "art": "media:images/symbols/1%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/1peter/1peter-00.webm?v=2280",
+   "seconds": 228.0,
+   "question": "Peter once denied Jesus, but Jesus forgave him and gave him a job to do. What does Peter’s story teach you about failure and forgiveness?",
+   "keys": []
+  },
+  "1peter-01": {
+   "title": "Whom Having Not Seen, Ye Love",
+   "label": "1 Peter 1",
+   "book": "1 Peter",
+   "chapter": 1,
+   "art": "media:images/symbols/1%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/1peter/1peter-01.webm?v=4542",
+   "seconds": 454.2,
+   "question": "Peter said trials test our faith like fire tests gold. How has a hard time in your life made your faith stronger?",
+   "keys": [
+    "1:3",
+    "1:8",
+    "1:19"
+   ]
+  },
+  "1peter-02": {
+   "title": "A Chosen Generation, a Royal Priesthood",
+   "label": "1 Peter 2",
+   "book": "1 Peter",
+   "chapter": 2,
+   "art": "media:images/symbols/1%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/1peter/1peter-02.webm?v=4779",
+   "seconds": 477.9,
+   "question": "Peter said believers are living stones, built together into a spiritual house. What do you think it means that God builds his house out of people, fitted together?",
+   "keys": [
+    "2:2",
+    "2:9",
+    "2:24"
+   ]
+  },
+  "1peter-03": {
+   "title": "Be Ready Always to Give an Answer",
+   "label": "1 Peter 3",
+   "book": "1 Peter",
+   "chapter": 3,
+   "art": "media:images/symbols/1%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/1peter/1peter-03.webm?v=4493",
+   "seconds": 449.3,
+   "question": "Peter said to be ready to give an answer for the hope that is in you, with gentleness and respect. Why do you think it matters how we talk about our faith, not just what we say?",
+   "keys": [
+    "3:9",
+    "3:15",
+    "3:18"
+   ]
+  },
+  "1peter-04": {
+   "title": "Charity Shall Cover the Multitude of Sins",
+   "label": "1 Peter 4",
+   "book": "1 Peter",
+   "chapter": 4,
+   "art": "media:images/symbols/1%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/1peter/1peter-04.webm?v=4718",
+   "seconds": 471.8,
+   "question": "Peter said love covers a multitude of sins. What do you think it means for love to cover sins, without pretending they do not matter?",
+   "keys": [
+    "4:8",
+    "4:10",
+    "4:16"
+   ]
+  },
+  "1peter-05": {
+   "title": "Casting All Your Care upon Him",
+   "label": "1 Peter 5",
+   "book": "1 Peter",
+   "chapter": 5,
+   "art": "media:images/symbols/1%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/1peter/1peter-05.webm?v=4587",
+   "seconds": 458.7,
+   "question": "Peter said to cast all your care upon God, because he cares for you. What is one worry you need to give to God today?",
+   "keys": [
+    "5:5",
+    "5:7",
+    "5:8"
    ]
   },
   "1samuel-00": {
@@ -4127,6 +4322,32 @@
     "6:12"
    ]
   },
+  "2john-00": {
+   "title": "Meet the Second Letter of John",
+   "label": "Meet 2 John",
+   "book": "2 John",
+   "chapter": null,
+   "art": "media:images/symbols/2%20John-symbol.svg",
+   "audio": "media:audio/bible-walk/2john/2john-00.webm?v=1953",
+   "seconds": 195.3,
+   "question": "John put truth and love together in this short letter. Why do you think we need both, and not just one or the other?",
+   "keys": []
+  },
+  "2john-01": {
+   "title": "Walking in Truth and Love",
+   "label": "2 John 1",
+   "book": "2 John",
+   "chapter": 1,
+   "art": "media:images/symbols/2%20John-symbol.svg",
+   "audio": "media:audio/bible-walk/2john/2john-01.webm?v=4676",
+   "seconds": 467.6,
+   "question": "John said love means walking after God’s commandments. How are love and obedience connected?",
+   "keys": [
+    "1:4",
+    "1:6",
+    "1:9"
+   ]
+  },
   "2kings-00": {
    "title": "Meet the Second Book of Kings",
    "label": "Meet 2 Kings",
@@ -4511,6 +4732,62 @@
     "25:12",
     "25:13",
     "25:28"
+   ]
+  },
+  "2peter-00": {
+   "title": "Meet the Second Letter of Peter",
+   "label": "Meet 2 Peter",
+   "book": "2 Peter",
+   "chapter": null,
+   "art": "media:images/symbols/2%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/2peter/2peter-00.webm?v=2107",
+   "seconds": 210.7,
+   "question": "Peter knew this was his last letter, so he told the believers to remember the truth. What is one thing about God that you never want to forget?",
+   "keys": []
+  },
+  "2peter-01": {
+   "title": "Add to Your Faith",
+   "label": "2 Peter 1",
+   "book": "2 Peter",
+   "chapter": 1,
+   "art": "media:images/symbols/2%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/2peter/2peter-01.webm?v=4402",
+   "seconds": 440.2,
+   "question": "Peter said he was an eyewitness of Jesus’ glory, not a teller of made up stories. Why does it matter that the Bible was written by people who saw these things happen?",
+   "keys": [
+    "1:5",
+    "1:16",
+    "1:21"
+   ]
+  },
+  "2peter-02": {
+   "title": "The Lord Knoweth How to Deliver the Godly",
+   "label": "2 Peter 2",
+   "book": "2 Peter",
+   "chapter": 2,
+   "art": "media:images/symbols/2%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/2peter/2peter-02.webm?v=4218",
+   "seconds": 421.8,
+   "question": "Peter said false teachers are like wells without water, promising much but giving nothing. How can you tell the difference between a true teacher of God’s word and a false one?",
+   "keys": [
+    "2:1",
+    "2:5",
+    "2:9"
+   ]
+  },
+  "2peter-03": {
+   "title": "Grow in Grace",
+   "label": "2 Peter 3",
+   "book": "2 Peter",
+   "chapter": 3,
+   "art": "media:images/symbols/2%20Peter-symbol.svg",
+   "audio": "media:audio/bible-walk/2peter/2peter-03.webm?v=4171",
+   "seconds": 417.1,
+   "question": "Peter said God is patient, not willing that any should perish. How does it change the way you think about waiting for Jesus, to know that the waiting is because of God’s love?",
+   "keys": [
+    "3:8",
+    "3:9",
+    "3:18"
    ]
   },
   "2samuel-00": {
@@ -5009,6 +5286,32 @@
     "4:2",
     "4:7",
     "4:8"
+   ]
+  },
+  "3john-00": {
+   "title": "Meet the Third Letter of John",
+   "label": "Meet 3 John",
+   "book": "3 John",
+   "chapter": null,
+   "art": "media:images/symbols/3%20John-symbol.svg",
+   "audio": "media:audio/bible-walk/3john/3john-00.webm?v=1944",
+   "seconds": 194.4,
+   "question": "In this letter, Gaius welcomed others, Diotrephes pushed them away, and Demetrius was known for doing good. Which of these three would you most like to be like? Why?",
+   "keys": []
+  },
+  "3john-01": {
+   "title": "I Have No Greater Joy",
+   "label": "3 John 1",
+   "book": "3 John",
+   "chapter": 1,
+   "art": "media:images/symbols/3%20John-symbol.svg",
+   "audio": "media:audio/bible-walk/3john/3john-01.webm?v=4430",
+   "seconds": 443.0,
+   "question": "John said, I have no greater joy than to hear that my children walk in truth. Who are the people who would be most glad to see you walking with God?",
+   "keys": [
+    "1:2",
+    "1:4",
+    "1:11"
    ]
   },
   "acts-00": {
@@ -9385,6 +9688,32 @@
     "24:15",
     "24:24",
     "24:31"
+   ]
+  },
+  "jude-00": {
+   "title": "Meet the Letter of Jude",
+   "label": "Meet Jude",
+   "book": "Jude",
+   "chapter": null,
+   "art": "media:images/symbols/Jude-symbol.svg",
+   "audio": "media:audio/bible-walk/jude/jude-00.webm?v=2201",
+   "seconds": 220.1,
+   "question": "Jude may have grown up with Jesus and not believed at first, but later he called himself Jesus’ servant. What does Jude’s story tell you about how God can change people?",
+   "keys": []
+  },
+  "jude-01": {
+   "title": "Able to Keep You from Falling",
+   "label": "Jude 1",
+   "book": "Jude",
+   "chapter": 1,
+   "art": "media:images/symbols/Jude-symbol.svg",
+   "audio": "media:audio/bible-walk/jude/jude-01.webm?v=4731",
+   "seconds": 473.1,
+   "question": "Jude said, keep yourselves in the love of God, and then praised God, who is able to keep us from falling. What is our part, and what is God’s part, in keeping us close to him?",
+   "keys": [
+    "1:3",
+    "1:21",
+    "1:24"
    ]
   },
   "judges-00": {

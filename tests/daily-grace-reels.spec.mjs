@@ -760,11 +760,18 @@ test("the Reels page is in the Bible Study Guides menu, after the Archives", asy
     expect(hrefs[archives + 1]).toMatch(/daily-grace-reels\.html$/);
 });
 
-test("the live data: The Fourth Man is Now Showing, one part a day from Dec 1, the full cut on Dec 5", () => {
+test("the live data: The Father Who Ran is Now Showing, one part a day from Dec 7, the full cut on Dec 11", () => {
     const data = JSON.parse(readFileSync(new URL("../assets/dg-reels.json", import.meta.url), "utf8"));
-    expect(data.current_drama_id).toBe("fourth-man");
+    expect(data.current_drama_id).toBe("father-who-ran");
     const showing = (id) =>
         Object.fromEntries(data.dramas.find((item) => item.id === id).episodes.map((item) => [item.id, item.showing_date]));
+    expect(showing("father-who-ran")).toEqual({
+        ep1: "2026-12-07",
+        ep2: "2026-12-08",
+        ep3: "2026-12-09",
+        ep4: "2026-12-10",
+        full: "2026-12-11",
+    });
     expect(showing("fourth-man")).toEqual({
         ep1: "2026-12-01",
         ep2: "2026-12-02",

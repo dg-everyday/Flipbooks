@@ -1,7 +1,7 @@
 {
     "series": "Daily Grace Reels",
     "playlist_id": "",
-    "current_drama_id": "fourth-man",
+    "current_drama_id": "father-who-ran",
     "dramas": [
         {
             "id": "framed",
@@ -150,6 +150,81 @@
                     "release": "2026-12-05T20:00:00+08:00",
                     "duration": 462,
                     "cover": "assets/images/reels/fourth-man/full.webp"
+                }
+            ]
+        },
+        {
+            "id": "father-who-ran",
+            "title": "The Father Who Ran",
+            "passage": "Luke 15",
+            "description": "A younger son asks for his share of everything his father owns, and leaves for a far country. When the money runs out, he comes home with a speech ready, and his father does something no one expects. A four-part vertical drama from Luke 15, King James Version.",
+            "cover": "assets/images/reels/father-who-ran/cover.webp",
+            "playlist_id": "PLO73ZwyAdCh0",
+            "episodes": [
+                {
+                    "id": "ep1",
+                    "part": 1,
+                    "title": "Give Me My Share",
+                    "name": "The Father Who Ran · Part 1: Give Me My Share",
+                    "passage": "Luke 15:11–14",
+                    "description": "Jesus told a story about a man with two sons. The younger one asks for his inheritance now, while his father is still sitting in front of him. The father says nothing and divides his living between them. Not many days later, the younger son sells everything, walks out of the gate and spends it all in a far country. Then the famine comes.",
+                    "youtube_id": "23AbsBgA29Q",
+                    "showing_date": "2026-12-07",
+                    "release": "2026-12-07T00:00:00+08:00",
+                    "duration": 94,
+                    "cover": "assets/images/reels/father-who-ran/ep1.webp"
+                },
+                {
+                    "id": "ep2",
+                    "part": 2,
+                    "title": "The Pig Pen",
+                    "name": "The Father Who Ran · Part 2: The Pig Pen",
+                    "passage": "Luke 15:15–19",
+                    "description": "The money is gone and the famine has come. The rich man's son hires himself out to a stranger and ends up feeding pigs, hungry enough to want their food, and no one gives him anything. Then he comes to himself. His father's hired men have bread to spare. He gets up, and on the long road home he practises a speech: three lines, over and over.",
+                    "youtube_id": "46CJfell6Ug",
+                    "showing_date": "2026-12-08",
+                    "release": "2026-12-08T00:00:00+08:00",
+                    "duration": 100,
+                    "cover": "assets/images/reels/father-who-ran/ep2.webp"
+                },
+                {
+                    "id": "ep3",
+                    "part": 3,
+                    "title": "A Great Way Off",
+                    "name": "The Father Who Ran · Part 3: A Great Way Off",
+                    "passage": "Luke 15:20–24",
+                    "description": "An old man at his gate, watching the road. Far down it, a thin figure, barefoot and ragged, still rehearsing the speech he has carried all the way home. His father sees him while he is still a great way off, and runs. The son gets two lines of his speech out. The third never comes. Instead: the best robe, a ring, shoes for his feet, and a feast.",
+                    "youtube_id": "agenIPED7e4",
+                    "showing_date": "2026-12-09",
+                    "release": "2026-12-09T00:00:00+08:00",
+                    "duration": 113,
+                    "cover": "assets/images/reels/father-who-ran/ep3.webp"
+                },
+                {
+                    "id": "ep4",
+                    "part": 4,
+                    "title": "The Other Son",
+                    "name": "The Father Who Ran · Part 4: The Other Son",
+                    "passage": "Luke 15:25–32",
+                    "description": "Everyone was at the feast except one son. The elder brother comes in from the field, hears music and dancing, and will not go in. So his father comes out to him too: he ran down a road for one son, and he walks out of his own feast for the other. The last part of The Father Who Ran, and the question the parable leaves open.",
+                    "youtube_id": "SjRf8aTiqMM",
+                    "showing_date": "2026-12-10",
+                    "release": "2026-12-10T00:00:00+08:00",
+                    "duration": 139,
+                    "cover": "assets/images/reels/father-who-ran/ep4.webp"
+                },
+                {
+                    "id": "full",
+                    "kind": "full",
+                    "title": "The Full Story",
+                    "name": "The Father Who Ran · The Full Story",
+                    "passage": "Luke 15:11–32",
+                    "description": "A younger son asks for his share and spends it all in a far country. Starving in a pig pen, he comes home with a speech ready, and his father runs down the road to meet him. Then the elder brother hears the music and will not go in. All four parts of The Father Who Ran in one video, the story Jesus told in Luke 15, King James Version.",
+                    "youtube_id": "PBwZ8jhQyT0",
+                    "showing_date": "2026-12-11",
+                    "release": "2026-12-11T00:00:00+08:00",
+                    "duration": 435,
+                    "cover": "assets/images/reels/father-who-ran/full.webp"
                 }
             ]
         }

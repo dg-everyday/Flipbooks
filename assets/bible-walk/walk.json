@@ -3324,6 +3324,453 @@
      "label": "Job 42"
     }
    ]
+  },
+  {
+   "id": "micah",
+   "title": "Micah",
+   "subtitle": "To Do Justly, and to Love Mercy",
+   "about": "A country prophet speaks up for the poor in the days of King Hezekiah: swords beaten into plowshares, a ruler born in little Bethlehem, what the LORD requires, and a God who delights in mercy.",
+   "cover": "media:images/symbols/Micah-symbol.svg",
+   "episodes": [
+    {
+     "id": "micah-00",
+     "label": "Meet Micah"
+    },
+    {
+     "id": "micah-01",
+     "label": "Micah 1"
+    },
+    {
+     "id": "micah-02",
+     "label": "Micah 2"
+    },
+    {
+     "id": "micah-03",
+     "label": "Micah 3"
+    },
+    {
+     "id": "micah-04",
+     "label": "Micah 4"
+    },
+    {
+     "id": "micah-05",
+     "label": "Micah 5"
+    },
+    {
+     "id": "micah-06",
+     "label": "Micah 6"
+    },
+    {
+     "id": "micah-07",
+     "label": "Micah 7"
+    }
+   ]
+  },
+  {
+   "id": "habakkuk",
+   "title": "Habakkuk",
+   "subtitle": "The Just Shall Live by His Faith",
+   "about": "A prophet asks God hard questions, waits on the watchtower for the answer, and learns to rejoice in the LORD even when the fig tree does not blossom.",
+   "cover": "media:images/symbols/Habakkuk-symbol.svg",
+   "episodes": [
+    {
+     "id": "habakkuk-00",
+     "label": "Meet Habakkuk"
+    },
+    {
+     "id": "habakkuk-01",
+     "label": "Habakkuk 1"
+    },
+    {
+     "id": "habakkuk-02",
+     "label": "Habakkuk 2"
+    },
+    {
+     "id": "habakkuk-03",
+     "label": "Habakkuk 3"
+    }
+   ]
+  },
+  {
+   "id": "joel",
+   "title": "Joel",
+   "subtitle": "I Will Pour Out My Spirit",
+   "about": "After a plague of locusts, Joel calls the people to rend their hearts, promises that God will restore the years the locust hath eaten, and that he will pour out his Spirit on all flesh.",
+   "cover": "media:images/symbols/Joel-symbol.svg",
+   "episodes": [
+    {
+     "id": "joel-00",
+     "label": "Meet Joel"
+    },
+    {
+     "id": "joel-01",
+     "label": "Joel 1"
+    },
+    {
+     "id": "joel-02",
+     "label": "Joel 2"
+    },
+    {
+     "id": "joel-03",
+     "label": "Joel 3"
+    }
+   ]
+  },
+  {
+   "id": "amos",
+   "title": "Amos",
+   "subtitle": "Let Judgment Run Down as Waters",
+   "about": "A shepherd from Tekoa goes north to warn a rich, comfortable kingdom that cheats the poor: seek the LORD and live, and let justice roll down like a river.",
+   "cover": "media:images/symbols/Amos-symbol.svg",
+   "episodes": [
+    {
+     "id": "amos-00",
+     "label": "Meet Amos"
+    },
+    {
+     "id": "amos-01",
+     "label": "Amos 1"
+    },
+    {
+     "id": "amos-02",
+     "label": "Amos 2"
+    },
+    {
+     "id": "amos-03",
+     "label": "Amos 3"
+    },
+    {
+     "id": "amos-04",
+     "label": "Amos 4"
+    },
+    {
+     "id": "amos-05",
+     "label": "Amos 5"
+    },
+    {
+     "id": "amos-06",
+     "label": "Amos 6"
+    },
+    {
+     "id": "amos-07",
+     "label": "Amos 7"
+    },
+    {
+     "id": "amos-08",
+     "label": "Amos 8"
+    },
+    {
+     "id": "amos-09",
+     "label": "Amos 9"
+    }
+   ]
+  },
+  {
+   "id": "obadiah",
+   "title": "Obadiah",
+   "subtitle": "The Kingdom Shall Be the LORD’s",
+   "about": "The shortest book of the Old Testament: proud Edom, who stood by when Jerusalem fell, is warned, and the kingdom shall be the LORD’s.",
+   "cover": "media:images/symbols/Obadiah-symbol.svg",
+   "episodes": [
+    {
+     "id": "obadiah-00",
+     "label": "Meet Obadiah"
+    },
+    {
+     "id": "obadiah-01",
+     "label": "Obadiah 1"
+    }
+   ]
+  },
+  {
+   "id": "nahum",
+   "title": "Nahum",
+   "subtitle": "The LORD Is Good, a Strong Hold",
+   "about": "The fall of cruel Nineveh, the city that once repented in Jonah’s day: the LORD is slow to anger, and a strong hold in the day of trouble.",
+   "cover": "media:images/symbols/Nahum-symbol.svg",
+   "episodes": [
+    {
+     "id": "nahum-00",
+     "label": "Meet Nahum"
+    },
+    {
+     "id": "nahum-01",
+     "label": "Nahum 1"
+    },
+    {
+     "id": "nahum-02",
+     "label": "Nahum 2"
+    },
+    {
+     "id": "nahum-03",
+     "label": "Nahum 3"
+    }
+   ]
+  },
+  {
+   "id": "zephaniah",
+   "title": "Zephaniah",
+   "subtitle": "He Will Rejoice over Thee with Singing",
+   "about": "In young King Josiah’s day, Zephaniah warns of the day of the LORD, calls the meek to seek him, and ends with God rejoicing over his people with singing.",
+   "cover": "media:images/symbols/Zephaniah-symbol.svg",
+   "episodes": [
+    {
+     "id": "zephaniah-00",
+     "label": "Meet Zephaniah"
+    },
+    {
+     "id": "zephaniah-01",
+     "label": "Zephaniah 1"
+    },
+    {
+     "id": "zephaniah-02",
+     "label": "Zephaniah 2"
+    },
+    {
+     "id": "zephaniah-03",
+     "label": "Zephaniah 3"
+    }
+   ]
+  },
+  {
+   "id": "zechariah",
+   "title": "Zechariah",
+   "subtitle": "Not by Might, nor by Power",
+   "about": "Visions to encourage the builders who came home from Babylon: not by might, nor by power, but by my spirit; and a king who comes lowly, riding upon a colt.",
+   "cover": "media:images/symbols/Zechariah-symbol.svg",
+   "episodes": [
+    {
+     "id": "zechariah-00",
+     "label": "Meet Zechariah"
+    },
+    {
+     "id": "zechariah-01",
+     "label": "Zechariah 1"
+    },
+    {
+     "id": "zechariah-02",
+     "label": "Zechariah 2"
+    },
+    {
+     "id": "zechariah-03",
+     "label": "Zechariah 3"
+    },
+    {
+     "id": "zechariah-04",
+     "label": "Zechariah 4"
+    },
+    {
+     "id": "zechariah-05",
+     "label": "Zechariah 5"
+    },
+    {
+     "id": "zechariah-06",
+     "label": "Zechariah 6"
+    },
+    {
+     "id": "zechariah-07",
+     "label": "Zechariah 7"
+    },
+    {
+     "id": "zechariah-08",
+     "label": "Zechariah 8"
+    },
+    {
+     "id": "zechariah-09",
+     "label": "Zechariah 9"
+    },
+    {
+     "id": "zechariah-10",
+     "label": "Zechariah 10"
+    },
+    {
+     "id": "zechariah-11",
+     "label": "Zechariah 11"
+    },
+    {
+     "id": "zechariah-12",
+     "label": "Zechariah 12"
+    },
+    {
+     "id": "zechariah-13",
+     "label": "Zechariah 13"
+    },
+    {
+     "id": "zechariah-14",
+     "label": "Zechariah 14"
+    }
+   ]
+  },
+  {
+   "id": "malachi",
+   "title": "Malachi",
+   "subtitle": "Behold, I Will Send My Messenger",
+   "about": "The last book of the Old Testament: God says, I have loved you, calls his people back from careless worship, and promises a messenger to prepare the way.",
+   "cover": "media:images/symbols/Malachi-symbol.svg",
+   "episodes": [
+    {
+     "id": "malachi-00",
+     "label": "Meet Malachi"
+    },
+    {
+     "id": "malachi-01",
+     "label": "Malachi 1"
+    },
+    {
+     "id": "malachi-02",
+     "label": "Malachi 2"
+    },
+    {
+     "id": "malachi-03",
+     "label": "Malachi 3"
+    },
+    {
+     "id": "malachi-04",
+     "label": "Malachi 4"
+    }
+   ]
+  },
+  {
+   "id": "1corinthians",
+   "title": "1 Corinthians",
+   "subtitle": "The Greatest of These Is Charity",
+   "about": "Paul writes to a gifted but quarrelling church in the busy city of Corinth: the foolishness of the cross, one body with many members, the love chapter, and the great chapter on the resurrection: O death, where is thy sting?",
+   "cover": "media:images/symbols/1%20Corinthians-symbol.svg",
+   "episodes": [
+    {
+     "id": "1corinthians-00",
+     "label": "Meet 1 Corinthians"
+    },
+    {
+     "id": "1corinthians-01",
+     "label": "1 Corinthians 1"
+    },
+    {
+     "id": "1corinthians-02",
+     "label": "1 Corinthians 2"
+    },
+    {
+     "id": "1corinthians-03",
+     "label": "1 Corinthians 3"
+    },
+    {
+     "id": "1corinthians-04",
+     "label": "1 Corinthians 4"
+    },
+    {
+     "id": "1corinthians-05",
+     "label": "1 Corinthians 5"
+    },
+    {
+     "id": "1corinthians-06",
+     "label": "1 Corinthians 6"
+    },
+    {
+     "id": "1corinthians-07",
+     "label": "1 Corinthians 7"
+    },
+    {
+     "id": "1corinthians-08",
+     "label": "1 Corinthians 8"
+    },
+    {
+     "id": "1corinthians-09",
+     "label": "1 Corinthians 9"
+    },
+    {
+     "id": "1corinthians-10",
+     "label": "1 Corinthians 10"
+    },
+    {
+     "id": "1corinthians-11",
+     "label": "1 Corinthians 11"
+    },
+    {
+     "id": "1corinthians-12",
+     "label": "1 Corinthians 12"
+    },
+    {
+     "id": "1corinthians-13",
+     "label": "1 Corinthians 13"
+    },
+    {
+     "id": "1corinthians-14",
+     "label": "1 Corinthians 14"
+    },
+    {
+     "id": "1corinthians-15",
+     "label": "1 Corinthians 15"
+    },
+    {
+     "id": "1corinthians-16",
+     "label": "1 Corinthians 16"
+    }
+   ]
+  },
+  {
+   "id": "2corinthians",
+   "title": "2 Corinthians",
+   "subtitle": "My Grace Is Sufficient for Thee",
+   "about": "Paul opens his heart to the church in Corinth: the God of all comfort, treasure in earthen vessels, a new creature in Christ, a cheerful giver, and strength made perfect in weakness.",
+   "cover": "media:images/symbols/2%20Corinthians-symbol.svg",
+   "episodes": [
+    {
+     "id": "2corinthians-00",
+     "label": "Meet 2 Corinthians"
+    },
+    {
+     "id": "2corinthians-01",
+     "label": "2 Corinthians 1"
+    },
+    {
+     "id": "2corinthians-02",
+     "label": "2 Corinthians 2"
+    },
+    {
+     "id": "2corinthians-03",
+     "label": "2 Corinthians 3"
+    },
+    {
+     "id": "2corinthians-04",
+     "label": "2 Corinthians 4"
+    },
+    {
+     "id": "2corinthians-05",
+     "label": "2 Corinthians 5"
+    },
+    {
+     "id": "2corinthians-06",
+     "label": "2 Corinthians 6"
+    },
+    {
+     "id": "2corinthians-07",
+     "label": "2 Corinthians 7"
+    },
+    {
+     "id": "2corinthians-08",
+     "label": "2 Corinthians 8"
+    },
+    {
+     "id": "2corinthians-09",
+     "label": "2 Corinthians 9"
+    },
+    {
+     "id": "2corinthians-10",
+     "label": "2 Corinthians 10"
+    },
+    {
+     "id": "2corinthians-11",
+     "label": "2 Corinthians 11"
+    },
+    {
+     "id": "2corinthians-12",
+     "label": "2 Corinthians 12"
+    },
+    {
+     "id": "2corinthians-13",
+     "label": "2 Corinthians 13"
+    }
+   ]
   }
  ],
  "episodes": {
@@ -9101,6 +9548,647 @@
     "5:7",
     "5:11",
     "5:16"
+   ]
+  },
+  "job-00": {
+   "title": "Meet the Book of Job",
+   "label": "Meet Job",
+   "book": "Job",
+   "chapter": null,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-00.webm?v=2499",
+   "seconds": 249.9,
+   "question": "Job’s friends thought bad things only happen to bad people. Why do you think that idea is wrong?",
+   "keys": []
+  },
+  "job-01": {
+   "title": "The LORD Gave, and the LORD Hath Taken Away",
+   "label": "Job 1",
+   "book": "Job",
+   "chapter": 1,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-01.webm?v=4364",
+   "seconds": 436.4,
+   "question": "Satan said Job only loved God because of all the good things God had given him. Why do you think it matters whether we love God for what he gives, or for who he is?",
+   "keys": [
+    "1:8",
+    "1:21",
+    "1:22"
+   ]
+  },
+  "job-02": {
+   "title": "Shall We Receive Good at the Hand of God?",
+   "label": "Job 2",
+   "book": "Job",
+   "chapter": 2,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-02.webm?v=4622",
+   "seconds": 462.2,
+   "question": "Job’s friends sat with him in silence for a whole week. Why do you think quiet company can sometimes help more than words?",
+   "keys": [
+    "2:3",
+    "2:10",
+    "2:13"
+   ]
+  },
+  "job-03": {
+   "title": "The Thing Which I Greatly Feared",
+   "label": "Job 3",
+   "book": "Job",
+   "chapter": 3,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-03.webm?v=4671",
+   "seconds": 467.1,
+   "question": "Job poured out his deepest sadness to God, without pretending. Why do you think God wants us to be honest with him about how we feel?",
+   "keys": [
+    "3:17",
+    "3:25",
+    "3:26"
+   ]
+  },
+  "job-04": {
+   "title": "Thy Words Have Upholden Him That Was Falling",
+   "label": "Job 4",
+   "book": "Job",
+   "chapter": 4,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-04.webm?v=3836",
+   "seconds": 383.6,
+   "question": "Eliphaz thought that if something bad happens to you, you must have done something bad. Why is that idea wrong, and how could it hurt someone who is suffering?",
+   "keys": [
+    "4:3",
+    "4:4",
+    "4:17"
+   ]
+  },
+  "job-05": {
+   "title": "Man Is Born unto Trouble, as the Sparks Fly Upward",
+   "label": "Job 5",
+   "book": "Job",
+   "chapter": 5,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-05.webm?v=4206",
+   "seconds": 420.6,
+   "question": "Eliphaz said some true things, but used them in the wrong way. How can true words still hurt someone, if they are said at the wrong time, or in the wrong way?",
+   "keys": [
+    "5:7",
+    "5:9",
+    "5:17"
+   ]
+  },
+  "job-06": {
+   "title": "How Forcible Are Right Words",
+   "label": "Job 6",
+   "book": "Job",
+   "chapter": 6,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-06.webm?v=4044",
+   "seconds": 404.4,
+   "question": "Job said his friends were like a stream that dries up just when travellers need it. What makes a friend someone you can count on, when life is hard?",
+   "keys": [
+    "6:14",
+    "6:24",
+    "6:25"
+   ]
+  },
+  "job-07": {
+   "title": "What Is Man, That Thou Shouldest Magnify Him?",
+   "label": "Job 7",
+   "book": "Job",
+   "chapter": 7,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-07.webm?v=4130",
+   "seconds": 413.0,
+   "question": "Job and David both asked, what is man? But one felt watched, and the other felt loved. Why do you think pain can make us feel so differently about God?",
+   "keys": [
+    "7:6",
+    "7:11",
+    "7:17"
+   ]
+  },
+  "job-08": {
+   "title": "Thy Latter End Should Greatly Increase",
+   "label": "Job 8",
+   "book": "Job",
+   "chapter": 8,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-08.webm?v=3923",
+   "seconds": 392.3,
+   "question": "Bildad thought that good people always prosper, and bad people always suffer. Can you think of a story in the Bible where that was not true?",
+   "keys": [
+    "8:7",
+    "8:9",
+    "8:21"
+   ]
+  },
+  "job-09": {
+   "title": "Neither Is There Any Daysman Betwixt Us",
+   "label": "Job 9",
+   "book": "Job",
+   "chapter": 9,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-09.webm?v=4199",
+   "seconds": 419.9,
+   "question": "Job wished for someone to stand between him and God. How is Jesus the answer to Job’s wish?",
+   "keys": [
+    "9:2",
+    "9:10",
+    "9:33"
+   ]
+  },
+  "job-10": {
+   "title": "Thine Hands Have Made Me and Fashioned Me",
+   "label": "Job 10",
+   "book": "Job",
+   "chapter": 10,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-10.webm?v=4192",
+   "seconds": 419.2,
+   "question": "Even in his pain, Job remembered that God had made him, and been kind to him. Why is it helpful to remember God’s goodness in the past, when we are going through hard times now?",
+   "keys": [
+    "10:8",
+    "10:9",
+    "10:12"
+   ]
+  },
+  "job-11": {
+   "title": "Canst Thou by Searching Find Out God?",
+   "label": "Job 11",
+   "book": "Job",
+   "chapter": 11,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-11.webm?v=4039",
+   "seconds": 403.9,
+   "question": "Zophar said no one can fully understand God, but then acted as if he understood exactly why Job was suffering. Why is it important to be humble about what we know?",
+   "keys": [
+    "11:7",
+    "11:8",
+    "11:18"
+   ]
+  },
+  "job-12": {
+   "title": "In Whose Hand Is the Soul of Every Living Thing",
+   "label": "Job 12",
+   "book": "Job",
+   "chapter": 12,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-12.webm?v=4070",
+   "seconds": 407.0,
+   "question": "Job said the animals, the birds, the earth and the fish all know that the hand of the LORD made them. What can you learn about God from the world he made?",
+   "keys": [
+    "12:7",
+    "12:10",
+    "12:13"
+   ]
+  },
+  "job-13": {
+   "title": "Yet Will I Trust in Him",
+   "label": "Job 13",
+   "book": "Job",
+   "chapter": 13,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-13.webm?v=3802",
+   "seconds": 380.2,
+   "question": "Job said he would trust God even if God took his life. What does it mean to trust God, even when things do not make sense?",
+   "keys": [
+    "13:3",
+    "13:15",
+    "13:16"
+   ]
+  },
+  "job-14": {
+   "title": "If a Man Die, Shall He Live Again?",
+   "label": "Job 14",
+   "book": "Job",
+   "chapter": 14,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-14.webm?v=4147",
+   "seconds": 414.7,
+   "question": "Job asked, if a man die, shall he live again? How does Jesus’ resurrection answer Job’s question?",
+   "keys": [
+    "14:1",
+    "14:7",
+    "14:14"
+   ]
+  },
+  "job-15": {
+   "title": "Are the Consolations of God Small with Thee?",
+   "label": "Job 15",
+   "book": "Job",
+   "chapter": 15,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-15.webm?v=3816",
+   "seconds": 381.6,
+   "question": "Eliphaz thought his advice was God’s comfort, but it only hurt Job. How can we make sure that when we try to comfort someone, we are really helping?",
+   "keys": [
+    "15:4",
+    "15:11",
+    "15:14"
+   ]
+  },
+  "job-16": {
+   "title": "My Witness Is in Heaven",
+   "label": "Job 16",
+   "book": "Job",
+   "chapter": 16,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-16.webm?v=4221",
+   "seconds": 422.1,
+   "question": "Job said that if he were in his friends’ place, he would strengthen them and ease their grief. What are some words that could strengthen someone who is suffering?",
+   "keys": [
+    "16:2",
+    "16:5",
+    "16:19"
+   ]
+  },
+  "job-17": {
+   "title": "The Righteous Shall Hold On His Way",
+   "label": "Job 17",
+   "book": "Job",
+   "chapter": 17,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-17.webm?v=3990",
+   "seconds": 399.0,
+   "question": "Job asked, where is now my hope? When hope feels far away, what helps you to keep holding on?",
+   "keys": [
+    "17:7",
+    "17:9",
+    "17:15"
+   ]
+  },
+  "job-18": {
+   "title": "Shall the Earth Be Forsaken for Thee?",
+   "label": "Job 18",
+   "book": "Job",
+   "chapter": 18,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-18.webm?v=3722",
+   "seconds": 372.2,
+   "question": "Bildad said, shall the earth be forsaken for thee? How can we remember that the world does not revolve around us, and also remember that God cares deeply about each of us?",
+   "keys": [
+    "18:4",
+    "18:5",
+    "18:21"
+   ]
+  },
+  "job-19": {
+   "title": "I Know That My Redeemer Liveth",
+   "label": "Job 19",
+   "book": "Job",
+   "chapter": 19,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-19.webm?v=4148",
+   "seconds": 414.8,
+   "question": "Job said, I know that my redeemer liveth, even when he had lost everything. How can knowing that Jesus is alive give us hope in our darkest moments?",
+   "keys": [
+    "19:21",
+    "19:25",
+    "19:27"
+   ]
+  },
+  "job-20": {
+   "title": "The Triumphing of the Wicked Is Short",
+   "label": "Job 20",
+   "book": "Job",
+   "chapter": 20,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-20.webm?v=3692",
+   "seconds": 369.2,
+   "question": "Zophar was so busy arguing that he ignored Job’s great words of hope. How can we make sure we really listen to people, instead of just waiting for our turn to talk?",
+   "keys": [
+    "20:5",
+    "20:12",
+    "20:19"
+   ]
+  },
+  "job-21": {
+   "title": "Wherefore Do the Wicked Live?",
+   "label": "Job 21",
+   "book": "Job",
+   "chapter": 21,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-21.webm?v=4176",
+   "seconds": 417.6,
+   "question": "Job pointed out that wicked people sometimes live long, happy lives. How does it help to know that God’s justice will come in the end, even if we do not see it now?",
+   "keys": [
+    "21:7",
+    "21:15",
+    "21:22"
+   ]
+  },
+  "job-22": {
+   "title": "Acquaint Now Thyself with Him, and Be at Peace",
+   "label": "Job 22",
+   "book": "Job",
+   "chapter": 22,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-22.webm?v=4009",
+   "seconds": 400.9,
+   "question": "Eliphaz invited Job to acquaint himself with God and be at peace. What does it mean to really know God, not just know about him?",
+   "keys": [
+    "22:21",
+    "22:22",
+    "22:29"
+   ]
+  },
+  "job-23": {
+   "title": "When He Hath Tried Me, I Shall Come Forth as Gold",
+   "label": "Job 23",
+   "book": "Job",
+   "chapter": 23,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-23.webm?v=4196",
+   "seconds": 419.6,
+   "question": "Job could not find God, but he said, he knoweth the way that I take. How can it help to know that God sees you, even when you cannot see him?",
+   "keys": [
+    "23:3",
+    "23:10",
+    "23:12"
+   ]
+  },
+  "job-24": {
+   "title": "They That Rebel Against the Light",
+   "label": "Job 24",
+   "book": "Job",
+   "chapter": 24,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-24.webm?v=3809",
+   "seconds": 380.9,
+   "question": "Job asked why God seems slow to stop injustice. What can we do while we wait for God to set things right?",
+   "keys": [
+    "24:1",
+    "24:12",
+    "24:13"
+   ]
+  },
+  "job-25": {
+   "title": "How Then Can Man Be Justified with God?",
+   "label": "Job 25",
+   "book": "Job",
+   "chapter": 25,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-25.webm?v=3787",
+   "seconds": 378.7,
+   "question": "Bildad asked, how can man be justified with God? but he could not answer it. How does the good news about Jesus answer Bildad’s question?",
+   "keys": [
+    "25:2",
+    "25:3",
+    "25:4"
+   ]
+  },
+  "job-26": {
+   "title": "These Are Parts of His Ways",
+   "label": "Job 26",
+   "book": "Job",
+   "chapter": 26,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-26.webm?v=3935",
+   "seconds": 393.5,
+   "question": "Job said that all the wonders of creation are only the edges of God’s ways. What is something in nature that fills you with wonder about God?",
+   "keys": [
+    "26:7",
+    "26:8",
+    "26:14"
+   ]
+  },
+  "job-27": {
+   "title": "Till I Die I Will Not Remove Mine Integrity",
+   "label": "Job 27",
+   "book": "Job",
+   "chapter": 27,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-27.webm?v=3791",
+   "seconds": 379.1,
+   "question": "Job refused to confess to sins he had not done, even though it might have made his friends stop. Why is it important to tell the truth, even when a lie would be easier?",
+   "keys": [
+    "27:3",
+    "27:5",
+    "27:6"
+   ]
+  },
+  "job-28": {
+   "title": "The Fear of the Lord, That Is Wisdom",
+   "label": "Job 28",
+   "book": "Job",
+   "chapter": 28,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-28.webm?v=4209",
+   "seconds": 420.9,
+   "question": "The poem says wisdom cannot be bought with gold or found by digging. Why do you think the fear of the Lord is the beginning of wisdom?",
+   "keys": [
+    "28:12",
+    "28:18",
+    "28:28"
+   ]
+  },
+  "job-29": {
+   "title": "I Was Eyes to the Blind, and Feet Was I to the Lame",
+   "label": "Job 29",
+   "book": "Job",
+   "chapter": 29,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-29.webm?v=3996",
+   "seconds": 399.6,
+   "question": "Job said he was eyes to the blind, and feet to the lame. What are some ways you could be eyes or feet for someone who needs help?",
+   "keys": [
+    "29:12",
+    "29:13",
+    "29:15"
+   ]
+  },
+  "job-30": {
+   "title": "My Harp Also Is Turned to Mourning",
+   "label": "Job 30",
+   "book": "Job",
+   "chapter": 30,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-30.webm?v=4157",
+   "seconds": 415.7,
+   "question": "Job asked, did not I weep for him that was in trouble? Why do you think it hurt Job so much that no one cared for him the way he had cared for others?",
+   "keys": [
+    "30:20",
+    "30:25",
+    "30:31"
+   ]
+  },
+  "job-31": {
+   "title": "I Opened My Doors to the Traveller",
+   "label": "Job 31",
+   "book": "Job",
+   "chapter": 31,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-31.webm?v=4127",
+   "seconds": 412.7,
+   "question": "Job said he did not rejoice when his enemies were hurt. Why do you think it is so hard not to feel glad when someone who hurt us gets into trouble?",
+   "keys": [
+    "31:6",
+    "31:29",
+    "31:32"
+   ]
+  },
+  "job-32": {
+   "title": "There Is a Spirit in Man",
+   "label": "Job 32",
+   "book": "Job",
+   "chapter": 32,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-32.webm?v=3992",
+   "seconds": 399.2,
+   "question": "Elihu said great men are not always wise, and the aged do not always understand. Where does true wisdom come from, and how can anyone get it?",
+   "keys": [
+    "32:8",
+    "32:9",
+    "32:21"
+   ]
+  },
+  "job-33": {
+   "title": "I Have Found a Ransom",
+   "label": "Job 33",
+   "book": "Job",
+   "chapter": 33,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-33.webm?v=4277",
+   "seconds": 427.7,
+   "question": "Elihu said God speaks once, yea twice, yet man perceiveth it not. In what ways do you think God might be speaking to you, that you could be missing?",
+   "keys": [
+    "33:4",
+    "33:14",
+    "33:24"
+   ]
+  },
+  "job-34": {
+   "title": "Far Be It from God, That He Should Do Wickedness",
+   "label": "Job 34",
+   "book": "Job",
+   "chapter": 34,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-34.webm?v=4306",
+   "seconds": 430.6,
+   "question": "Elihu said, far be it from God, that he should do wickedness. Why is it important to hold on to that truth, especially when we do not understand what is happening?",
+   "keys": [
+    "34:10",
+    "34:21",
+    "34:32"
+   ]
+  },
+  "job-35": {
+   "title": "Where Is God My Maker?",
+   "label": "Job 35",
+   "book": "Job",
+   "chapter": 35,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-35.webm?v=4005",
+   "seconds": 400.5,
+   "question": "Elihu said that when people are in trouble, they often forget to ask, where is God my maker? Why do you think it is easy to forget God when we are hurting?",
+   "keys": [
+    "35:5",
+    "35:10",
+    "35:14"
+   ]
+  },
+  "job-36": {
+   "title": "God Is Great, and We Know Him Not",
+   "label": "Job 36",
+   "book": "Job",
+   "chapter": 36,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-36.webm?v=4128",
+   "seconds": 412.8,
+   "question": "Elihu said that God sometimes uses hard times to open our ears. Has a hard time ever helped you to hear God more clearly?",
+   "keys": [
+    "36:5",
+    "36:15",
+    "36:26"
+   ]
+  },
+  "job-37": {
+   "title": "Stand Still, and Consider the Wondrous Works of God",
+   "label": "Job 37",
+   "book": "Job",
+   "chapter": 37,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-37.webm?v=4281",
+   "seconds": 428.1,
+   "question": "Elihu told Job to stand still and consider the wondrous works of God. Why do you think it helps to stop and think about what God has made, when we are troubled?",
+   "keys": [
+    "37:5",
+    "37:6",
+    "37:14"
+   ]
+  },
+  "job-38": {
+   "title": "Where Wast Thou When I Laid the Foundations of the Earth?",
+   "label": "Job 38",
+   "book": "Job",
+   "chapter": 38,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-38.webm?v=4513",
+   "seconds": 451.3,
+   "question": "God did not explain to Job why he suffered. Instead, he showed Job how great he is. Why do you think knowing who God is can help, even when we do not know why things happen?",
+   "keys": [
+    "38:4",
+    "38:7",
+    "38:41"
+   ]
+  },
+  "job-39": {
+   "title": "Doth the Eagle Mount Up at Thy Command?",
+   "label": "Job 39",
+   "book": "Job",
+   "chapter": 39,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-39.webm?v=4205",
+   "seconds": 420.5,
+   "question": "God described the ostrich as a little silly, but very fast. What does it tell you about God, that he made such different and surprising creatures?",
+   "keys": [
+    "39:19",
+    "39:26",
+    "39:27"
+   ]
+  },
+  "job-40": {
+   "title": "I Will Lay Mine Hand upon My Mouth",
+   "label": "Job 40",
+   "book": "Job",
+   "chapter": 40,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-40.webm?v=4007",
+   "seconds": 400.7,
+   "question": "When Job finally met God, he put his hand over his mouth. Why do you think seeing God’s greatness made Job go quiet?",
+   "keys": [
+    "40:4",
+    "40:8",
+    "40:15"
+   ]
+  },
+  "job-41": {
+   "title": "Whatsoever Is Under the Whole Heaven Is Mine",
+   "label": "Job 41",
+   "book": "Job",
+   "chapter": 41,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-41.webm?v=4211",
+   "seconds": 421.1,
+   "question": "God never told Job why he suffered, but showed him how great he is. Why do you think that was enough for Job?",
+   "keys": [
+    "41:1",
+    "41:11",
+    "41:34"
+   ]
+  },
+  "job-42": {
+   "title": "Now Mine Eye Seeth Thee",
+   "label": "Job 42",
+   "book": "Job",
+   "chapter": 42,
+   "art": "media:images/symbols/Job-symbol.svg",
+   "audio": "media:audio/bible-walk/job/job-42.webm?v=4510",
+   "seconds": 451.0,
+   "question": "Job said, I have heard of thee by the hearing of the ear: but now mine eye seeth thee. What is the difference between knowing about God and really knowing him?",
+   "keys": [
+    "42:5",
+    "42:10",
+    "42:12"
    ]
   },
   "john-00": {

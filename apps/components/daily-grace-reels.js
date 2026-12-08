@@ -27,7 +27,7 @@
  * (playlist_id is kept for reference; the card no longer links to the playlist.)
  * A part is out once it has a youtube_id and its showing_date ("2026-12-04") has come in the
  * reader's own time zone: from that day on it plays and its thumbnail is enabled; before it, the
- * thumbnail is disabled and says when ("See it Saturday", "See it Dec 14"). A part with no
+ * thumbnail is disabled and says when ("See it Tomorrow", "See it Saturday", "See it Dec 14"). A part with no
  * showing_date falls back to its release time (ISO 8601 with its time zone), so a scheduled upload
  * can appear at the moment YouTube makes it public. Covers are paths from
  * the site's root (assets/images/reels/<drama>/; the root is the folder above
@@ -436,9 +436,21 @@ const shortLabel = (episode) => (episode.kind === "full" ? "Full story" : `Ep. $
 /** "Episode 2" for a part, "Full story" for the full cut. */
 const partLabel = (episode) => (episode.kind === "full" ? "Full story" : `Episode ${episode.part}`);
 
+/** The start of the reader's own day, `days` days after the one `now` falls in. */
+function startOfDay(now, days = 0) {
+    const day = new Date(now);
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() + days);
+    return day.getTime();
+}
+
+/** An arrival inside a sentence: "arrives tomorrow", not "arrives Tomorrow". */
+const inSentence = (when) => when.replace(/^Tomorrow\b/, "tomorrow");
+
 /**
  * When a part still to come arrives: "Wed 7 PM" within the week ("Wednesday" for a showing date,
- * which has no time), "Dec 14" after, "Soon" when unknown.
+ * which has no time), "Tomorrow" or "Tomorrow 7 PM" on the reader's next day, "Dec 14" after,
+ * "Soon" when unknown.
  */
 function arrives(episode, now) {
     if (!Number.isFinite(episode.releaseAt)) {
@@ -446,10 +458,15 @@ function arrives(episode, now) {
     }
     const when = new Date(episode.releaseAt);
     if (episode.releaseAt - now < WEEK) {
+        const tomorrow = startOfDay(now, 1);
+        const isTomorrow = episode.releaseAt >= tomorrow && episode.releaseAt < startOfDay(now, 2);
         if (episode.dateOnly) {
+            if (isTomorrow) {
+                return "Tomorrow";
+            }
             return new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(when);
         }
-        const day = new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(when);
+        const day = isTomorrow ? "Tomorrow" : new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(when);
         let time = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(when);
         // "7:00 PM" reads as "7 PM"; a 24-hour "19:00" keeps its minutes.
         if (/[AP]\.?M/i.test(time)) {
@@ -864,10 +881,10 @@ export class DailyGraceReels extends HTMLElement {
                 }
                 const length = clock(episode.duration);
                 const when = isPlayable ? "" : arrives(episode, now);
-                // A part with a showing date reads "See it Saturday" (or "See it Dec 14") under its thumbnail.
+                // A part with a showing date reads "See it Saturday" ("See it Tomorrow", "See it Dec 14") under its thumbnail.
                 const comingLabel = episode.dateOnly && Number.isFinite(episode.releaseAt) ? `See it ${when}` : when;
                 const num = seen ? TICK : escapeHtml(episode.kind === "full" ? "★" : episode.part);
-                const state = isPlayable ? (seen ? ", watched" : "") : `, arrives ${when}`;
+                const state = isPlayable ? (seen ? ", watched" : "") : `, arrives ${inSentence(when)}`;
                 const picture = episode.cover ? `<img src="${escapeHtml(episode.cover)}" alt="" loading="lazy" decoding="async" draggable="false" />` : "";
                 return `<button class="${classes.join(" ")}" type="button" role="listitem" data-ep="${escapeHtml(episode.id)}"
                     ${isPlayable ? "" : "disabled"}
@@ -1158,7 +1175,7 @@ export class DailyGraceReels extends HTMLElement {
         const name = (episode) => `${escapeHtml(partLabel(episode))} · ${escapeHtml(episode.title)}`;
         const coming = drama.episodes.find((episode) => !out.includes(episode));
         if (out.length === 0) {
-            return coming ? `<b>${name(coming)}</b> arrives ${escapeHtml(arrives(coming, now))}` : "";
+            return coming ? `<b>${name(coming)}</b> arrives ${escapeHtml(inSentence(arrives(coming, now)))}` : "";
         }
         const seenAny = out.some((episode) => watched.has(episode.id));
         if (!seenAny) {
@@ -1170,19 +1187,22 @@ export class DailyGraceReels extends HTMLElement {
             return `<b>${fresh ? "New:" : "Up next:"}</b> ${name(next)}`;
         }
         if (coming) {
-            return `<b>${name(coming)}</b> arrives ${escapeHtml(arrives(coming, now))}`;
+            return `<b>${name(coming)}</b> arrives ${escapeHtml(inSentence(arrives(coming, now)))}`;
         }
         return `<b>All episodes watched.</b> Watch again any time`;
     }
 
-    /** Show a part the moment it comes out, if that is within the week. */
+    /**
+     * Show a part the moment it comes out, if that is within the week. While a part is still to
+     * come, also redraw at the reader's midnight, so "See it Tomorrow" never outlives its day.
+     */
     #schedule(now) {
         const upcoming = this.#dramas
             .flatMap((drama) => drama.episodes)
             .filter((episode) => episode.youtube_id && Number.isFinite(episode.releaseAt) && episode.releaseAt > now)
             .map((episode) => episode.releaseAt - now);
         if (upcoming.length) {
-            const wait = Math.min(...upcoming);
+            const wait = Math.min(...upcoming, startOfDay(now, 1) - now);
             if (wait < WEEK) {
                 this.#timer = setTimeout(() => this.#render(), Math.min(wait + 1000, MAX_TIMER));
             }

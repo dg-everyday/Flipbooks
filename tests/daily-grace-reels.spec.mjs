@@ -138,7 +138,7 @@ test("the newest drama shows its parts: out, scheduled and still to come", async
     await expect(chip(page, "ep1")).toContainText("1:25");
     await expect(chip(page, "ep2")).toBeEnabled();
     await expect(chip(page, "ep3")).toBeDisabled();
-    await expect(chip(page, "ep3")).toContainText("Wed 7 PM");
+    await expect(chip(page, "ep3")).toContainText("Tomorrow 7 PM");
     await expect(chip(page, "ep4")).toBeDisabled();
     await expect(chip(page, "full")).toContainText("Full story");
     await expect(card(page).locator(".other")).toHaveText("An Older Reel");
@@ -182,7 +182,7 @@ test("a part plays in the player, steps to the next, and is ticked when closed",
     await expect(iframe(page)).toHaveCount(0);
     await expect(chip(page, "ep1")).toHaveClass(/watched/);
     await expect(chip(page, "ep2")).toHaveClass(/watched/);
-    await expect(card(page).locator(".status")).toHaveText("Episode 3 · The Garment arrives Wed 7 PM");
+    await expect(card(page).locator(".status")).toHaveText("Episode 3 · The Garment arrives tomorrow 7 PM");
 
     const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), WATCHED);
     expect(saved).toEqual({ framed: ["ep1", "ep2"] });
@@ -267,12 +267,41 @@ test("a part with a showing_date plays from the start of that day, whatever its 
     await setUp(page, { data });
     await page.goto(PAGE);
     await expect(chip(page, "ep3")).toBeDisabled();
-    // A showing date has no time of day: the thumbnail says the day only, in full.
-    await expect(chip(page, "ep3").locator(".meta")).toHaveText("See it Wednesday");
-    await expect(chip(page, "ep3")).toHaveAttribute("aria-label", "Episode 3: The Garment, arrives Wednesday");
+    // A showing date has no time of day, and Dec 16 is the reader's next day: "Tomorrow".
+    await expect(chip(page, "ep3").locator(".meta")).toHaveText("See it Tomorrow");
+    await expect(chip(page, "ep3")).toHaveAttribute("aria-label", "Episode 3: The Garment, arrives tomorrow");
     await page.clock.runFor(60_000);
     await expect(chip(page, "ep3")).toBeEnabled();
     await expect(chip(page, "ep3")).toContainText("The Garment");
+});
+
+test("a part two days off names its day, and says \"Tomorrow\" from midnight without a reload", async ({ page }) => {
+    const data = {
+        ...DATA,
+        dramas: [
+            DATA.dramas[0],
+            {
+                ...DATA.dramas[1],
+                episodes: DATA.dramas[1].episodes.map((item) =>
+                    item.id === "ep3" ? { ...item, showing_date: "2026-12-17" } : item,
+                ),
+            },
+        ],
+    };
+    await page.clock.install({ time: new Date("2026-12-15T23:59:30+08:00") });
+    await setUp(page, { data });
+    await page.goto(PAGE);
+    await expect(chip(page, "ep3").locator(".meta")).toHaveText("See it Thursday");
+    await page.clock.runFor(60_000);
+    await expect(chip(page, "ep3").locator(".meta")).toHaveText("See it Tomorrow");
+    await expect(chip(page, "ep3")).toBeDisabled();
+});
+
+test("a timed part two days off names its day and time", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-14T20:00:00+08:00"));
+    await setUp(page);
+    await page.goto(PAGE);
+    await expect(chip(page, "ep3")).toContainText("Wed 7 PM");
 });
 
 test("?reels-preview shows every uploaded part before launch", async ({ page }) => {
@@ -678,7 +707,7 @@ test.describe("on a 24-hour clock", () => {
         await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
         await setUp(page);
         await page.goto(PAGE);
-        await expect(chip(page, "ep3")).toContainText("Wed 19:00");
+        await expect(chip(page, "ep3")).toContainText("Tomorrow 19:00");
     });
 });
 

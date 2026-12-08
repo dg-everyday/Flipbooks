@@ -11,8 +11,11 @@
  *                yet are listed as coming soon.
  *   Now playing  the chapter in the player: its cover, track number, progress
  *                (a slider), speed, sleep timer, auto-play, and up next.
- * Below the screen are the buttons: previous, play/pause, next, List (back
- * from Now playing to Tracks to Albums), back 15 and forward 30 seconds.
+ * Below the screen are the buttons: previous, play/pause, next, the list
+ * button (named for where it goes: Chapters from Now playing, Books from
+ * Tracks, Playing from Albums), back 15 and forward 30 seconds. So that no
+ * one takes the player for a single book, Now playing ends with "Browse all
+ * books" (a few covers of the others) and Tracks starts with "All books".
  * Previous goes back to the start of the chapter first, as music players do.
  * When a chapter ends, the next one plays by itself unless auto-play is off
  * or the sleep timer says "end of chapter". The sleep timer can also pause
@@ -22,6 +25,13 @@
  * playing: Read Mark 1 (the King James text, passage-reader.js), Write my
  * answer (its question in My Faith Journal, journal.html#log/walk/<id>), the
  * question, and Read the words (assets/bible-walk/transcripts/<id>.txt).
+ *
+ * The share button at the top of the player, beside the speaker grille,
+ * shares the book on the screen (the one listed on Tracks, else the one
+ * playing): a link to the book's own page, /lv/<plan id>.html, which previews
+ * with the book's card and opens the player at its first chapter
+ * (assets/scripts/build-voice-pages.mjs), through the device's share sheet,
+ * or copied where there is none.
  *
  * The address names the chapter (#mark-01); with none, the player opens on
  * the next step of this reader's walk. While a chapter plays and the player
@@ -51,6 +61,8 @@ import {
 const NAME = "The Living Voice";
 const TRANSCRIPTS = new URL("../../../assets/bible-walk/transcripts/", import.meta.url);
 const JOURNAL = "journal.html";
+const SHARE_PAGES = "https://dailygrace.faith/lv/"; // a page per book, written on deploy
+const NOTE_FOR = 1800; // ms the "Link copied" note shows
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 const SLEEPS = [null, 15 * 60, 30 * 60, "end"]; // off, minutes of listening, end of chapter
 const BACK_SECONDS = 15;
@@ -70,6 +82,8 @@ const ICON = {
     loop: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>`,
     speed: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 14l4-4"/><path d="M3.3 17a9 9 0 1 1 17.4 0"/></svg>`,
     book: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>`,
+    // The same share icon as the Reels card's (daily-grace-reels.js).
+    share: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>`,
     pen: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
     check: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
     headphones: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>`,
@@ -207,12 +221,24 @@ export async function start(view, mini) {
     }
 }
 
-/** The chapter in the address, else the next step of the walk, else the last one played. */
+/**
+ * The chapter in the address, else the first of the book in ?book=<plan id>
+ * (a shared book whose page was not written, forwarded by 404.html), else the
+ * next step of the walk, else the last one played.
+ */
 function startingEpisode() {
     const { walk, progress } = state;
     const asked = decodeURIComponent(location.hash.slice(1));
     if (episodeOf(asked)) {
         return asked;
+    }
+    const book = new URLSearchParams(location.search).get("book");
+    if (book !== null) {
+        history.replaceState(null, "", location.pathname);
+        const first = walk.plans.find((plan) => plan.id === book)?.episodes[0]?.id;
+        if (episodeOf(first)) {
+            return first;
+        }
     }
     const step = nextStep(walk, progress);
     if (step.id) {
@@ -235,7 +261,10 @@ function renderShell() {
         <div class="device" id="player" aria-label="${NAME} player">
           <div class="dev-top">
             <span class="dev-brand">${ICON.headphones}<span>${NAME}</span></span>
-            <span class="grille" aria-hidden="true">${"<i></i>".repeat(21)}</span>
+            <span class="dev-right">
+              <button class="dev-share" type="button" data-btn="share">${ICON.share}</button>
+              <span class="grille" aria-hidden="true">${"<i></i>".repeat(21)}</span>
+            </span>
           </div>
           <div class="lcd">
             <div class="lcd-bar"><b class="lcd-title"></b><span class="lcd-status" aria-live="polite"></span></div>
@@ -248,7 +277,7 @@ function renderShell() {
               <button class="btn round" type="button" data-btn="next" aria-label="Next chapter">${ICON.next}</button>
             </div>
             <div class="pad-small">
-              <button class="btn small" type="button" data-btn="list" aria-label="Back to the list">${ICON.list}<span>List</span></button>
+              <button class="btn small list-btn" type="button" data-btn="list"></button>
               <button class="btn small" type="button" data-btn="back" aria-label="Back ${BACK_SECONDS} seconds">−${BACK_SECONDS}</button>
               <button class="btn small" type="button" data-btn="forward" aria-label="Forward ${FORWARD_SECONDS} seconds">+${FORWARD_SECONDS}</button>
             </div>
@@ -263,6 +292,8 @@ function renderShell() {
         status: device.querySelector(".lcd-status"),
         body: device.querySelector(".lcd-body"),
         play: device.querySelector('[data-btn="play"]'),
+        list: device.querySelector('[data-btn="list"]'),
+        share: device.querySelector('[data-btn="share"]'),
         chapter: state.view.querySelector(".chapter"),
     };
     device.addEventListener("click", onDeviceClick);
@@ -322,6 +353,50 @@ function selectInAlbum(plan) {
 
 /* ---------- The screen ---------- */
 
+/** The plans that can be played: those whose first episode is recorded. */
+const readyPlans = () => state.walk.plans.filter((plan) => episodeOf(plan.episodes[0].id));
+
+/** Where the list button goes from each screen, and what it says. */
+const LIST_GOES = {
+    now: { to: "tracks", text: "Chapters", label: "The chapters of this book", icon: "list" },
+    tracks: { to: "albums", text: "Books", label: "All books", icon: "book" },
+    albums: { to: "now", text: "Playing", label: "Back to Now playing", icon: "headphones" },
+};
+
+function renderListButton() {
+    const goes = LIST_GOES[state.screen];
+    state.els.list.innerHTML = `${ICON[goes.icon]}<span>${goes.text}</span>`;
+    state.els.list.setAttribute("aria-label", goes.label);
+    const book = sharedBook();
+    const label = book ? `Share ${book.title}` : "Share";
+    state.els.share.setAttribute("aria-label", label);
+    state.els.share.title = label;
+}
+
+/** The book the share button shares: the one listed on Tracks, else the one on Now playing. */
+function sharedBook() {
+    if (state.screen === "tracks") {
+        return state.walk.plans[state.album];
+    }
+    return state.current ? planOf(state.walk, state.current) : null;
+}
+
+/** A row that opens Albums: "Browse all books" on Now playing, "All books" atop Tracks. */
+function booksRowHtml(className, title, current) {
+    const ready = readyPlans();
+    const covers = ready
+        .filter((plan) => plan !== current)
+        .slice(0, 3)
+        .map((plan) => artHtml(plan.cover, "cover"))
+        .join("");
+    return `
+      <button class="row books ${className}" type="button" data-screen="albums">
+        <span class="stack" aria-hidden="true">${covers}</span>
+        <span class="t"><b>${escapeHtml(title)}</b><small>${ready.length} ready to play</small></span>
+        <span class="d" aria-hidden="true">›</span>
+      </button>`;
+}
+
 function renderScreen() {
     const { els } = state;
     const playing = isPlaying();
@@ -336,6 +411,7 @@ function renderScreen() {
         status = "Loading…";
     }
     els.status.textContent = `${status} · ${state.progress.speed}×`;
+    renderListButton();
     if (state.screen === "albums") {
         renderAlbums();
     } else if (state.screen === "tracks") {
@@ -370,7 +446,8 @@ function renderTracks() {
     const { walk, progress, els } = state;
     const plan = walk.plans[state.album];
     els.title.textContent = plan.title;
-    els.body.innerHTML = plan.episodes
+    const back = booksRowHtml("back", "All books", plan);
+    els.body.innerHTML = back + plan.episodes
         .map(({ id, label }, index) => {
             const episode = episodeOf(id);
             if (!episode) {
@@ -439,6 +516,7 @@ function renderNow() {
         </div>
         <p class="lcd-note" role="status">${escapeHtml(player.id === id ? player.error : "")}</p>
         <div class="upnext"><small>UP NEXT</small><span>${upNextText}</span></div>
+        ${booksRowHtml("browse", "Browse all books", plan)}
       </div>`;
     syncTime();
 }
@@ -517,6 +595,64 @@ function renderChapter() {
 function onChapterClick(event) {
     if (event.target.closest("[data-read]")) {
         openChapter(state.current);
+    }
+}
+
+/* ---------- Sharing a book ---------- */
+
+let sharing = false;
+let noteTimer = 0;
+
+/** A short word at the foot of the screen: "Link copied". */
+function sayNote(words) {
+    let note = document.querySelector(".lv-note");
+    if (!note) {
+        note = document.createElement("p");
+        note.className = "lv-note";
+        note.setAttribute("role", "status");
+        document.body.append(note);
+    }
+    clearTimeout(noteTimer);
+    note.textContent = words;
+    note.hidden = false;
+    noteTimer = setTimeout(() => {
+        note.hidden = true;
+    }, NOTE_FOR);
+}
+
+async function copyLink(url) {
+    try {
+        await navigator.clipboard.writeText(url);
+        sayNote("Link copied");
+    } catch {
+        sayNote("Couldn't copy the link");
+    }
+}
+
+/** Shares the book's page, which previews with its card and opens the book at its first chapter. */
+async function shareBook(plan) {
+    if (sharing || !plan) {
+        return;
+    }
+    const url = `${SHARE_PAGES}${encodeURIComponent(plan.id)}.html`;
+    const title = `${plan.title} on ${NAME}`;
+    const text = `Listen to ${plan.title} on ${NAME}: a chapter of the Bible a day, told as a story and explained, in the King James words.`;
+    if (!navigator.share) {
+        await copyLink(url);
+        return;
+    }
+    sharing = true;
+    try {
+        // The link goes in `url` alone; in `text` as well, some apps paste it twice.
+        await navigator.share({ title, text, url });
+    } catch (error) {
+        // The reader closed the share sheet without choosing anything.
+        if (error.name !== "AbortError") {
+            console.warn("The book's link could not be shared:", error);
+            await copyLink(url);
+        }
+    } finally {
+        sharing = false;
     }
 }
 
@@ -929,9 +1065,19 @@ function onDeviceClick(event) {
         onScreenControl(target.dataset.act);
         return;
     }
+    if (target.dataset.screen) {
+        state.screen = target.dataset.screen;
+        renderScreen();
+        state.els.body.scrollTop = 0;
+        return;
+    }
     const button = target.dataset.btn;
+    if (button === "share") {
+        shareBook(sharedBook());
+        return;
+    }
     if (button === "list") {
-        state.screen = state.screen === "now" ? "tracks" : "albums";
+        state.screen = LIST_GOES[state.screen].to;
         renderScreen();
         return;
     }

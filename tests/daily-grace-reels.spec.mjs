@@ -605,6 +605,8 @@ test("each drama gets a share page that previews with its own picture and opens 
     expect(html).toContain('<meta name="robots" content="noindex" />');
     // Crawlers follow a refresh and would preview the home page instead.
     expect(html).not.toContain("http-equiv");
+    // It marks the visit as one from a shared link: no quiz and no avatar on the home page.
+    expect(html).toContain('sessionStorage.setItem("dailygrace:shared-visit", "1")');
     // The picture it names is in the site.
     expect(readFileSync("assets/images/reels/framed/share.jpg").length).toBeGreaterThan(10_000);
 

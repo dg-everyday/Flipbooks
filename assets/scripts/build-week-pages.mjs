@@ -4,7 +4,9 @@
 // script, so flipbook.html?date=… always previews with the page's own picture.
 // A page of its own, /w/2026-11-15.html (named for the week's Sunday), carries
 // the week's cover, title and dates in its meta tags, and sends a reader on to
-// the Flipbook at that week by script at once. It forwards by script only:
+// the Flipbook at that week by script at once, marking the visit as one from a
+// shared link, so the home page asks no quiz and no avatar of them
+// (assets/scripts/shared-visit.js). It forwards by script only:
 // crawlers follow a <meta http-equiv="refresh"> and would then preview the
 // Flipbook instead. It asks search engines not to index it; the Flipbook and the
 // Archives' day pages are the pages to find.
@@ -255,6 +257,8 @@ function page(sunday, cover, hasCard) {
     <meta name="theme-color" content="#001b34" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <script>
+      // A visit from a shared link: the home page asks no quiz and no avatar (assets/scripts/shared-visit.js).
+      try { sessionStorage.setItem("dailygrace:shared-visit", "1"); } catch (error) {}
       location.replace(${JSON.stringify(flipbook)});
     </script>
     <style>

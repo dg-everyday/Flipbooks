@@ -11,6 +11,11 @@
  * (tests/fixtures/bible-walk-silence.webm), so nothing waits on R2.
  */
 import { test, expect } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const PAGE = "/apps/pages/living-voice.html";
 const KEY = "dailygrace:bible-walk";
@@ -94,6 +99,120 @@ test("List steps back to the tracks and the albums, and a track opens on Now pla
     await expect(lcd(page).locator(".now-meta")).toContainText("Track 3 of 18");
     await expect(lcd(page).locator(".upnext")).toContainText("Mark 2 · Thy Sins Be Forgiven Thee");
     await expect(page).toHaveURL(/#mark-01$/);
+});
+
+test("the player shows there are other books: Browse all books, All books, and a list button named for where it goes", async ({ page }) => {
+    await page.goto(`${PAGE}#jude-00`);
+    await expect(button(page, "list")).toHaveText("Chapters");
+    const browse = lcd(page).locator(".row.books.browse");
+    await expect(browse).toContainText("Browse all books");
+    await expect(browse).toContainText(/\d+ ready to play/);
+    await expect(browse.locator(".stack .cover")).toHaveCount(3);
+
+    await browse.click();
+    await expect(lcd(page).locator(".lcd-title")).toHaveText("The Living Voice");
+    await expect(button(page, "list")).toHaveText("Playing");
+    await button(page, "list").click();
+    await expect(lcd(page).locator(".now-title")).toHaveText("Meet the Letter of Jude");
+
+    await button(page, "list").click();
+    await expect(lcd(page).locator(".lcd-title")).toHaveText("Jude");
+    await expect(button(page, "list")).toHaveText("Books");
+    await expect(lcd(page).locator(".row.track")).toHaveCount(2);
+    await lcd(page).locator(".row.books.back").click();
+    await expect(lcd(page).locator(".row.album").nth(0)).toContainText("First Steps");
+});
+
+test("Share <book> sends a link to the book's own page, or copies it", async ({ page }) => {
+    await page.addInitScript(() => {
+        window.__copied = null;
+        Object.defineProperty(navigator, "share", { value: undefined, configurable: true });
+        Object.defineProperty(navigator, "clipboard", {
+            value: { writeText: async (text) => { window.__copied = text; } },
+            configurable: true,
+        });
+    });
+    await page.goto(`${PAGE}#jude-01`);
+    await expect(button(page, "share")).toHaveAttribute("aria-label", "Share Jude");
+    await button(page, "share").click();
+    await expect(page.locator(".lv-note")).toHaveText("Link copied");
+    expect(await page.evaluate(() => window.__copied)).toBe("https://dailygrace.faith/lv/jude.html");
+
+    // On Tracks it shares the book listed there.
+    await button(page, "list").click();
+    await button(page, "list").click();
+    await lcd(page).locator(".row.album").filter({ has: page.locator('b:text-is("Luke")') }).click();
+    await expect(button(page, "share")).toHaveAttribute("aria-label", "Share Luke");
+    await button(page, "share").click();
+    await expect.poll(() => page.evaluate(() => window.__copied)).toBe("https://dailygrace.faith/lv/luke.html");
+});
+
+test("each book gets a share page that previews with its own card and opens the player at its first chapter", async ({ page }) => {
+    const folder = mkdtempSync(join(tmpdir(), "voice-pages-"));
+    execFileSync(process.execPath, [fileURLToPath(new URL("../assets/scripts/build-voice-pages.mjs", import.meta.url)), folder]);
+    const html = readFileSync(join(folder, "lv", "jude.html"), "utf8");
+    expect(html).toContain('<meta property="og:url" content="https://dailygrace.faith/lv/jude.html" />');
+    expect(html).toContain('<meta property="og:image" content="https://dailygrace.faith/assets/images/bible-walk/share/jude.jpg" />');
+    expect(html).toContain('<meta property="og:title" content="Jude - The Living Voice, from Daily Grace" />');
+    expect(html).toContain('<meta name="robots" content="noindex" />');
+    // Crawlers follow a refresh and would preview the player instead.
+    expect(html).not.toContain("http-equiv");
+
+    // Every book on the player's list has its page and its card (tools/bible-walk/make-share-cards.mjs);
+    // a book not recorded yet has no page.
+    const walk = JSON.parse(readFileSync("assets/bible-walk/walk.json", "utf8"));
+    for (const plan of walk.plans) {
+        const ready = Boolean(walk.episodes[plan.episodes[0].id]);
+        expect(existsSync(join(folder, "lv", `${plan.id}.html`))).toBe(ready);
+        if (ready) {
+            expect(readFileSync(`assets/images/bible-walk/share/${plan.id}.jpg`).length).toBeGreaterThan(10_000);
+        }
+    }
+
+    await silence(page);
+    await page.route("**/lv/jude.html", (route) =>
+        route.fulfill({ path: join(folder, "lv", "jude.html"), contentType: "text/html; charset=utf-8" }),
+    );
+    await page.goto("/lv/jude.html", { waitUntil: "commit" });
+    await page.waitForURL(/\/apps\/pages\/living-voice\.html#jude-00$/);
+    await expect(page.locator(".now-title")).toHaveText("Meet the Letter of Jude");
+});
+
+test("someone sent a shared book is asked no avatar and no quiz on the home page", async ({ page }) => {
+    desktopOnly();
+    const folder = mkdtempSync(join(tmpdir(), "voice-pages-"));
+    execFileSync(process.execPath, [fileURLToPath(new URL("../assets/scripts/build-voice-pages.mjs", import.meta.url)), folder]);
+    await silence(page);
+    await page.route("**/lv/jude.html", (route) =>
+        route.fulfill({ path: join(folder, "lv", "jude.html"), contentType: "text/html; charset=utf-8" }),
+    );
+    // A new reader: no avatar, no quiz yet today.
+    await page.goto("/lv/jude.html", { waitUntil: "commit" });
+    await expect(page.locator(".now-title")).toHaveText("Meet the Letter of Jude");
+
+    await page.goto("/");
+    await page.waitForLoadState("load");
+    // The quiz would have opened 800 ms after load, the picker at once.
+    await page.waitForTimeout(2500);
+    await expect(page.locator("avatar-picker dialog")).toBeHidden();
+    expect(await page.evaluate(() => document.querySelector("bible-trivia")?.shadowRoot?.querySelector("dialog")?.open ?? false)).toBe(false);
+
+    // Their next visit, in a new tab, is an ordinary one.
+    const next = await page.context().newPage();
+    await next.goto("/");
+    await expect(next.locator("avatar-picker dialog")).toBeVisible();
+});
+
+test("a shared book whose page was not written still opens, from the site's 404 page", async ({ page }) => {
+    await silence(page);
+    // GitHub Pages serves 404.html for an address it does not have.
+    await page.route("**/lv/jude.html", (route) =>
+        route.fulfill({ status: 404, path: "404.html", contentType: "text/html; charset=utf-8" }),
+    );
+    await page.goto("/lv/jude.html", { waitUntil: "commit" });
+    await page.waitForURL(/\/apps\/pages\/living-voice\.html#jude-00$/);
+    await expect(page.locator(".now-title")).toHaveText("Meet the Letter of Jude");
+    expect(await page.evaluate(() => sessionStorage.getItem("dailygrace:shared-visit"))).toBe("1");
 });
 
 test("a chapter beside the player: read along, its words, and Write my answer", async ({ page }) => {

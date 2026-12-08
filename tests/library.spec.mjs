@@ -191,7 +191,7 @@ test.describe("Daily Grace Archives", () => {
 });
 
 test.describe("ways into the Daily Grace Archives", () => {
-    test("the menu lists it just before Daily Grace Kids", async ({ page }) => {
+    test("the menu lists it just before Daily Grace Reels, then Daily Grace Kids", async ({ page }) => {
         await page.goto("/");
         const hrefs = await page
             .locator("study-guide-menu")
@@ -199,7 +199,9 @@ test.describe("ways into the Daily Grace Archives", () => {
             .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
         const library = hrefs.findIndex((href) => /apps\/pages\/library\.html$/.test(href));
         expect(library).toBeGreaterThan(0);
-        expect(hrefs[library + 1]).toMatch(/apps\/pages\/daily-grace-kids\.html$/);
+        // Daily Grace Reels came in between (tests/daily-grace-reels.spec.mjs checks it follows the Archives).
+        expect(hrefs[library + 1]).toMatch(/apps\/pages\/daily-grace-reels\.html$/);
+        expect(hrefs[library + 2]).toMatch(/apps\/pages\/daily-grace-kids\.html$/);
     });
 
     test("the banner uncovers it past its oldest day", async ({ page }) => {

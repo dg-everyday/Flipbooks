@@ -128,6 +128,8 @@ test("a page is written for each week up to tomorrow's, with the week's cover fo
     expect(html).toContain('<meta name="robots" content="noindex" />');
     // Crawlers follow a refresh and would preview the Flipbook instead.
     expect(html).not.toContain("http-equiv");
+    // It marks the visit as one from a shared link: no quiz and no avatar on the home page.
+    expect(html).toContain('sessionStorage.setItem("dailygrace:shared-visit", "1")');
     // A week that runs into a new year has the new year's first cover.
     expect(readFileSync(join(folder, "w", "2025-12-28.html"), "utf8")).toContain("coverpages/2026/2026-WEEK1.webp");
     expect(existsSync(join(folder, "w", "2025-12-21.html"))).toBe(false);

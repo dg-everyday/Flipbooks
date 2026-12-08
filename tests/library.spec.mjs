@@ -458,6 +458,8 @@ test.describe("a page for each day, for link previews", () => {
         await page.goto(`${PAGE}?from=link#day/2026-10-01`, { referer: "http://localhost:4173/d/2026-10-01.html" });
         await expect(sheet(page)).toBeVisible();
         await expect(page).toHaveURL(/library\.html#day\/2026-10-01$/);
+        // Marked as a visit from a shared link, so "Start with today" asks no quiz and no avatar.
+        expect(await page.evaluate(() => sessionStorage.getItem("dailygrace:shared-visit"))).toBe("1");
         const welcome = sheet(page).locator(".lib-welcome");
         await expect(welcome).toContainText("Someone shared this day with you");
         await expect(welcome.getByRole("link", { name: "Start with today ›" })).toHaveAttribute("href", "../../index.html");

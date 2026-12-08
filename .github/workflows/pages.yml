@@ -94,6 +94,12 @@ jobs:
       - name: Write the Daily Grace Reels share pages
         continue-on-error: true
         run: node assets/scripts/build-reel-pages.mjs _site
+      # A page for each book of The Living Voice (/lv/<book>.html), so a shared book shows its own
+      # card (assets/images/bible-walk/share/<book>.jpg, committed) and opens the player at its first
+      # chapter. A failure only warns.
+      - name: Write The Living Voice's share pages
+        continue-on-error: true
+        run: node assets/scripts/build-voice-pages.mjs _site
       # The repo keeps JSON pretty for reading and diffs; the site gets it
       # compact. Only the copy in _site is rewritten. A file that does not
       # parse ships as it is, with a warning, so it cannot block the daily deploy.

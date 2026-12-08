@@ -29,6 +29,7 @@
  * How often it appears: at most max-per-day times per Manila day, never less
  * than min-gap-minutes apart, and not at all when the reader arrived from
  * another page of this site, such as the flipbook, nor on a visit that began
+ * from a shared link (assets/scripts/shared-visit.js), nor on one that began
  * without an avatar, while <avatar-picker> asks the reader to choose one
  * (assets/scripts/avatar-store.js). The tally lives in
  * localStorage under 'dailygrace.trivia'; clearing it hands the reader another
@@ -62,6 +63,7 @@ import {
 } from "./book-thumb-bounds.js";
 import { MEDIA_BASE_URL } from "../settings/settings.js?v=20261009-1";
 import { hasAvatar } from "../../assets/scripts/avatar-store.js?v=20261023-1";
+import { isSharedVisit } from "../../assets/scripts/shared-visit.js?v=20261208-1";
 
 const DEFAULT_MEDIA_BASE = MEDIA_BASE_URL;
 const DEFAULT_MAX_PER_DAY = 3;
@@ -397,6 +399,9 @@ export class BibleTrivia extends HTMLElement {
     #blockedReason() {
         if (arrivedFromOwnSite()) {
             return "internal-navigation";
+        }
+        if (isSharedVisit()) {
+            return "shared-link";
         }
         if (this.#avatarMissing) {
             return "avatar-needed";

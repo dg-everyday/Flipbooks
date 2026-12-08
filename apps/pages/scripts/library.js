@@ -46,6 +46,7 @@ import {
     PULL_TAB_ICON,
     PULL_TAB_STYLES,
 } from "../../components/pull-tab.js?v=20260925-1";
+import { markSharedVisit } from "../../../assets/scripts/shared-visit.js?v=20261208-1";
 
 const BOOKS = "assets/book-metadata.json";
 const VERSES_BASE = new URL("../../../assets/verses/", import.meta.url).href;
@@ -195,6 +196,8 @@ export async function start(view) {
     const fromLink = new URLSearchParams(location.search).get("from") === "link";
     if (fromLink) {
         history.replaceState(null, "", location.pathname + location.hash);
+        // So the home page, if they go on to it, asks no quiz and no avatar.
+        markSharedVisit();
     }
     // Someone who has never chosen an avatar has not used Daily Grace on this
     // device: a shared link is their first sight of it, so it says hello.

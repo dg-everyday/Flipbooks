@@ -6,6 +6,8 @@
 // title and description in its meta tags. It sends a reader on by script at once to the Reels
 // player page, apps/pages/reels-player.html, not the home page: a drama's page plays the reader's
 // next episode of it (?reel=<drama>), an episode's page that episode (?reel=<drama>&ep=<episode>).
+// It marks the visit as one from a shared link first, so the home page asks no quiz and no avatar of
+// them (assets/scripts/shared-visit.js).
 // A drama's page given ?ep=<episode> (links shared before the episode pages) forwards the same way.
 // It forwards by script only: crawlers follow a <meta http-equiv="refresh"> and would then preview
 // the home page instead. It asks search engines not to index it.
@@ -104,6 +106,8 @@ export function page(drama, hasCard, episode = null) {
     <meta name="theme-color" content="#001b34" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <script>
+      // A visit from a shared link: the home page asks no quiz and no avatar (assets/scripts/shared-visit.js).
+      try { sessionStorage.setItem("dailygrace:shared-visit", "1"); } catch (error) {}
       ${forward}
     </script>
     <style>

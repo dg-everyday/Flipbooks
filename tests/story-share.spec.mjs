@@ -127,6 +127,8 @@ test("a page is written for each story, with its cover for the preview", async (
     expect(html).toContain('<meta name="robots" content="noindex" />');
     // Crawlers follow a refresh and would preview the reader instead.
     expect(html).not.toContain("http-equiv");
+    // It marks the visit as one from a shared link: no quiz and no avatar on the home page.
+    expect(html).toContain('sessionStorage.setItem("dailygrace:shared-visit", "1")');
 });
 
 test("the shared link opens the story's flipbook", async ({ page }) => {

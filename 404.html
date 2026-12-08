@@ -10,12 +10,22 @@
         <!-- GitHub Pages serves this for any address it doesn't have, so it
              must use addresses from the site's root. A shared day whose page
              wasn't written (assets/scripts/build-day-pages.mjs) still opens
-             that day in the Daily Grace Archives, as its page would. -->
+             that day in the Daily Grace Archives, as its page would, and a
+             shared book of The Living Voice whose page wasn't written
+             (assets/scripts/build-voice-pages.mjs) opens the player, its
+             visit marked as one from a shared link
+             (assets/scripts/shared-visit.js). -->
         <script>
             (function () {
                 var match = /^\/d\/(\d{4}-\d{2}-\d{2})\.html$/.exec(location.pathname);
                 if (match) {
                     location.replace("/apps/pages/library.html?from=link#day/" + match[1]);
+                    return;
+                }
+                var book = /^\/lv\/([a-z0-9][a-z0-9-]*)\.html$/.exec(location.pathname);
+                if (book) {
+                    try { sessionStorage.setItem("dailygrace:shared-visit", "1"); } catch (error) {}
+                    location.replace("/apps/pages/living-voice.html?book=" + book[1]);
                 }
             })();
         </script>

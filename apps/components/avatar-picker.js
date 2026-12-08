@@ -3,7 +3,8 @@
  * picture in Daily Grace (assets/avatars.json, pictures on the media host).
  *
  * When the page opens and the reader has no avatar yet, the picker opens by
- * itself and stays until they choose one: it has no Close button, and Escape
+ * itself (except on a visit that began from a shared link,
+ * assets/scripts/shared-visit.js) and stays until they choose one: it has no Close button, and Escape
  * and a tap outside it do nothing. Tapping a hero selects it and shows who
  * they are; "Choose …" keeps the choice (assets/scripts/avatar-store.js).
  * Opened later with open(), to change the avatar, it can be closed as usual.
@@ -40,6 +41,7 @@ import {
     hasAvatar,
     loadAvatars,
 } from "../../assets/scripts/avatar-store.js?v=20261023-1";
+import { isSharedVisit } from "../../assets/scripts/shared-visit.js?v=20261208-1";
 
 const ICON_ATTRS =
     'viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
@@ -228,7 +230,8 @@ export class AvatarPicker extends HTMLElement {
         const id = chosenAvatarId();
         if (id) {
             this.#showIcon(id);
-        } else {
+        } else if (!isSharedVisit()) {
+            // Someone sent a shared link is not stopped to choose one; they are asked next visit.
             this.#required = true;
             this.#open();
         }

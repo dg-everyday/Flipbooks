@@ -464,6 +464,109 @@ PLANS = [
         "cover": {"symbol": "Job"},
         "episodes": [f"job-{n:02d}" for n in range(0, 43)],
     },
+    {
+        "id": "micah",
+        "title": "Micah",
+        "subtitle": "To Do Justly, and to Love Mercy",
+        "about": "A country prophet speaks up for the poor in the days of King Hezekiah: swords "
+                 "beaten into plowshares, a ruler born in little Bethlehem, what the LORD requires, "
+                 "and a God who delights in mercy.",
+        "cover": {"symbol": "Micah"},
+        "episodes": [f"micah-{n:02d}" for n in range(0, 8)],
+    },
+    {
+        "id": "habakkuk",
+        "title": "Habakkuk",
+        "subtitle": "The Just Shall Live by His Faith",
+        "about": "A prophet asks God hard questions, waits on the watchtower for the answer, and "
+                 "learns to rejoice in the LORD even when the fig tree does not blossom.",
+        "cover": {"symbol": "Habakkuk"},
+        "episodes": [f"habakkuk-{n:02d}" for n in range(0, 4)],
+    },
+    {
+        "id": "joel",
+        "title": "Joel",
+        "subtitle": "I Will Pour Out My Spirit",
+        "about": "After a plague of locusts, Joel calls the people to rend their hearts, promises "
+                 "that God will restore the years the locust hath eaten, and that he will pour out "
+                 "his Spirit on all flesh.",
+        "cover": {"symbol": "Joel"},
+        "episodes": [f"joel-{n:02d}" for n in range(0, 4)],
+    },
+    {
+        "id": "amos",
+        "title": "Amos",
+        "subtitle": "Let Judgment Run Down as Waters",
+        "about": "A shepherd from Tekoa goes north to warn a rich, comfortable kingdom that cheats "
+                 "the poor: seek the LORD and live, and let justice roll down like a river.",
+        "cover": {"symbol": "Amos"},
+        "episodes": [f"amos-{n:02d}" for n in range(0, 10)],
+    },
+    {
+        "id": "obadiah",
+        "title": "Obadiah",
+        "subtitle": "The Kingdom Shall Be the LORD’s",
+        "about": "The shortest book of the Old Testament: proud Edom, who stood by when Jerusalem "
+                 "fell, is warned, and the kingdom shall be the LORD’s.",
+        "cover": {"symbol": "Obadiah"},
+        "episodes": [f"obadiah-{n:02d}" for n in range(0, 2)],
+    },
+    {
+        "id": "nahum",
+        "title": "Nahum",
+        "subtitle": "The LORD Is Good, a Strong Hold",
+        "about": "The fall of cruel Nineveh, the city that once repented in Jonah’s day: the LORD "
+                 "is slow to anger, and a strong hold in the day of trouble.",
+        "cover": {"symbol": "Nahum"},
+        "episodes": [f"nahum-{n:02d}" for n in range(0, 4)],
+    },
+    {
+        "id": "zephaniah",
+        "title": "Zephaniah",
+        "subtitle": "He Will Rejoice over Thee with Singing",
+        "about": "In young King Josiah’s day, Zephaniah warns of the day of the LORD, calls the meek "
+                 "to seek him, and ends with God rejoicing over his people with singing.",
+        "cover": {"symbol": "Zephaniah"},
+        "episodes": [f"zephaniah-{n:02d}" for n in range(0, 4)],
+    },
+    {
+        "id": "zechariah",
+        "title": "Zechariah",
+        "subtitle": "Not by Might, nor by Power",
+        "about": "Visions to encourage the builders who came home from Babylon: not by might, nor by "
+                 "power, but by my spirit; and a king who comes lowly, riding upon a colt.",
+        "cover": {"symbol": "Zechariah"},
+        "episodes": [f"zechariah-{n:02d}" for n in range(0, 15)],
+    },
+    {
+        "id": "malachi",
+        "title": "Malachi",
+        "subtitle": "Behold, I Will Send My Messenger",
+        "about": "The last book of the Old Testament: God says, I have loved you, calls his people "
+                 "back from careless worship, and promises a messenger to prepare the way.",
+        "cover": {"symbol": "Malachi"},
+        "episodes": [f"malachi-{n:02d}" for n in range(0, 5)],
+    },
+    {
+        "id": "1corinthians",
+        "title": "1 Corinthians",
+        "subtitle": "The Greatest of These Is Charity",
+        "about": "Paul writes to a gifted but quarrelling church in the busy city of Corinth: the "
+                 "foolishness of the cross, one body with many members, the love chapter, and the "
+                 "great chapter on the resurrection: O death, where is thy sting?",
+        "cover": {"symbol": "1 Corinthians"},
+        "episodes": [f"1corinthians-{n:02d}" for n in range(0, 17)],
+    },
+    {
+        "id": "2corinthians",
+        "title": "2 Corinthians",
+        "subtitle": "My Grace Is Sufficient for Thee",
+        "about": "Paul opens his heart to the church in Corinth: the God of all comfort, treasure in "
+                 "earthen vessels, a new creature in Christ, a cheerful giver, and strength made "
+                 "perfect in weakness.",
+        "cover": {"symbol": "2 Corinthians"},
+        "episodes": [f"2corinthians-{n:02d}" for n in range(0, 14)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

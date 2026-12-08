@@ -454,6 +454,16 @@ PLANS = [
         "cover": {"symbol": "Jude"},
         "episodes": [f"jude-{n:02d}" for n in range(0, 2)],
     },
+    {
+        "id": "job",
+        "title": "Job",
+        "subtitle": "I Know That My Redeemer Liveth",
+        "about": "A good man loses everything, and asks why. His friends think they know the "
+                 "answer, but they are wrong. Job pours out his heart to God, holds on to hope, "
+                 "and at last meets God in the whirlwind, and finds that God is enough.",
+        "cover": {"symbol": "Job"},
+        "episodes": [f"job-{n:02d}" for n in range(0, 43)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

@@ -3771,6 +3771,1523 @@
      "label": "2 Corinthians 13"
     }
    ]
+  },
+  {
+   "id": "isaiah",
+   "title": "Isaiah",
+   "subtitle": "Unto Us a Child Is Born",
+   "about": "The great prophet who saw the Lord, high and lifted up: warnings to a proud nation, the promise of Immanuel, comfort for God’s people, the suffering servant wounded for our transgressions, and new heavens and a new earth.",
+   "cover": "media:images/symbols/Isaiah-symbol.svg",
+   "episodes": [
+    {
+     "id": "isaiah-00",
+     "label": "Meet Isaiah"
+    },
+    {
+     "id": "isaiah-01",
+     "label": "Isaiah 1"
+    },
+    {
+     "id": "isaiah-02",
+     "label": "Isaiah 2"
+    },
+    {
+     "id": "isaiah-03",
+     "label": "Isaiah 3"
+    },
+    {
+     "id": "isaiah-04",
+     "label": "Isaiah 4"
+    },
+    {
+     "id": "isaiah-05",
+     "label": "Isaiah 5"
+    },
+    {
+     "id": "isaiah-06",
+     "label": "Isaiah 6"
+    },
+    {
+     "id": "isaiah-07",
+     "label": "Isaiah 7"
+    },
+    {
+     "id": "isaiah-08",
+     "label": "Isaiah 8"
+    },
+    {
+     "id": "isaiah-09",
+     "label": "Isaiah 9"
+    },
+    {
+     "id": "isaiah-10",
+     "label": "Isaiah 10"
+    },
+    {
+     "id": "isaiah-11",
+     "label": "Isaiah 11"
+    },
+    {
+     "id": "isaiah-12",
+     "label": "Isaiah 12"
+    },
+    {
+     "id": "isaiah-13",
+     "label": "Isaiah 13"
+    },
+    {
+     "id": "isaiah-14",
+     "label": "Isaiah 14"
+    },
+    {
+     "id": "isaiah-15",
+     "label": "Isaiah 15"
+    },
+    {
+     "id": "isaiah-16",
+     "label": "Isaiah 16"
+    },
+    {
+     "id": "isaiah-17",
+     "label": "Isaiah 17"
+    },
+    {
+     "id": "isaiah-18",
+     "label": "Isaiah 18"
+    },
+    {
+     "id": "isaiah-19",
+     "label": "Isaiah 19"
+    },
+    {
+     "id": "isaiah-20",
+     "label": "Isaiah 20"
+    },
+    {
+     "id": "isaiah-21",
+     "label": "Isaiah 21"
+    },
+    {
+     "id": "isaiah-22",
+     "label": "Isaiah 22"
+    },
+    {
+     "id": "isaiah-23",
+     "label": "Isaiah 23"
+    },
+    {
+     "id": "isaiah-24",
+     "label": "Isaiah 24"
+    },
+    {
+     "id": "isaiah-25",
+     "label": "Isaiah 25"
+    },
+    {
+     "id": "isaiah-26",
+     "label": "Isaiah 26"
+    },
+    {
+     "id": "isaiah-27",
+     "label": "Isaiah 27"
+    },
+    {
+     "id": "isaiah-28",
+     "label": "Isaiah 28"
+    },
+    {
+     "id": "isaiah-29",
+     "label": "Isaiah 29"
+    },
+    {
+     "id": "isaiah-30",
+     "label": "Isaiah 30"
+    },
+    {
+     "id": "isaiah-31",
+     "label": "Isaiah 31"
+    },
+    {
+     "id": "isaiah-32",
+     "label": "Isaiah 32"
+    },
+    {
+     "id": "isaiah-33",
+     "label": "Isaiah 33"
+    },
+    {
+     "id": "isaiah-34",
+     "label": "Isaiah 34"
+    },
+    {
+     "id": "isaiah-35",
+     "label": "Isaiah 35"
+    },
+    {
+     "id": "isaiah-36",
+     "label": "Isaiah 36"
+    },
+    {
+     "id": "isaiah-37",
+     "label": "Isaiah 37"
+    },
+    {
+     "id": "isaiah-38",
+     "label": "Isaiah 38"
+    },
+    {
+     "id": "isaiah-39",
+     "label": "Isaiah 39"
+    },
+    {
+     "id": "isaiah-40",
+     "label": "Isaiah 40"
+    },
+    {
+     "id": "isaiah-41",
+     "label": "Isaiah 41"
+    },
+    {
+     "id": "isaiah-42",
+     "label": "Isaiah 42"
+    },
+    {
+     "id": "isaiah-43",
+     "label": "Isaiah 43"
+    },
+    {
+     "id": "isaiah-44",
+     "label": "Isaiah 44"
+    },
+    {
+     "id": "isaiah-45",
+     "label": "Isaiah 45"
+    },
+    {
+     "id": "isaiah-46",
+     "label": "Isaiah 46"
+    },
+    {
+     "id": "isaiah-47",
+     "label": "Isaiah 47"
+    },
+    {
+     "id": "isaiah-48",
+     "label": "Isaiah 48"
+    },
+    {
+     "id": "isaiah-49",
+     "label": "Isaiah 49"
+    },
+    {
+     "id": "isaiah-50",
+     "label": "Isaiah 50"
+    },
+    {
+     "id": "isaiah-51",
+     "label": "Isaiah 51"
+    },
+    {
+     "id": "isaiah-52",
+     "label": "Isaiah 52"
+    },
+    {
+     "id": "isaiah-53",
+     "label": "Isaiah 53"
+    },
+    {
+     "id": "isaiah-54",
+     "label": "Isaiah 54"
+    },
+    {
+     "id": "isaiah-55",
+     "label": "Isaiah 55"
+    },
+    {
+     "id": "isaiah-56",
+     "label": "Isaiah 56"
+    },
+    {
+     "id": "isaiah-57",
+     "label": "Isaiah 57"
+    },
+    {
+     "id": "isaiah-58",
+     "label": "Isaiah 58"
+    },
+    {
+     "id": "isaiah-59",
+     "label": "Isaiah 59"
+    },
+    {
+     "id": "isaiah-60",
+     "label": "Isaiah 60"
+    },
+    {
+     "id": "isaiah-61",
+     "label": "Isaiah 61"
+    },
+    {
+     "id": "isaiah-62",
+     "label": "Isaiah 62"
+    },
+    {
+     "id": "isaiah-63",
+     "label": "Isaiah 63"
+    },
+    {
+     "id": "isaiah-64",
+     "label": "Isaiah 64"
+    },
+    {
+     "id": "isaiah-65",
+     "label": "Isaiah 65"
+    },
+    {
+     "id": "isaiah-66",
+     "label": "Isaiah 66"
+    }
+   ]
+  },
+  {
+   "id": "ecclesiastes",
+   "title": "Ecclesiastes",
+   "subtitle": "Remember Now Thy Creator",
+   "about": "A wise old king searches for what life is for: pleasure, work, money and wisdom all vanish like breath under the sun. A time for everything, two are better than one, enjoy God’s gifts, and in the end, fear God and keep his commandments.",
+   "cover": "media:images/symbols/Ecclesiastes-symbol.svg",
+   "episodes": [
+    {
+     "id": "ecclesiastes-00",
+     "label": "Meet Ecclesiastes"
+    },
+    {
+     "id": "ecclesiastes-01",
+     "label": "Ecclesiastes 1"
+    },
+    {
+     "id": "ecclesiastes-02",
+     "label": "Ecclesiastes 2"
+    },
+    {
+     "id": "ecclesiastes-03",
+     "label": "Ecclesiastes 3"
+    },
+    {
+     "id": "ecclesiastes-04",
+     "label": "Ecclesiastes 4"
+    },
+    {
+     "id": "ecclesiastes-05",
+     "label": "Ecclesiastes 5"
+    },
+    {
+     "id": "ecclesiastes-06",
+     "label": "Ecclesiastes 6"
+    },
+    {
+     "id": "ecclesiastes-07",
+     "label": "Ecclesiastes 7"
+    },
+    {
+     "id": "ecclesiastes-08",
+     "label": "Ecclesiastes 8"
+    },
+    {
+     "id": "ecclesiastes-09",
+     "label": "Ecclesiastes 9"
+    },
+    {
+     "id": "ecclesiastes-10",
+     "label": "Ecclesiastes 10"
+    },
+    {
+     "id": "ecclesiastes-11",
+     "label": "Ecclesiastes 11"
+    },
+    {
+     "id": "ecclesiastes-12",
+     "label": "Ecclesiastes 12"
+    }
+   ]
+  },
+  {
+   "id": "jeremiah",
+   "title": "Jeremiah",
+   "subtitle": "The Weeping Prophet",
+   "about": "Called when he was young, Jeremiah warns Judah for a lifetime to turn back to God before Babylon comes. He is mocked, beaten and dropped into a muddy pit, yet he buys a field in hope, and promises a new covenant written on the heart.",
+   "cover": "media:images/symbols/Jeremiah-symbol.svg",
+   "episodes": [
+    {
+     "id": "jeremiah-00",
+     "label": "Meet Jeremiah"
+    },
+    {
+     "id": "jeremiah-01",
+     "label": "Jeremiah 1"
+    },
+    {
+     "id": "jeremiah-02",
+     "label": "Jeremiah 2"
+    },
+    {
+     "id": "jeremiah-03",
+     "label": "Jeremiah 3"
+    },
+    {
+     "id": "jeremiah-04",
+     "label": "Jeremiah 4"
+    },
+    {
+     "id": "jeremiah-05",
+     "label": "Jeremiah 5"
+    },
+    {
+     "id": "jeremiah-06",
+     "label": "Jeremiah 6"
+    },
+    {
+     "id": "jeremiah-07",
+     "label": "Jeremiah 7"
+    },
+    {
+     "id": "jeremiah-08",
+     "label": "Jeremiah 8"
+    },
+    {
+     "id": "jeremiah-09",
+     "label": "Jeremiah 9"
+    },
+    {
+     "id": "jeremiah-10",
+     "label": "Jeremiah 10"
+    },
+    {
+     "id": "jeremiah-11",
+     "label": "Jeremiah 11"
+    },
+    {
+     "id": "jeremiah-12",
+     "label": "Jeremiah 12"
+    },
+    {
+     "id": "jeremiah-13",
+     "label": "Jeremiah 13"
+    },
+    {
+     "id": "jeremiah-14",
+     "label": "Jeremiah 14"
+    },
+    {
+     "id": "jeremiah-15",
+     "label": "Jeremiah 15"
+    },
+    {
+     "id": "jeremiah-16",
+     "label": "Jeremiah 16"
+    },
+    {
+     "id": "jeremiah-17",
+     "label": "Jeremiah 17"
+    },
+    {
+     "id": "jeremiah-18",
+     "label": "Jeremiah 18"
+    },
+    {
+     "id": "jeremiah-19",
+     "label": "Jeremiah 19"
+    },
+    {
+     "id": "jeremiah-20",
+     "label": "Jeremiah 20"
+    },
+    {
+     "id": "jeremiah-21",
+     "label": "Jeremiah 21"
+    },
+    {
+     "id": "jeremiah-22",
+     "label": "Jeremiah 22"
+    },
+    {
+     "id": "jeremiah-23",
+     "label": "Jeremiah 23"
+    },
+    {
+     "id": "jeremiah-24",
+     "label": "Jeremiah 24"
+    },
+    {
+     "id": "jeremiah-25",
+     "label": "Jeremiah 25"
+    },
+    {
+     "id": "jeremiah-26",
+     "label": "Jeremiah 26"
+    },
+    {
+     "id": "jeremiah-27",
+     "label": "Jeremiah 27"
+    },
+    {
+     "id": "jeremiah-28",
+     "label": "Jeremiah 28"
+    },
+    {
+     "id": "jeremiah-29",
+     "label": "Jeremiah 29"
+    },
+    {
+     "id": "jeremiah-30",
+     "label": "Jeremiah 30"
+    },
+    {
+     "id": "jeremiah-31",
+     "label": "Jeremiah 31"
+    },
+    {
+     "id": "jeremiah-32",
+     "label": "Jeremiah 32"
+    },
+    {
+     "id": "jeremiah-33",
+     "label": "Jeremiah 33"
+    },
+    {
+     "id": "jeremiah-34",
+     "label": "Jeremiah 34"
+    },
+    {
+     "id": "jeremiah-35",
+     "label": "Jeremiah 35"
+    },
+    {
+     "id": "jeremiah-36",
+     "label": "Jeremiah 36"
+    },
+    {
+     "id": "jeremiah-37",
+     "label": "Jeremiah 37"
+    },
+    {
+     "id": "jeremiah-38",
+     "label": "Jeremiah 38"
+    },
+    {
+     "id": "jeremiah-39",
+     "label": "Jeremiah 39"
+    },
+    {
+     "id": "jeremiah-40",
+     "label": "Jeremiah 40"
+    },
+    {
+     "id": "jeremiah-41",
+     "label": "Jeremiah 41"
+    },
+    {
+     "id": "jeremiah-42",
+     "label": "Jeremiah 42"
+    },
+    {
+     "id": "jeremiah-43",
+     "label": "Jeremiah 43"
+    },
+    {
+     "id": "jeremiah-44",
+     "label": "Jeremiah 44"
+    },
+    {
+     "id": "jeremiah-45",
+     "label": "Jeremiah 45"
+    },
+    {
+     "id": "jeremiah-46",
+     "label": "Jeremiah 46"
+    },
+    {
+     "id": "jeremiah-47",
+     "label": "Jeremiah 47"
+    },
+    {
+     "id": "jeremiah-48",
+     "label": "Jeremiah 48"
+    },
+    {
+     "id": "jeremiah-49",
+     "label": "Jeremiah 49"
+    },
+    {
+     "id": "jeremiah-50",
+     "label": "Jeremiah 50"
+    },
+    {
+     "id": "jeremiah-51",
+     "label": "Jeremiah 51"
+    },
+    {
+     "id": "jeremiah-52",
+     "label": "Jeremiah 52"
+    }
+   ]
+  },
+  {
+   "id": "lamentations",
+   "title": "Lamentations",
+   "subtitle": "Great Is Thy Faithfulness",
+   "about": "Five sad poems about Jerusalem after it fell, honest tears poured out to God. And right in the middle, a shining hope: his compassions fail not, they are new every day; great is thy faithfulness.",
+   "cover": "media:images/symbols/Lamentations-symbol.svg",
+   "episodes": [
+    {
+     "id": "lamentations-00",
+     "label": "Meet Lamentations"
+    },
+    {
+     "id": "lamentations-01",
+     "label": "Lamentations 1"
+    },
+    {
+     "id": "lamentations-02",
+     "label": "Lamentations 2"
+    },
+    {
+     "id": "lamentations-03",
+     "label": "Lamentations 3"
+    },
+    {
+     "id": "lamentations-04",
+     "label": "Lamentations 4"
+    },
+    {
+     "id": "lamentations-05",
+     "label": "Lamentations 5"
+    }
+   ]
+  },
+  {
+   "id": "daniel-visions",
+   "title": "Daniel 7–12",
+   "subtitle": "One like the Son of Man",
+   "about": "The second half of Daniel: visions of beasts and kingdoms, the Ancient of days on his throne, one like the Son of man, Daniel’s great prayer, an angel’s visit, and the promise that the wise shall shine as the stars. Chapters 7 to 12.",
+   "cover": "media:images/symbols/Daniel-symbol.svg",
+   "episodes": [
+    {
+     "id": "daniel-07",
+     "label": "Daniel 7"
+    },
+    {
+     "id": "daniel-08",
+     "label": "Daniel 8"
+    },
+    {
+     "id": "daniel-09",
+     "label": "Daniel 9"
+    },
+    {
+     "id": "daniel-10",
+     "label": "Daniel 10"
+    },
+    {
+     "id": "daniel-11",
+     "label": "Daniel 11"
+    },
+    {
+     "id": "daniel-12",
+     "label": "Daniel 12"
+    }
+   ]
+  },
+  {
+   "id": "leviticus",
+   "title": "Leviticus",
+   "subtitle": "Ye Shall Be Holy",
+   "about": "How a holy God can live among his people: the offerings, the priests, clean and unclean, the great Day of Atonement, the feasts, and the call to love thy neighbour as thyself. A book full of pictures that point to Jesus.",
+   "cover": "media:images/symbols/Leviticus-symbol.svg",
+   "episodes": [
+    {
+     "id": "leviticus-00",
+     "label": "Meet Leviticus"
+    },
+    {
+     "id": "leviticus-01",
+     "label": "Leviticus 1"
+    },
+    {
+     "id": "leviticus-02",
+     "label": "Leviticus 2"
+    },
+    {
+     "id": "leviticus-03",
+     "label": "Leviticus 3"
+    },
+    {
+     "id": "leviticus-04",
+     "label": "Leviticus 4"
+    },
+    {
+     "id": "leviticus-05",
+     "label": "Leviticus 5"
+    },
+    {
+     "id": "leviticus-06",
+     "label": "Leviticus 6"
+    },
+    {
+     "id": "leviticus-07",
+     "label": "Leviticus 7"
+    },
+    {
+     "id": "leviticus-08",
+     "label": "Leviticus 8"
+    },
+    {
+     "id": "leviticus-09",
+     "label": "Leviticus 9"
+    },
+    {
+     "id": "leviticus-10",
+     "label": "Leviticus 10"
+    },
+    {
+     "id": "leviticus-11",
+     "label": "Leviticus 11"
+    },
+    {
+     "id": "leviticus-12",
+     "label": "Leviticus 12"
+    },
+    {
+     "id": "leviticus-13",
+     "label": "Leviticus 13"
+    },
+    {
+     "id": "leviticus-14",
+     "label": "Leviticus 14"
+    },
+    {
+     "id": "leviticus-15",
+     "label": "Leviticus 15"
+    },
+    {
+     "id": "leviticus-16",
+     "label": "Leviticus 16"
+    },
+    {
+     "id": "leviticus-17",
+     "label": "Leviticus 17"
+    },
+    {
+     "id": "leviticus-18",
+     "label": "Leviticus 18"
+    },
+    {
+     "id": "leviticus-19",
+     "label": "Leviticus 19"
+    },
+    {
+     "id": "leviticus-20",
+     "label": "Leviticus 20"
+    },
+    {
+     "id": "leviticus-21",
+     "label": "Leviticus 21"
+    },
+    {
+     "id": "leviticus-22",
+     "label": "Leviticus 22"
+    },
+    {
+     "id": "leviticus-23",
+     "label": "Leviticus 23"
+    },
+    {
+     "id": "leviticus-24",
+     "label": "Leviticus 24"
+    },
+    {
+     "id": "leviticus-25",
+     "label": "Leviticus 25"
+    },
+    {
+     "id": "leviticus-26",
+     "label": "Leviticus 26"
+    },
+    {
+     "id": "leviticus-27",
+     "label": "Leviticus 27"
+    }
+   ]
+  },
+  {
+   "id": "hebrews",
+   "title": "Hebrews",
+   "subtitle": "Looking unto Jesus",
+   "about": "Jesus is better: greater than the angels, greater than Moses, our great High Priest who offered himself once for all. Then the great roll call of faith, and the race set before us, looking unto Jesus the author and finisher of our faith.",
+   "cover": "media:images/symbols/Hebrews-symbol.svg",
+   "episodes": [
+    {
+     "id": "hebrews-00",
+     "label": "Meet Hebrews"
+    },
+    {
+     "id": "hebrews-01",
+     "label": "Hebrews 1"
+    },
+    {
+     "id": "hebrews-02",
+     "label": "Hebrews 2"
+    },
+    {
+     "id": "hebrews-03",
+     "label": "Hebrews 3"
+    },
+    {
+     "id": "hebrews-04",
+     "label": "Hebrews 4"
+    },
+    {
+     "id": "hebrews-05",
+     "label": "Hebrews 5"
+    },
+    {
+     "id": "hebrews-06",
+     "label": "Hebrews 6"
+    },
+    {
+     "id": "hebrews-07",
+     "label": "Hebrews 7"
+    },
+    {
+     "id": "hebrews-08",
+     "label": "Hebrews 8"
+    },
+    {
+     "id": "hebrews-09",
+     "label": "Hebrews 9"
+    },
+    {
+     "id": "hebrews-10",
+     "label": "Hebrews 10"
+    },
+    {
+     "id": "hebrews-11",
+     "label": "Hebrews 11"
+    },
+    {
+     "id": "hebrews-12",
+     "label": "Hebrews 12"
+    },
+    {
+     "id": "hebrews-13",
+     "label": "Hebrews 13"
+    }
+   ]
+  },
+  {
+   "id": "1chronicles",
+   "title": "1 Chronicles",
+   "subtitle": "Seek His Face Continually",
+   "about": "God’s family tree from Adam to the people who came home from Babylon, then the story of King David told again: the ark brought to Jerusalem with singing, God’s promise of a house for ever, and everything made ready for the temple.",
+   "cover": "media:images/symbols/1%20Chronicles-symbol.svg",
+   "episodes": [
+    {
+     "id": "1chronicles-00",
+     "label": "Meet 1 Chronicles"
+    },
+    {
+     "id": "1chronicles-01",
+     "label": "1 Chronicles 1"
+    },
+    {
+     "id": "1chronicles-02",
+     "label": "1 Chronicles 2"
+    },
+    {
+     "id": "1chronicles-03",
+     "label": "1 Chronicles 3"
+    },
+    {
+     "id": "1chronicles-04",
+     "label": "1 Chronicles 4"
+    },
+    {
+     "id": "1chronicles-05",
+     "label": "1 Chronicles 5"
+    },
+    {
+     "id": "1chronicles-06",
+     "label": "1 Chronicles 6"
+    },
+    {
+     "id": "1chronicles-07",
+     "label": "1 Chronicles 7"
+    },
+    {
+     "id": "1chronicles-08",
+     "label": "1 Chronicles 8"
+    },
+    {
+     "id": "1chronicles-09",
+     "label": "1 Chronicles 9"
+    },
+    {
+     "id": "1chronicles-10",
+     "label": "1 Chronicles 10"
+    },
+    {
+     "id": "1chronicles-11",
+     "label": "1 Chronicles 11"
+    },
+    {
+     "id": "1chronicles-12",
+     "label": "1 Chronicles 12"
+    },
+    {
+     "id": "1chronicles-13",
+     "label": "1 Chronicles 13"
+    },
+    {
+     "id": "1chronicles-14",
+     "label": "1 Chronicles 14"
+    },
+    {
+     "id": "1chronicles-15",
+     "label": "1 Chronicles 15"
+    },
+    {
+     "id": "1chronicles-16",
+     "label": "1 Chronicles 16"
+    },
+    {
+     "id": "1chronicles-17",
+     "label": "1 Chronicles 17"
+    },
+    {
+     "id": "1chronicles-18",
+     "label": "1 Chronicles 18"
+    },
+    {
+     "id": "1chronicles-19",
+     "label": "1 Chronicles 19"
+    },
+    {
+     "id": "1chronicles-20",
+     "label": "1 Chronicles 20"
+    },
+    {
+     "id": "1chronicles-21",
+     "label": "1 Chronicles 21"
+    },
+    {
+     "id": "1chronicles-22",
+     "label": "1 Chronicles 22"
+    },
+    {
+     "id": "1chronicles-23",
+     "label": "1 Chronicles 23"
+    },
+    {
+     "id": "1chronicles-24",
+     "label": "1 Chronicles 24"
+    },
+    {
+     "id": "1chronicles-25",
+     "label": "1 Chronicles 25"
+    },
+    {
+     "id": "1chronicles-26",
+     "label": "1 Chronicles 26"
+    },
+    {
+     "id": "1chronicles-27",
+     "label": "1 Chronicles 27"
+    },
+    {
+     "id": "1chronicles-28",
+     "label": "1 Chronicles 28"
+    },
+    {
+     "id": "1chronicles-29",
+     "label": "1 Chronicles 29"
+    }
+   ]
+  },
+  {
+   "id": "2chronicles",
+   "title": "2 Chronicles",
+   "subtitle": "If My People Shall Humble Themselves",
+   "about": "Solomon builds the temple and the glory of the LORD fills it. Then the kings of Judah, good and bad, from Rehoboam to the fall of Jerusalem, and a promise of mercy for all who turn back and seek God’s face.",
+   "cover": "media:images/symbols/2%20Chronicles-symbol.svg",
+   "episodes": [
+    {
+     "id": "2chronicles-00",
+     "label": "Meet 2 Chronicles"
+    },
+    {
+     "id": "2chronicles-01",
+     "label": "2 Chronicles 1"
+    },
+    {
+     "id": "2chronicles-02",
+     "label": "2 Chronicles 2"
+    },
+    {
+     "id": "2chronicles-03",
+     "label": "2 Chronicles 3"
+    },
+    {
+     "id": "2chronicles-04",
+     "label": "2 Chronicles 4"
+    },
+    {
+     "id": "2chronicles-05",
+     "label": "2 Chronicles 5"
+    },
+    {
+     "id": "2chronicles-06",
+     "label": "2 Chronicles 6"
+    },
+    {
+     "id": "2chronicles-07",
+     "label": "2 Chronicles 7"
+    },
+    {
+     "id": "2chronicles-08",
+     "label": "2 Chronicles 8"
+    },
+    {
+     "id": "2chronicles-09",
+     "label": "2 Chronicles 9"
+    },
+    {
+     "id": "2chronicles-10",
+     "label": "2 Chronicles 10"
+    },
+    {
+     "id": "2chronicles-11",
+     "label": "2 Chronicles 11"
+    },
+    {
+     "id": "2chronicles-12",
+     "label": "2 Chronicles 12"
+    },
+    {
+     "id": "2chronicles-13",
+     "label": "2 Chronicles 13"
+    },
+    {
+     "id": "2chronicles-14",
+     "label": "2 Chronicles 14"
+    },
+    {
+     "id": "2chronicles-15",
+     "label": "2 Chronicles 15"
+    },
+    {
+     "id": "2chronicles-16",
+     "label": "2 Chronicles 16"
+    },
+    {
+     "id": "2chronicles-17",
+     "label": "2 Chronicles 17"
+    },
+    {
+     "id": "2chronicles-18",
+     "label": "2 Chronicles 18"
+    },
+    {
+     "id": "2chronicles-19",
+     "label": "2 Chronicles 19"
+    },
+    {
+     "id": "2chronicles-20",
+     "label": "2 Chronicles 20"
+    },
+    {
+     "id": "2chronicles-21",
+     "label": "2 Chronicles 21"
+    },
+    {
+     "id": "2chronicles-22",
+     "label": "2 Chronicles 22"
+    },
+    {
+     "id": "2chronicles-23",
+     "label": "2 Chronicles 23"
+    },
+    {
+     "id": "2chronicles-24",
+     "label": "2 Chronicles 24"
+    },
+    {
+     "id": "2chronicles-25",
+     "label": "2 Chronicles 25"
+    },
+    {
+     "id": "2chronicles-26",
+     "label": "2 Chronicles 26"
+    },
+    {
+     "id": "2chronicles-27",
+     "label": "2 Chronicles 27"
+    },
+    {
+     "id": "2chronicles-28",
+     "label": "2 Chronicles 28"
+    },
+    {
+     "id": "2chronicles-29",
+     "label": "2 Chronicles 29"
+    },
+    {
+     "id": "2chronicles-30",
+     "label": "2 Chronicles 30"
+    },
+    {
+     "id": "2chronicles-31",
+     "label": "2 Chronicles 31"
+    },
+    {
+     "id": "2chronicles-32",
+     "label": "2 Chronicles 32"
+    },
+    {
+     "id": "2chronicles-33",
+     "label": "2 Chronicles 33"
+    },
+    {
+     "id": "2chronicles-34",
+     "label": "2 Chronicles 34"
+    },
+    {
+     "id": "2chronicles-35",
+     "label": "2 Chronicles 35"
+    },
+    {
+     "id": "2chronicles-36",
+     "label": "2 Chronicles 36"
+    }
+   ]
+  },
+  {
+   "id": "hosea",
+   "title": "Hosea",
+   "subtitle": "I Will Love Them Freely",
+   "about": "A prophet whose own family story shows God’s faithful love for a people who keep wandering away: a wife brought home again, a son called out of Egypt, a God whose heart cannot give his people up, and an invitation to return and be healed.",
+   "cover": "media:images/symbols/Hosea-symbol.svg",
+   "episodes": [
+    {
+     "id": "hosea-00",
+     "label": "Meet Hosea"
+    },
+    {
+     "id": "hosea-01",
+     "label": "Hosea 1"
+    },
+    {
+     "id": "hosea-02",
+     "label": "Hosea 2"
+    },
+    {
+     "id": "hosea-03",
+     "label": "Hosea 3"
+    },
+    {
+     "id": "hosea-04",
+     "label": "Hosea 4"
+    },
+    {
+     "id": "hosea-05",
+     "label": "Hosea 5"
+    },
+    {
+     "id": "hosea-06",
+     "label": "Hosea 6"
+    },
+    {
+     "id": "hosea-07",
+     "label": "Hosea 7"
+    },
+    {
+     "id": "hosea-08",
+     "label": "Hosea 8"
+    },
+    {
+     "id": "hosea-09",
+     "label": "Hosea 9"
+    },
+    {
+     "id": "hosea-10",
+     "label": "Hosea 10"
+    },
+    {
+     "id": "hosea-11",
+     "label": "Hosea 11"
+    },
+    {
+     "id": "hosea-12",
+     "label": "Hosea 12"
+    },
+    {
+     "id": "hosea-13",
+     "label": "Hosea 13"
+    },
+    {
+     "id": "hosea-14",
+     "label": "Hosea 14"
+    }
+   ]
+  },
+  {
+   "id": "ezekiel",
+   "title": "Ezekiel",
+   "subtitle": "They Shall Know That I Am the LORD",
+   "about": "A priest far away in Babylon sees the glory of God and becomes a watchman for his people. He acts out God’s warnings, watches the glory leave the temple, and then brings hope: a new heart, a good shepherd, dry bones that live, and a river of life.",
+   "cover": "media:images/symbols/Ezekiel-symbol.svg",
+   "episodes": [
+    {
+     "id": "ezekiel-00",
+     "label": "Meet Ezekiel"
+    },
+    {
+     "id": "ezekiel-01",
+     "label": "Ezekiel 1"
+    },
+    {
+     "id": "ezekiel-02",
+     "label": "Ezekiel 2"
+    },
+    {
+     "id": "ezekiel-03",
+     "label": "Ezekiel 3"
+    },
+    {
+     "id": "ezekiel-04",
+     "label": "Ezekiel 4"
+    },
+    {
+     "id": "ezekiel-05",
+     "label": "Ezekiel 5"
+    },
+    {
+     "id": "ezekiel-06",
+     "label": "Ezekiel 6"
+    },
+    {
+     "id": "ezekiel-07",
+     "label": "Ezekiel 7"
+    },
+    {
+     "id": "ezekiel-08",
+     "label": "Ezekiel 8"
+    },
+    {
+     "id": "ezekiel-09",
+     "label": "Ezekiel 9"
+    },
+    {
+     "id": "ezekiel-10",
+     "label": "Ezekiel 10"
+    },
+    {
+     "id": "ezekiel-11",
+     "label": "Ezekiel 11"
+    },
+    {
+     "id": "ezekiel-12",
+     "label": "Ezekiel 12"
+    },
+    {
+     "id": "ezekiel-13",
+     "label": "Ezekiel 13"
+    },
+    {
+     "id": "ezekiel-14",
+     "label": "Ezekiel 14"
+    },
+    {
+     "id": "ezekiel-15",
+     "label": "Ezekiel 15"
+    },
+    {
+     "id": "ezekiel-16",
+     "label": "Ezekiel 16"
+    },
+    {
+     "id": "ezekiel-17",
+     "label": "Ezekiel 17"
+    },
+    {
+     "id": "ezekiel-18",
+     "label": "Ezekiel 18"
+    },
+    {
+     "id": "ezekiel-19",
+     "label": "Ezekiel 19"
+    },
+    {
+     "id": "ezekiel-20",
+     "label": "Ezekiel 20"
+    },
+    {
+     "id": "ezekiel-21",
+     "label": "Ezekiel 21"
+    },
+    {
+     "id": "ezekiel-22",
+     "label": "Ezekiel 22"
+    },
+    {
+     "id": "ezekiel-23",
+     "label": "Ezekiel 23"
+    },
+    {
+     "id": "ezekiel-24",
+     "label": "Ezekiel 24"
+    },
+    {
+     "id": "ezekiel-25",
+     "label": "Ezekiel 25"
+    },
+    {
+     "id": "ezekiel-26",
+     "label": "Ezekiel 26"
+    },
+    {
+     "id": "ezekiel-27",
+     "label": "Ezekiel 27"
+    },
+    {
+     "id": "ezekiel-28",
+     "label": "Ezekiel 28"
+    },
+    {
+     "id": "ezekiel-29",
+     "label": "Ezekiel 29"
+    },
+    {
+     "id": "ezekiel-30",
+     "label": "Ezekiel 30"
+    },
+    {
+     "id": "ezekiel-31",
+     "label": "Ezekiel 31"
+    },
+    {
+     "id": "ezekiel-32",
+     "label": "Ezekiel 32"
+    },
+    {
+     "id": "ezekiel-33",
+     "label": "Ezekiel 33"
+    },
+    {
+     "id": "ezekiel-34",
+     "label": "Ezekiel 34"
+    },
+    {
+     "id": "ezekiel-35",
+     "label": "Ezekiel 35"
+    },
+    {
+     "id": "ezekiel-36",
+     "label": "Ezekiel 36"
+    },
+    {
+     "id": "ezekiel-37",
+     "label": "Ezekiel 37"
+    },
+    {
+     "id": "ezekiel-38",
+     "label": "Ezekiel 38"
+    },
+    {
+     "id": "ezekiel-39",
+     "label": "Ezekiel 39"
+    },
+    {
+     "id": "ezekiel-40",
+     "label": "Ezekiel 40"
+    },
+    {
+     "id": "ezekiel-41",
+     "label": "Ezekiel 41"
+    },
+    {
+     "id": "ezekiel-42",
+     "label": "Ezekiel 42"
+    },
+    {
+     "id": "ezekiel-43",
+     "label": "Ezekiel 43"
+    },
+    {
+     "id": "ezekiel-44",
+     "label": "Ezekiel 44"
+    },
+    {
+     "id": "ezekiel-45",
+     "label": "Ezekiel 45"
+    },
+    {
+     "id": "ezekiel-46",
+     "label": "Ezekiel 46"
+    },
+    {
+     "id": "ezekiel-47",
+     "label": "Ezekiel 47"
+    },
+    {
+     "id": "ezekiel-48",
+     "label": "Ezekiel 48"
+    }
+   ]
+  },
+  {
+   "id": "song-of-solomon",
+   "title": "Song of Solomon",
+   "subtitle": "Many Waters Cannot Quench Love",
+   "about": "A song of love between a bride and her beloved, celebrating love and faithfulness as good gifts from God. Christians have also heard in it a picture of the love between God and his people: his banner over me was love.",
+   "cover": "media:images/symbols/Song%20of%20Solomon-symbol.svg",
+   "episodes": [
+    {
+     "id": "song-of-solomon-00",
+     "label": "Meet Song of Solomon"
+    },
+    {
+     "id": "song-of-solomon-01",
+     "label": "Song of Solomon 1"
+    },
+    {
+     "id": "song-of-solomon-02",
+     "label": "Song of Solomon 2"
+    },
+    {
+     "id": "song-of-solomon-03",
+     "label": "Song of Solomon 3"
+    },
+    {
+     "id": "song-of-solomon-04",
+     "label": "Song of Solomon 4"
+    },
+    {
+     "id": "song-of-solomon-05",
+     "label": "Song of Solomon 5"
+    },
+    {
+     "id": "song-of-solomon-06",
+     "label": "Song of Solomon 6"
+    },
+    {
+     "id": "song-of-solomon-07",
+     "label": "Song of Solomon 7"
+    },
+    {
+     "id": "song-of-solomon-08",
+     "label": "Song of Solomon 8"
+    }
+   ]
+  },
+  {
+   "id": "revelation",
+   "title": "Revelation",
+   "subtitle": "Behold, I Make All Things New",
+   "about": "John, exiled on a small island, sees Jesus in glory and writes letters to seven groups of believers. Then heaven opens: a throne, a Lamb who is worthy, the long battle between good and evil, and at last a new heaven and a new earth, where God wipes away every tear.",
+   "cover": "media:images/symbols/Revelation-symbol.svg",
+   "episodes": [
+    {
+     "id": "revelation-00",
+     "label": "Meet Revelation"
+    },
+    {
+     "id": "revelation-01",
+     "label": "Revelation 1"
+    },
+    {
+     "id": "revelation-02",
+     "label": "Revelation 2"
+    },
+    {
+     "id": "revelation-03",
+     "label": "Revelation 3"
+    },
+    {
+     "id": "revelation-04",
+     "label": "Revelation 4"
+    },
+    {
+     "id": "revelation-05",
+     "label": "Revelation 5"
+    },
+    {
+     "id": "revelation-06",
+     "label": "Revelation 6"
+    },
+    {
+     "id": "revelation-07",
+     "label": "Revelation 7"
+    },
+    {
+     "id": "revelation-08",
+     "label": "Revelation 8"
+    },
+    {
+     "id": "revelation-09",
+     "label": "Revelation 9"
+    },
+    {
+     "id": "revelation-10",
+     "label": "Revelation 10"
+    },
+    {
+     "id": "revelation-11",
+     "label": "Revelation 11"
+    },
+    {
+     "id": "revelation-12",
+     "label": "Revelation 12"
+    },
+    {
+     "id": "revelation-13",
+     "label": "Revelation 13"
+    },
+    {
+     "id": "revelation-14",
+     "label": "Revelation 14"
+    },
+    {
+     "id": "revelation-15",
+     "label": "Revelation 15"
+    },
+    {
+     "id": "revelation-16",
+     "label": "Revelation 16"
+    },
+    {
+     "id": "revelation-17",
+     "label": "Revelation 17"
+    },
+    {
+     "id": "revelation-18",
+     "label": "Revelation 18"
+    },
+    {
+     "id": "revelation-19",
+     "label": "Revelation 19"
+    },
+    {
+     "id": "revelation-20",
+     "label": "Revelation 20"
+    },
+    {
+     "id": "revelation-21",
+     "label": "Revelation 21"
+    },
+    {
+     "id": "revelation-22",
+     "label": "Revelation 22"
+    }
+   ]
   }
  ],
  "episodes": {

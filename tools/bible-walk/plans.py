@@ -567,6 +567,137 @@ PLANS = [
         "cover": {"symbol": "2 Corinthians"},
         "episodes": [f"2corinthians-{n:02d}" for n in range(0, 14)],
     },
+    {
+        "id": "isaiah",
+        "title": "Isaiah",
+        "subtitle": "Unto Us a Child Is Born",
+        "about": "The great prophet who saw the Lord, high and lifted up: warnings to a proud "
+                 "nation, the promise of Immanuel, comfort for God’s people, the suffering servant "
+                 "wounded for our transgressions, and new heavens and a new earth.",
+        "cover": {"symbol": "Isaiah"},
+        "episodes": [f"isaiah-{n:02d}" for n in range(0, 67)],
+    },
+    {
+        "id": "ecclesiastes",
+        "title": "Ecclesiastes",
+        "subtitle": "Remember Now Thy Creator",
+        "about": "A wise old king searches for what life is for: pleasure, work, money and wisdom "
+                 "all vanish like breath under the sun. A time for everything, two are better than "
+                 "one, enjoy God’s gifts, and in the end, fear God and keep his commandments.",
+        "cover": {"symbol": "Ecclesiastes"},
+        "episodes": [f"ecclesiastes-{n:02d}" for n in range(0, 13)],
+    },
+    {
+        "id": "jeremiah",
+        "title": "Jeremiah",
+        "subtitle": "The Weeping Prophet",
+        "about": "Called when he was young, Jeremiah warns Judah for a lifetime to turn back to God "
+                 "before Babylon comes. He is mocked, beaten and dropped into a muddy pit, yet he buys "
+                 "a field in hope, and promises a new covenant written on the heart.",
+        "cover": {"symbol": "Jeremiah"},
+        "episodes": [f"jeremiah-{n:02d}" for n in range(0, 53)],
+    },
+    {
+        "id": "lamentations",
+        "title": "Lamentations",
+        "subtitle": "Great Is Thy Faithfulness",
+        "about": "Five sad poems about Jerusalem after it fell, honest tears poured out to God. "
+                 "And right in the middle, a shining hope: his compassions fail not, they are new "
+                 "every day; great is thy faithfulness.",
+        "cover": {"symbol": "Lamentations"},
+        "episodes": [f"lamentations-{n:02d}" for n in range(0, 6)],
+    },
+    {
+        "id": "daniel-visions",
+        "title": "Daniel 7–12",
+        "subtitle": "One like the Son of Man",
+        "about": "The second half of Daniel: visions of beasts and kingdoms, the Ancient of days on "
+                 "his throne, one like the Son of man, Daniel’s great prayer, an angel’s visit, and "
+                 "the promise that the wise shall shine as the stars. Chapters 7 to 12.",
+        "cover": {"symbol": "Daniel"},
+        "episodes": [f"daniel-{n:02d}" for n in range(7, 13)],
+    },
+    {
+        "id": "leviticus",
+        "title": "Leviticus",
+        "subtitle": "Ye Shall Be Holy",
+        "about": "How a holy God can live among his people: the offerings, the priests, clean and "
+                 "unclean, the great Day of Atonement, the feasts, and the call to love thy "
+                 "neighbour as thyself. A book full of pictures that point to Jesus.",
+        "cover": {"symbol": "Leviticus"},
+        "episodes": [f"leviticus-{n:02d}" for n in range(0, 28)],
+    },
+    {
+        "id": "hebrews",
+        "title": "Hebrews",
+        "subtitle": "Looking unto Jesus",
+        "about": "Jesus is better: greater than the angels, greater than Moses, our great High "
+                 "Priest who offered himself once for all. Then the great roll call of faith, and "
+                 "the race set before us, looking unto Jesus the author and finisher of our faith.",
+        "cover": {"symbol": "Hebrews"},
+        "episodes": [f"hebrews-{n:02d}" for n in range(0, 14)],
+    },
+    {
+        "id": "1chronicles",
+        "title": "1 Chronicles",
+        "subtitle": "Seek His Face Continually",
+        "about": "God’s family tree from Adam to the people who came home from Babylon, then the "
+                 "story of King David told again: the ark brought to Jerusalem with singing, God’s "
+                 "promise of a house for ever, and everything made ready for the temple.",
+        "cover": {"symbol": "1 Chronicles"},
+        "episodes": [f"1chronicles-{n:02d}" for n in range(0, 30)],
+    },
+    {
+        "id": "2chronicles",
+        "title": "2 Chronicles",
+        "subtitle": "If My People Shall Humble Themselves",
+        "about": "Solomon builds the temple and the glory of the LORD fills it. Then the kings of "
+                 "Judah, good and bad, from Rehoboam to the fall of Jerusalem, and a promise of "
+                 "mercy for all who turn back and seek God’s face.",
+        "cover": {"symbol": "2 Chronicles"},
+        "episodes": [f"2chronicles-{n:02d}" for n in range(0, 37)],
+    },
+    {
+        "id": "hosea",
+        "title": "Hosea",
+        "subtitle": "I Will Love Them Freely",
+        "about": "A prophet whose own family story shows God’s faithful love for a people who keep "
+                 "wandering away: a wife brought home again, a son called out of Egypt, a God whose "
+                 "heart cannot give his people up, and an invitation to return and be healed.",
+        "cover": {"symbol": "Hosea"},
+        "episodes": [f"hosea-{n:02d}" for n in range(0, 15)],
+    },
+    {
+        "id": "ezekiel",
+        "title": "Ezekiel",
+        "subtitle": "They Shall Know That I Am the LORD",
+        "about": "A priest far away in Babylon sees the glory of God and becomes a watchman for his "
+                 "people. He acts out God’s warnings, watches the glory leave the temple, and then "
+                 "brings hope: a new heart, a good shepherd, dry bones that live, and a river of life.",
+        "cover": {"symbol": "Ezekiel"},
+        "episodes": [f"ezekiel-{n:02d}" for n in range(0, 49)],
+    },
+    {
+        "id": "song-of-solomon",
+        "title": "Song of Solomon",
+        "subtitle": "Many Waters Cannot Quench Love",
+        "about": "A song of love between a bride and her beloved, celebrating love and faithfulness "
+                 "as good gifts from God. Christians have also heard in it a picture of the love "
+                 "between God and his people: his banner over me was love.",
+        "cover": {"symbol": "Song of Solomon"},
+        "episodes": [f"song-of-solomon-{n:02d}" for n in range(0, 9)],
+    },
+    {
+        "id": "revelation",
+        "title": "Revelation",
+        "subtitle": "Behold, I Make All Things New",
+        "about": "John, exiled on a small island, sees Jesus in glory and writes letters to seven "
+                 "groups of believers. Then heaven opens: a throne, a Lamb who is worthy, the long "
+                 "battle between good and evil, and at last a new heaven and a new earth, where God "
+                 "wipes away every tear.",
+        "cover": {"symbol": "Revelation"},
+        "episodes": [f"revelation-{n:02d}" for n in range(0, 23)],
+    },
 ]
 
 # Pictures for episodes that are not a chapter of a book (an intro to the walk or a plan).

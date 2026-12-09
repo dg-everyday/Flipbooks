@@ -6,7 +6,8 @@
  * Grace, and the QR code on a
  * white tile that keeps it scannable over the photo; a tap on the code opens
  * the sponsorship splash. Under them, the brand and tagline, and a link to
- * Our mission. It sits on the hero photo, faded into the paper on the left so
+ * Our mission with small black Facebook and YouTube icons under it (they open
+ * in a new tab). It sits on the hero photo, faded into the paper on the left so
  * the words stay legible.
  *
  * Usage
@@ -36,6 +37,8 @@ const PHOTO_URL = asset("../../assets/images/hero-1440.webp");
 const QR_URL = asset("../../assets/images/qr.png");
 const EMBLEM_URL = asset("../../assets/images/dg-icon-gold-256.webp");
 const MISSION_URL = asset("../pages/mission-statement.html");
+const FACEBOOK_URL = "https://www.facebook.com/dailygrace.everyday/";
+const YOUTUBE_URL = "https://www.youtube.com/@dailygrace.everyday";
 
 const STYLES = /* css */ `
   :host { display: block; }
@@ -198,6 +201,21 @@ const STYLES = /* css */ `
     text-underline-offset: 3px;
   }
   .footer-mission:hover .footer-mission-text { text-decoration-color: currentColor; }
+  /* Our mission, with the small black social icons under it. */
+  .footer-end { display: flex; flex-direction: column; align-items: flex-end; }
+  .footer-social { display: flex; gap: 4px; margin-right: -8px; }
+  .footer-social a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: #000;
+    border-radius: 6px;
+    opacity: .85;
+    transition: opacity .2s ease;
+  }
+  .footer-social a:hover { opacity: 1; }
+  .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
   @media (max-width: 650px) {
     .site-footer { background-image: linear-gradient(90deg, rgba(243,231,210,.97), rgba(243,231,210,.78)), url('${PHOTO_URL}'); }
     .footer-main { padding: 24px 20px 18px; gap: 12px; }
@@ -205,9 +223,11 @@ const STYLES = /* css */ `
     .footer-bottom { flex-direction: column; justify-content: center; padding: 8px 20px 24px; text-align: center; }
     .footer-sign { align-items: center; }
     .footer-mission { align-items: center; text-align: center; }
+    .footer-end { align-items: center; }
+    .footer-social { margin-right: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .footer-qr-button { transition: none; }
+    .footer-qr-button, .footer-social a { transition: none; }
   }
 `;
 
@@ -256,13 +276,23 @@ const TEMPLATE = /* html */ `
                 >A year of grace · One day at a time</span
             >
         </div>
-        <a class="footer-mission" href="${MISSION_URL}">
-            <span class="footer-mission-label">Our mission</span>
-            <span class="footer-mission-text"
-                >God's Word within reach of everyone, every day
-                <span aria-hidden="true">→</span></span
-            >
-        </a>
+        <div class="footer-end">
+            <a class="footer-mission" href="${MISSION_URL}">
+                <span class="footer-mission-label">Our mission</span>
+                <span class="footer-mission-text"
+                    >God's Word within reach of everyone, every day
+                    <span aria-hidden="true">→</span></span
+                >
+            </a>
+            <nav class="footer-social" aria-label="Daily Grace on social media">
+                <a href="${FACEBOOK_URL}" target="_blank" rel="noopener" aria-label="Daily Grace on Facebook" title="Facebook">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+                </a>
+                <a href="${YOUTUBE_URL}" target="_blank" rel="noopener" aria-label="Daily Grace on YouTube" title="YouTube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+                </a>
+            </nav>
+        </div>
     </div>
 </footer>`;
 

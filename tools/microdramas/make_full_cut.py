@@ -1,6 +1,10 @@
 """Join a drama's rendered episodes into its full cut.
 
     python tools/microdramas/make_full_cut.py microdramas/01-framed
+    python tools/microdramas/make_full_cut.py microdramas/05-300 --suffix -glass
+
+With --suffix it joins ep1-glass.json … epN-glass.json and their renders instead, into full-glass.mp4
+and full-glass.srt (the glass versions made with the glass-reels skill); the plain full cut is untouched.
 
 Reads <drama>/render/ep1.json … epN.json and their rendered ep1.mp4 … epN.mp4 and .srt, and writes
 <drama>/render/full.mp4 and full.srt. Nothing is re-rendered, so the full cut is exactly the
@@ -53,11 +57,15 @@ def chapter_time(t):
 
 def main():
     drama = sys.argv[1]
+    suffix = sys.argv[sys.argv.index("--suffix") + 1] if "--suffix" in sys.argv else ""
     render_dir = os.path.join(drama, "render")
-    eps = sorted(glob.glob(os.path.join(render_dir, "ep[0-9]*.json")),
-                 key=lambda p: int(re.search(r"ep(\d+)\.json$", p).group(1)))
+    name = re.compile(r"ep(\d+)" + re.escape(suffix) + r"\.json$")
+    # only epN<suffix>.json: not the glass copies (ep1-glass.json) or word timings beside them
+    eps = sorted((p for p in glob.glob(os.path.join(render_dir, "ep[0-9]*.json"))
+                  if name.fullmatch(os.path.basename(p))),
+                 key=lambda p: int(name.fullmatch(os.path.basename(p)).group(1)))
     if not eps:
-        raise SystemExit("no epN.json found")
+        raise SystemExit(f"no epN{suffix}.json found")
 
     parts = []                                   # (mp4, keep seconds, srt, title, rings on)
     for i, path in enumerate(eps):
@@ -102,13 +110,13 @@ def main():
              # joining re-encodes the audio, which pushes the episodes' peaks (about -0.7 dB) to 0 dB:
              # a peak limiter at about -2 dB keeps the full cut under the -1 dBTP target
              ";[ac]alimiter=limit=0.8:attack=2:release=60:level=disabled[a]")
-    out = os.path.join(render_dir, "full.mp4")
+    out = os.path.join(render_dir, f"full{suffix}.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", graph,
                     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
                     "-movflags", "+faststart", out], check=True)
 
-    with open(os.path.join(render_dir, "full.srt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(render_dir, f"full{suffix}.srt"), "w", encoding="utf-8") as f:
         for n, (a, b, text) in enumerate(cues, 1):
             f.write(f"{n}\n{srt_time(a)} --> {srt_time(b)}\n{text}\n\n")
 

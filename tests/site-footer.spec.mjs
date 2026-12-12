@@ -1,5 +1,5 @@
 /**
- * <site-footer>: the Facebook and YouTube icons under "Our mission" link to
+ * <site-footer>: the Facebook, YouTube and TikTok icons under "Our mission" link to
  * Daily Grace's pages and open in a new tab.
  */
 import { test, expect } from "@playwright/test";
@@ -15,16 +15,18 @@ test.beforeEach(async ({ page }) => {
     await page.goto("/");
 });
 
-test("the footer links to Facebook and YouTube, in a new tab", async ({ page }) => {
+test("the footer links to Facebook, YouTube and TikTok, in a new tab", async ({ page }) => {
     const social = page.locator("site-footer").getByRole("navigation", { name: "Daily Grace on social media" });
     await social.scrollIntoViewIfNeeded();
     await expect(social).toBeVisible();
 
     const facebook = social.getByRole("link", { name: "Daily Grace on Facebook" });
     const youtube = social.getByRole("link", { name: "Daily Grace on YouTube" });
+    const tiktok = social.getByRole("link", { name: "Daily Grace on TikTok" });
     await expect(facebook).toHaveAttribute("href", "https://www.facebook.com/dailygrace.everyday/");
     await expect(youtube).toHaveAttribute("href", "https://www.youtube.com/@dailygrace.everyday");
-    for (const link of [facebook, youtube]) {
+    await expect(tiktok).toHaveAttribute("href", "https://www.tiktok.com/@faithgrace0811");
+    for (const link of [facebook, youtube, tiktok]) {
         await expect(link).toHaveAttribute("target", "_blank");
         await expect(link).toHaveAttribute("rel", "noopener");
     }

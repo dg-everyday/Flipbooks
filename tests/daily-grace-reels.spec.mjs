@@ -791,11 +791,18 @@ test("the Reels page is in the Bible Study Guides menu, after the Archives", asy
     expect(hrefs[archives + 1]).toMatch(/daily-grace-reels\.html$/);
 });
 
-test("the live data: The Father Who Ran is Now Showing, one part a day from Dec 7, the full cut on Dec 11", () => {
+test("the live data: 300 is Now Showing, one part a day from Dec 14, the full cut on Dec 18", () => {
     const data = JSON.parse(readFileSync(new URL("../assets/dg-reels.json", import.meta.url), "utf8"));
-    expect(data.current_drama_id).toBe("father-who-ran");
+    expect(data.current_drama_id).toBe("300");
     const showing = (id) =>
         Object.fromEntries(data.dramas.find((item) => item.id === id).episodes.map((item) => [item.id, item.showing_date]));
+    expect(showing("300")).toEqual({
+        ep1: "2026-12-14",
+        ep2: "2026-12-15",
+        ep3: "2026-12-16",
+        ep4: "2026-12-17",
+        full: "2026-12-18",
+    });
     expect(showing("father-who-ran")).toEqual({
         ep1: "2026-12-07",
         ep2: "2026-12-08",
@@ -811,9 +818,13 @@ test("the live data: The Father Who Ran is Now Showing, one part a day from Dec 
         full: "2026-12-05",
     });
     expect(Object.values(showing("framed"))).toEqual(Array(5).fill("2026-12-01"));
+    // Every YouTube ID is a real one and none is used twice.
+    const ids = [];
     for (const drama of data.dramas) {
         for (const item of drama.episodes) {
             expect(item.youtube_id).toMatch(/^[\w-]{11}$/);
+            ids.push(item.youtube_id);
         }
     }
+    expect(new Set(ids).size).toBe(ids.length);
 });

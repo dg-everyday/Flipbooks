@@ -42,6 +42,51 @@ Pictures
             matching the same words in both recordings.
   grade     "flashforward" (cold, drained), "lie" (mirrored and washed red: her version of what
             happened), "title" (blurred and dark, used by title cards).
+
+Captions
+  "cap" is the shot's caption; "quote · reference" puts the reference on a line of its own. It
+  appears with the narration, or at "cap_at". By default captions are white type with a dark
+  outline. "caption_style": "glass" at the top of the edit list puts them instead on a panel of
+  frosted, tinted LCD glass that blurs the moving picture behind it (Inter and IBM Plex Mono, from
+  tools/microdramas/fonts). Glass captions also take, per shot:
+    speaker    a name shown in a chip in that speaker's colour ("speakers": {"NADI": [92, 200, 255]}
+               at the top sets the colours; others get a fixed colour of their own). A shot that
+               keeps the previous shot's speaker keeps the panel up instead of fading it in again.
+    lang       the language spoken, when the caption is a translation: "TAGALOG" shows TAGALOG → EN
+    world      the glass tint: "house" (cool, the default), "outside" (smoke) or "tent" (warm);
+               "world" at the top sets the default
+    cap_words  when each word is spoken, seconds from the start of the narration, one per word.
+               Without it the times come from render/<name>.words.json, made from the recordings
+               by time_words.py (Whisper); failing that, the words are spread evenly over the
+               narration. "cap_light": false shows them all at once.
+
+Lenses (House of Bondage: "the House is seen through its own machines")
+  "lens": {"type": ...} on a shot changes how the picture is seen and adds that machine's readouts.
+  Lens text is small mono type, kept inside the safe zones; captions sit on top of it.
+    cctv       cold, drained, scan lines, the picture stutters at "fps" (12). "cam": "CAM 07",
+               "place": "BLOCK C · CORRIDOR", "clock": "02:47:13" (ticks with the shot)
+    bodycam    a wide, curved lens, white type, a blinking REC dot, corner brackets. "unit": "UNIT 14 · KHOI",
+               "clock"
+    drone      crosshair and flight readouts. "alt": [42, 38] metres over the shot, "heading": 118,
+               "turn": degrees a second, "battery": 64
+    livestream a LIVE badge, a viewer count and comments rising up the left side. "handle",
+               "viewers": [1200000, 2100000] over the shot, "comments": ["name: text", ...],
+               "every": 0.7 (seconds between comments), "stop_at": "vo+2" (the comments stop and
+               fade: what the stream has just shown silenced them)
+    phone      a card on glass at the top: "kind": "message" | "voice" | "call", "from", "text",
+               "at" (when it arrives), "len" (a voice note's length, its waveform plays through)
+  "alert": {"at": "vo+1", "title": "SERVER ROOM", "text": "BACKUP SYNC COMPLETE", "hold": 0.6}
+  is the House delivering bad news: a red-edged glass card drops in, and with "hold" the picture
+  freezes for that many seconds as it lands (the signal, instead of a whoosh-zoom).
+
+Verse cards
+  {"type": "verse", "verse": "Exod 34:6-7"} freezes the last frame of the shot before it (or the
+  still in "bg"), drains its colour and settles it into an LCD grid, then raises the verse on warm
+  glass: the whole verse at once, with its reference and KJV. The text is read from
+  assets/db/dailygrace.db, the app's own KJV, so it is always word for word; it cannot be typed in.
+  Unless the shot gives "dur", it lasts long enough to read slowly (about three words a second,
+  8 to 22 seconds); a "vo" (a reading of the verse) lengthens it if needed. Music fades out for it.
+  "verse_y": 0.40 is the panel's centre as a fraction of H; "fade_out": 0.6 fades to black at the end.
 """
 import json, math, os, re, subprocess, sys, tempfile, zlib
 from multiprocessing import Pool
@@ -55,6 +100,13 @@ FONTS = "C:/Windows/Fonts/"
 CAPTION_BOTTOM = 1450          # captions sit above the platform UI at the bottom (a shot's
                                # "cap_bottom": 0.45 moves its caption up, as a fraction of H)
 CAPTION_WIDTH = 860            # and clear of the button column on the right
+OWN_FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+KJV_DB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                                       "assets", "db", "dailygrace.db"))
+GLASS_X, GLASS_W, GLASS_PAD = 80, 820, 38          # glass captions: left-aligned, clear of the buttons
+GLASS_TINT = {"house": (14, 26, 38, 120), "outside": (22, 22, 22, 110), "tent": (60, 38, 14, 110)}
+GLASS_COLOURS = [(92, 200, 255), (232, 196, 120), (255, 128, 150), (120, 230, 170), (190, 160, 255),
+                 (255, 170, 90), (150, 220, 255), (240, 230, 140)]
 UPSCALE = 2                    # stills are upscaled once so slow zooms stay sharp
 
 
@@ -64,6 +116,30 @@ def probe_duration(path):
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                           "-of", "csv=p=0", path], capture_output=True, text=True, check=True)
     return float(out.stdout.strip())
+
+
+_kjv = {}
+
+
+def kjv(ref):
+    """'Exod 34:6-7' -> ('EXODUS 34:6\u20137', verse text), from the app's KJV."""
+    if ref not in _kjv:
+        import sqlite3
+        m = re.fullmatch(r"(\w+) (\d+):(\d+)(?:-(\d+))?", ref.strip())
+        if not m:
+            raise SystemExit(f"bad verse reference: {ref}")
+        book, ch, v1 = m.group(1), int(m.group(2)), int(m.group(3))
+        v2 = int(m.group(4) or v1)
+        db = sqlite3.connect(KJV_DB)
+        rows = db.execute("select text from verses where book=? and chapter=? and verse between ? and ? "
+                          "order by verse", (book, ch, v1, v2)).fetchall()
+        name = db.execute("select book_name from books where book_id=?", (book,)).fetchone()
+        db.close()
+        if len(rows) != v2 - v1 + 1 or not name:
+            raise SystemExit(f"no such verse in the KJV: {ref}")
+        disp = f"{name[0].upper()} {ch}:{v1}" + (f"\u2013{v2}" if v2 != v1 else "")
+        _kjv[ref] = (disp, " ".join(r[0].strip() for r in rows))
+    return _kjv[ref]
 
 
 def layout(edit, root):
@@ -77,6 +153,9 @@ def layout(edit, root):
         lead = shot.get("vo_at", 0.25)
         if "dur" in shot:
             dur = shot["dur"]
+        elif shot.get("type") == "verse":          # long enough to read slowly, about 3 words a second
+            words = len(kjv(shot["verse"])[1].split())
+            dur = max(min(max(words / 3 + 2.5, 8.0), 22.0), lead + vo_len + shot.get("tail", 1.0))
         else:
             dur = max(shot.get("min", 0.0), lead + vo_len + shot.get("tail", 0.35))
         shot["_t0"], shot["_dur"] = t, dur
@@ -407,8 +486,15 @@ def render_layer(assets, layer, lt, l_len, state):
 
 # ---------------------------------------------------------------- text
 
-def font(name, size):
-    return ImageFont.truetype(FONTS + name, size)
+def font(name, size, weight=None):
+    """A font from tools/microdramas/fonts, else from Windows; weight sets a variable font's weight."""
+    own = os.path.join(OWN_FONTS, name)
+    fnt = ImageFont.truetype(own if os.path.exists(own) else FONTS + name, size)
+    if weight is not None:
+        axes = fnt.get_variation_axes()
+        fnt.set_variation_by_axes([min(max(size, a["minimum"]), a["maximum"]) if a["name"] == b"Optical size"
+                                   else weight for a in axes])
+    return fnt
 
 
 def wrap(draw, text, fnt, width):
@@ -497,6 +583,246 @@ def rgba(img):
     return np.asarray(img).astype(np.float32)
 
 
+def word_times(shot, words):
+    """When each word of a glass caption lights up (shot-local seconds), or None for all at once."""
+    vo_at = shot.get("vo_at", 0.25)
+    if "cap_words" in shot:
+        if len(shot["cap_words"]) != len(words):
+            raise SystemExit(f"shot {shot['id']}: cap_words has {len(shot['cap_words'])} times "
+                             f"for {len(words)} words")
+        return [vo_at + float(t) for t in shot["cap_words"]]
+    if shot.get("cap_light", True) is False or not shot.get("_vo_len"):
+        return None
+    if shot.get("_cap_words") and len(shot["_cap_words"]) == len(words):   # heard by time_words.py
+        return [vo_at + float(t) for t in shot["_cap_words"]]
+    weights = [len(w) + 2 for w in words]            # longer words take longer to say
+    span, total, t, out = shot["_vo_len"] * 0.92, sum(weights), vo_at, []
+    for w in weights:
+        out.append(t)
+        t += span * w / total
+    return out
+
+
+def lcd_grid(w, h, strength=1.0):
+    """Sub-pixel stripes and faint scan lines, as an RGBA image: the 'LCD' in the glass."""
+    tex = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tex)
+    for x in range(w):
+        td.line([(x, 0), (x, h)], fill=((255, 60, 60), (60, 255, 90), (70, 110, 255))[x % 3] + (int(7 * strength),))
+    for y in range(0, h, 4):
+        td.line([(0, y), (w, y)], fill=(0, 0, 0, int(26 * strength)))
+    return tex
+
+
+def glass_layers(w, h, tint, radius=26, accent=None):
+    """The fixed parts of a glass panel: skin (tint, LCD grid, top light, edge) as RGBA, the rounded
+    mask, and a soft shadow (RGBA, `pad` larger on every side)."""
+    skin = Image.alpha_composite(Image.new("RGBA", (w, h), tint), lcd_grid(w, h))
+    hi = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(hi)
+    for y in range(int(h * 0.45)):
+        hd.line([(0, y), (w, y)], fill=(255, 255, 255, int(30 * (1 - y / (h * 0.45)))))
+    skin = Image.alpha_composite(skin, hi)
+    ed = ImageDraw.Draw(skin)
+    ed.rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, outline=(255, 255, 255, 58), width=2)
+    ed.line([(radius, 1), (w - radius, 1)], fill=(255, 255, 255, 120), width=1)
+    if accent:
+        ed.rounded_rectangle([0, 18, 5, h - 18], radius=3, fill=tuple(accent) + (255,))
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+    pad = 60
+    sh = Image.new("L", (w + 2 * pad, h + 2 * pad), 0)
+    ImageDraw.Draw(sh).rounded_rectangle([pad + 6, pad, pad + w + 6, pad + h], radius=radius, fill=120)
+    sh = sh.filter(ImageFilter.GaussianBlur(26))
+    shadow = np.zeros((h + 2 * pad, w + 2 * pad, 4), np.float32)
+    shadow[..., 3] = np.asarray(sh).astype(np.float32)
+    return rgba(skin), (np.asarray(mask).astype(np.float32) / 255.0)[..., None], shadow, pad
+
+
+def glass_pane(frame, x, y, w, h, skin, sigma, dim):
+    """The picture behind (x, y, w, h), frosted and tinted (a float array of that size)."""
+    pane = cv2.GaussianBlur(frame[y:y + h, x:x + w], (0, 0), sigma) * dim
+    sa = skin[..., 3:4] / 255.0
+    return pane * (1 - sa) + skin[..., :3] * sa
+
+
+class GlassCaption:
+    """A caption on frosted, tinted LCD glass. The panel blurs whatever is behind it on every frame,
+    so it changes with the scene's light; words light up as they are spoken."""
+
+    def __init__(self, edit, index):
+        shot = edit["shots"][index]
+        main, ref = shot["cap"], None
+        if " · " in main:
+            main, ref = main.split(" · ", 1)
+        words = curly(main).split()
+        speaker, lang = shot.get("speaker"), shot.get("lang")
+        colour = tuple(edit.get("speakers", {}).get(speaker, ())) or \
+            GLASS_COLOURS[zlib.crc32((speaker or "").encode()) % len(GLASS_COLOURS)]
+        body, mono = font("Inter.ttf", 50, 600), font("PlexMono-SemiBold.ttf", 25)
+        scratch = ImageDraw.Draw(Image.new("L", (1, 1)))
+        lines, line = [], []
+        for w in words:
+            if line and scratch.textlength(" ".join(line + [w]), font=body) > GLASS_W - 2 * GLASS_PAD:
+                lines.append(line)
+                line = []
+            line.append(w)
+        lines.append(line)
+        chips = bool(speaker or lang)
+        line_h, y_text = 66, 30 + (62 if chips else 6)
+        w, h = GLASS_W, y_text + line_h * len(lines) + (44 if ref else 0) + 24
+        self.w, self.h = w, h
+
+        self.skin, self.mask, self.shadow, self.pad = glass_layers(
+            w, h, GLASS_TINT[shot.get("world", edit.get("world", "house"))], accent=colour)
+
+        # the type: everything drawn twice, waiting (half bright) and lit, so words can light in turn
+        dim, lit = (Image.new("RGBA", (w, h), (0, 0, 0, 0)) for _ in range(2))
+        for img in (dim, lit):
+            d = ImageDraw.Draw(img)
+            x = GLASS_PAD
+            for label, filled in ((speaker, True), (f"{lang} \u2192 EN" if lang else None, False)):
+                if not label:
+                    continue
+                tw = sum(d.textlength(c, font=mono) + 3 for c in label) - 3
+                box = [x, 30, x + tw + 28, 70]
+                if filled:
+                    d.rounded_rectangle(box, radius=10, fill=colour + (235,))
+                else:
+                    d.rounded_rectangle(box, radius=10, outline=(255, 255, 255, 120), width=2)
+                cx = x + 14
+                for c in label:
+                    d.text((cx, 36), c, font=mono, fill=(12, 14, 18, 255) if filled else (235, 240, 245, 230))
+                    cx += d.textlength(c, font=mono) + 3
+                x = box[2] + 12
+            if ref:
+                cx, ry = GLASS_PAD, y_text + line_h * len(lines) + 8
+                for c in curly(ref).upper():
+                    d.text((cx, ry), c, font=mono, fill=(240, 200, 130, 255))
+                    cx += d.textlength(c, font=mono) + 4
+        self.boxes = []
+        dd, ld = ImageDraw.Draw(dim), ImageDraw.Draw(lit)
+        y = y_text
+        for line in lines:
+            x = GLASS_PAD
+            for word in line:
+                wl = ld.textlength(word, font=body)
+                dd.text((x, y), word, font=body, fill=(255, 255, 255, 120))
+                ld.text((x, y), word, font=body, fill=(255, 255, 255, 255))
+                self.boxes.append((int(x) - 2, y, int(x + wl) + 3, y + line_h))
+                x += wl + ld.textlength(" ", font=body)
+            y += line_h
+        self.dim, self.lit, self.colour = rgba(dim), rgba(lit), np.array(colour, np.float32)
+
+        self.times = word_times(shot, words)
+        self.c0 = local_time(shot, shot.get("cap_at", "vo+0"))
+        prev = edit["shots"][index - 1] if index > 0 else {}
+        self.held = bool(speaker) and bool(prev.get("cap")) and prev.get("speaker") == speaker \
+            and "cap_at" not in shot
+        if self.held:                                  # same speaker: the panel stays up
+            self.c0 = 0.0
+        self.bottom = int(shot["cap_bottom"] * H) if "cap_bottom" in shot else CAPTION_BOTTOM
+
+    def text_at(self, lt):
+        if self.times is None:
+            return self.lit
+        out = self.dim.copy()
+        n = sum(1 for t in self.times if t <= lt)
+        for x0, y0, x1, y1 in self.boxes[:n]:
+            out[y0:y1, x0:x1] = self.lit[y0:y1, x0:x1]
+        if 0 < n and lt < self.times[-1] + 0.6:        # a line in the speaker's colour under the word
+            x0, y0, x1, y1 = self.boxes[n - 1]
+            out[y0 + 59:y0 + 63, x0 + 2:x1 - 3, :3] = self.colour
+            out[y0 + 59:y0 + 63, x0 + 2:x1 - 3, 3] = 255
+        return out
+
+    def draw(self, frame, lt):
+        if lt < self.c0:
+            return
+        a = 1.0 if self.held else ease(min((lt - self.c0) / 0.2, 1.0), "out")
+        x, y = GLASS_X, self.bottom - self.h + int(round(12 * (1 - a)))
+        overlay(frame, self.shadow, x - self.pad, y - self.pad + 18, a)
+        region = frame[y:y + self.h, x:x + self.w]
+        pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 13, 0.62)
+        text = self.text_at(lt)
+        ta = text[..., 3:4] / 255.0
+        pane = pane * (1 - ta) + text[..., :3] * ta
+        m = self.mask * a
+        frame[y:y + self.h, x:x + self.w] = region * (1 - m) + pane * m
+
+
+class VerseCard:
+    """The episode's last word: the frozen frame drains and settles into the LCD grid, and the KJV
+    verse rises on warm glass, whole, with its reference."""
+    DRAIN, RISE_AT, RISE = 0.6, 0.45, 0.7
+
+    def __init__(self, shot):
+        disp, verse = kjv(shot["verse"])
+        size, line_h = 46, 62
+        scratch = ImageDraw.Draw(Image.new("L", (1, 1)))
+        inner = GLASS_W - 2 * 55
+        while True:
+            body = font("Inter.ttf", size, 400)
+            lines = wrap(scratch, "\u201c" + verse + "\u201d", body, inner)
+            if len(lines) <= 10 or size <= 38:
+                break
+            size, line_h = size - 4, line_h - 5
+        mono = font("PlexMono-SemiBold.ttf", 26)
+        w, h = GLASS_W, 58 + line_h * len(lines) + 92
+        self.w, self.h = w, h
+        self.skin, self.mask, self.shadow, self.pad = glass_layers(w, h, (90, 58, 20, 120), radius=30)
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        y = 52
+        for line in lines:
+            d.text(((w - d.textlength(line, font=body)) / 2, y), line, font=body, fill=(255, 244, 222, 255))
+            y += line_h
+        label = f"{disp}  \u00b7  KJV"
+        tw = sum(d.textlength(c, font=mono) + 4 for c in label) - 4
+        cx = (w - tw) / 2
+        for c in label:
+            d.text((cx, y + 24), c, font=mono, fill=(240, 200, 130, 255))
+            cx += d.textlength(c, font=mono) + 4
+        self.text = rgba(img)
+        centre = int(shot.get("verse_y", 0.40) * H)
+        self.top = min(max(centre - h // 2, 250), CAPTION_BOTTOM - h)
+        tex = np.asarray(lcd_grid(W, H, 2.2)).astype(np.float32)
+        self.grid_rgb, self.grid_a = tex[..., :3], tex[..., 3:4] / 255.0
+        self.fade_out, self.dur = shot.get("fade_out", 0.0), shot["_dur"]
+        self.settled = None
+
+    def backdrop(self, base, lt):
+        """The frozen frame, draining to a third of its colour and settling into the grid."""
+        if self.settled is not None and lt >= self.DRAIN:
+            return self.settled.copy()
+        k = ease(min(lt / self.DRAIN, 1.0), "out")
+        grey = base.mean(axis=2, keepdims=True)
+        out = (grey + (base - grey) * (1 - 0.65 * k)) * (1 - 0.45 * k)
+        a = self.grid_a * k
+        out = out * (1 - a) + self.grid_rgb * a
+        if k >= 1.0:
+            self.settled = out
+            return out.copy()
+        return out
+
+    def frame(self, base, lt):
+        frame = self.backdrop(base, lt)
+        r = (lt - self.RISE_AT) / self.RISE
+        if r > 0:
+            a = ease(min(r, 1.0), "out")
+            x, y = GLASS_X, self.top + int(round(20 * (1 - a)))
+            overlay(frame, self.shadow, x - self.pad, y - self.pad + 18, a)
+            region = frame[y:y + self.h, x:x + self.w]
+            pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 17, 0.8)
+            ta = self.text[..., 3:4] / 255.0
+            pane = pane * (1 - ta) + self.text[..., :3] * ta
+            m = self.mask * a
+            frame[y:y + self.h, x:x + self.w] = region * (1 - m) + pane * m
+        if self.fade_out and lt > self.dur - self.fade_out:
+            frame *= max(0.0, (self.dur - lt) / self.fade_out)
+        return frame
+
+
 def overlay(frame, over, x, y, alpha=1.0):
     """Alpha-blend an RGBA float array onto the frame at (x, y), clipped to the frame."""
     h, w = over.shape[:2]
@@ -517,6 +843,298 @@ def vignette():
     return (1 - dark)[..., None].astype(np.float32)
 
 
+_labels = {}
+
+
+def mono_label(text, size=28, fill=(120, 230, 255, 235), tracking=3, name="PlexMono-SemiBold.ttf"):
+    """A line of tracked type as an RGBA float array (cached: clocks and counters repeat).
+
+    A soft dark halo sits behind the letters so they read on a bright picture too."""
+    key = (text, size, fill, tracking, name)
+    if key not in _labels:
+        fnt = font(name, size, 600 if name == "Inter.ttf" else None)
+        d0 = ImageDraw.Draw(Image.new("L", (1, 1)))
+        pad = 6
+        w = int(sum(d0.textlength(c, font=fnt) + tracking for c in text)) + 4 + 2 * pad
+        img = Image.new("RGBA", (max(w, 1), int(size * 1.4) + 2 * pad), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        x = pad
+        for c in text:
+            d.text((x, pad), c, font=fnt, fill=fill)
+            x += d.textlength(c, font=fnt) + tracking
+        halo = img.getchannel("A").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(4))
+        halo = halo.point(lambda v: int(v * 0.55))
+        base = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        base.putalpha(halo)
+        _labels[key] = rgba(Image.alpha_composite(base, img))
+    return _labels[key]
+
+
+def overlay_label(frame, label, x, y, alpha=1.0):
+    """Place a mono_label so its letters, not its halo margin, start at (x, y)."""
+    overlay(frame, label, x - 6, y - 6, alpha)
+
+
+def tick_clock(start, seconds):
+    h, m, sec = (int(x) for x in start.split(":"))
+    t = h * 3600 + m * 60 + sec + int(seconds)
+    return f"{t // 3600 % 24:02}:{t // 60 % 60:02}:{t % 60:02}"
+
+
+def compact(n):
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.1f}M"
+    if n >= 10_000:
+        return f"{n / 1000:.0f}K"
+    return f"{int(n):,}"
+
+
+class Card:
+    """A glass card at the top of the frame: a phone notification, a voice note, a call, or an alert."""
+
+    def __init__(self, title, text, accent, kind="message", length=0.0, y=300):
+        body = font("Inter.ttf", 44, 700 if kind == "alert" else 600)
+        scratch = ImageDraw.Draw(Image.new("L", (1, 1)))
+        lines = wrap(scratch, curly(text), body, GLASS_W - 2 * GLASS_PAD) if text else []
+        extra = {"voice": 70, "call": 110}.get(kind, 0)
+        w, h = GLASS_W, 34 + 40 + 56 * len(lines) + extra + 26
+        self.w, self.h, self.y, self.kind, self.length = w, h, y, kind, length
+        self.skin, self.mask, self.shadow, self.pad = glass_layers(
+            w, h, (40, 8, 10, 140) if kind == "alert" else (14, 22, 32, 130), radius=22, accent=accent)
+        img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        mono = font("PlexMono-SemiBold.ttf", 26)
+        x = GLASS_PAD
+        for c in title.upper():
+            d.text((x, 32), c, font=mono, fill=tuple(accent) + (255,))
+            x += d.textlength(c, font=mono) + 4
+        y0 = 74
+        for line in lines:
+            d.text((GLASS_PAD, y0), line, font=body, fill=(255, 255, 255, 255))
+            y0 += 56
+        if kind == "call":
+            for cx, col in ((GLASS_PAD + 40, (235, 70, 70)), (w - GLASS_PAD - 40, (60, 200, 110))):
+                d.ellipse([cx - 36, y0 + 14, cx + 36, y0 + 86], fill=col + (255,))
+        self.text = rgba(img)
+        self.wave_y = y0 + 10
+        rng = np.random.default_rng(len(title) + len(text))
+        self.bars = (0.25 + 0.75 * rng.random(46)) * 40
+
+    def draw(self, frame, t_in):
+        """t_in: seconds since the card arrived."""
+        if t_in < 0:
+            return
+        a = ease(min(t_in / 0.25, 1.0), "out")
+        x, y = GLASS_X, self.y - int(round(24 * (1 - a)))
+        overlay(frame, self.shadow, x - self.pad, y - self.pad + 18, a)
+        region = frame[y:y + self.h, x:x + self.w]
+        pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 13, 0.6)
+        ta = self.text[..., 3:4] / 255.0
+        pane = pane * (1 - ta) + self.text[..., :3] * ta
+        if self.kind == "voice":                   # the waveform plays through as the note is heard
+            done = min(max(t_in / self.length, 0.0), 1.0) if self.length else 0.0
+            for i, bh in enumerate(self.bars):
+                bx = GLASS_PAD + i * 15
+                lit = i / len(self.bars) < done
+                col = np.array((255, 255, 255) if lit else (140, 150, 160), np.float32)
+                y0, y1 = int(self.wave_y + 25 - bh / 2), int(self.wave_y + 25 + bh / 2)
+                pane[y0:y1, bx:bx + 8] = pane[y0:y1, bx:bx + 8] * 0.1 + col * 0.9
+        m = self.mask * a
+        frame[y:y + self.h, x:x + self.w] = region * (1 - m) + pane * m
+
+
+class Lens:
+    """How one of the House's machines sees the shot: a grade on the picture and its readouts."""
+    CYAN = (120, 230, 255, 235)
+
+    def __init__(self, shot):
+        self.spec, self.shot = shot["lens"], shot
+        self.kind = self.spec["type"]
+        if self.kind not in ("cctv", "bodycam", "drone", "livestream", "phone"):
+            raise SystemExit(f"shot {shot['id']}: unknown lens {self.kind}")
+        self.dur = shot["_dur"]
+        if self.kind == "cctv":
+            rows = np.ones((H, 1, 1), np.float32)
+            rows[::3] = 0.9
+            self.scan = rows
+        if self.kind == "bodycam":                 # barrel distortion, zoomed so no corner goes empty
+            k = self.spec.get("curve", 0.12)
+            nx, ny = (GRID_U - W / 2) / (W / 2), (GRID_V - H / 2) / (W / 2)
+            r2 = nx * nx + ny * ny
+            scale = (1 + k * r2) / (1 + k * (1 + (H / W) ** 2))
+            self.map_x = (W / 2 + nx * scale * (W / 2)).astype(np.float32)
+            self.map_y = (H / 2 + ny * scale * (W / 2)).astype(np.float32)
+        if self.kind == "phone":
+            sp = self.spec
+            self.card = Card(sp.get("from", "UNKNOWN NUMBER"), sp.get("text", ""), (92, 200, 255),
+                             kind=sp.get("kind", "message"), length=float(sp.get("len", 0)))
+            self.at = local_time(shot, sp.get("at", 0))
+        if self.kind == "livestream":
+            sp = self.spec
+            self.comments = []
+            for c in sp.get("comments", []):
+                who, _, what = c.partition(": ")
+                self.comments.append((mono_label(who, 22, (190, 200, 210, 230), 1),
+                                      mono_label(curly(what), 30, (255, 255, 255, 245), 0, "Inter.ttf")))
+            self.every = sp.get("every", 0.7)
+            self.stop = local_time(shot, sp["stop_at"]) if "stop_at" in sp else None
+
+    def picture_time(self, lt):
+        if self.kind == "cctv":
+            fps = self.spec.get("fps", 12)
+            return math.floor(lt * fps) / fps
+        return lt
+
+    def grade(self, frame):
+        if self.kind == "cctv":
+            grey = frame.mean(axis=2, keepdims=True)
+            out = (grey + (frame - grey) * 0.25) * np.array([0.82, 0.98, 1.06], np.float32)
+            return ((out - 128) * 1.12 + 128) * self.scan
+        if self.kind == "bodycam":
+            out = cv2.remap(frame, self.map_x, self.map_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            grey = out.mean(axis=2, keepdims=True)
+            return (grey + (out - grey) * 1.12 - 128) * 1.08 + 128
+        if self.kind == "drone":
+            grey = frame.mean(axis=2, keepdims=True)
+            return grey + (frame - grey) * 1.1
+        return frame
+
+    def corners(self, frame, colour, top=250, bottom=1480, inset=60, arm=70, width=4):
+        col = np.array(colour[:3], np.float32)
+        a = colour[3] / 255.0
+        for x, y, dx, dy in ((inset, top, 1, 1), (W - inset, top, -1, 1),
+                             (inset, bottom, 1, -1), (W - inset, bottom, -1, -1)):
+            xs = sorted((x, x + arm * dx))
+            ys = sorted((y, y + arm * dy))
+            frame[y - width // 2:y + width // 2, xs[0]:xs[1]] = frame[y - width // 2:y + width // 2, xs[0]:xs[1]] * (1 - a) + col * a
+            frame[ys[0]:ys[1], x - width // 2:x + width // 2] = frame[ys[0]:ys[1], x - width // 2:x + width // 2] * (1 - a) + col * a
+
+    def dot(self, frame, cx, cy, r, colour):
+        yy, xx = np.ogrid[cy - r:cy + r, cx - r:cx + r]
+        inside = ((xx - cx) ** 2 + (yy - cy) ** 2 <= r * r)[..., None]
+        patch = frame[cy - r:cy + r, cx - r:cx + r]
+        frame[cy - r:cy + r, cx - r:cx + r] = np.where(inside, np.array(colour, np.float32), patch)
+
+    def draw(self, frame, lt):
+        sp, C = self.spec, self.CYAN
+        if self.kind == "cctv":
+            overlay_label(frame, mono_label(sp.get("cam", "CAM 07"), fill=C), 80, 262)
+            if "clock" in sp:
+                lab = mono_label(tick_clock(sp["clock"], lt), fill=C)
+                overlay_label(frame, lab, W - 170 - lab.shape[1], 262)
+            if "place" in sp:
+                overlay_label(frame, mono_label(sp["place"], 24, (200, 240, 255, 200)), 80, 1468)
+        elif self.kind == "bodycam":                # white type, as on real body cameras
+            C = (245, 248, 250, 240)
+            self.corners(frame, C)
+            if int(lt * 2) % 2 == 0:
+                self.dot(frame, 104, 300, 12, (255, 70, 70))
+            overlay_label(frame, mono_label("REC", fill=C), 128, 282)
+            overlay_label(frame, mono_label(sp.get("unit", "UNIT 14"), fill=C), 230, 282)
+            if "clock" in sp:
+                overlay_label(frame, mono_label(tick_clock(sp["clock"], lt), 26, (225, 230, 235, 220)), 92, 326)
+        elif self.kind == "drone":
+            white = (240, 248, 255, 230)
+            p = min(lt / max(self.dur, 0.01), 1.0)
+            alt = sp.get("alt", [42, 42])
+            altitude = alt[0] + (alt[-1] - alt[0]) * p
+            heading = (sp.get("heading", 118) + sp.get("turn", 0) * lt) % 360
+            overlay_label(frame, mono_label(f"ALT {altitude:5.1f} M", fill=white), 80, 262)
+            rec = mono_label(f"REC {int(lt) // 60:02}:{int(lt) % 60:02}", fill=white)
+            overlay_label(frame, rec, W - 170 - rec.shape[1], 262)
+            overlay_label(frame, mono_label(f"HDG {heading:03.0f}\u00b0   BAT {sp.get('battery', 64)}%", 24,
+                                      (220, 235, 245, 210)), 80, 1468)
+            cx, cy, col = W // 2, H // 2 - 100, np.array(white[:3], np.float32)
+            arms = ((cx - 60, cx - 18, cy - 1, cy + 2), (cx + 18, cx + 60, cy - 1, cy + 2),
+                    (cx - 1, cx + 2, cy - 60, cy - 18), (cx - 1, cx + 2, cy + 18, cy + 60))
+            for x0, x1, y0, y1 in arms:            # a dark outline first, so the cross shows on sky or sand
+                frame[y0 - 2:y1 + 2, x0 - 2:x1 + 2] *= 0.45
+            for x0, x1, y0, y1 in arms:
+                frame[y0:y1, x0:x1] = frame[y0:y1, x0:x1] * 0.2 + col * 0.8
+        elif self.kind == "livestream":
+            v = sp.get("viewers", [0, 0])
+            viewers = v[0] + (v[-1] - v[0]) * min(lt / max(self.dur, 0.01), 1.0)
+            pill = Image.new("RGBA", (96, 44), (0, 0, 0, 0))
+            ImageDraw.Draw(pill).rounded_rectangle([0, 0, 95, 43], radius=8, fill=(230, 40, 60, 240))
+            overlay(frame, rgba(pill), 80, 256)
+            overlay_label(frame, mono_label("LIVE", 26, (255, 255, 255, 255)), 94, 262)
+            overlay_label(frame, mono_label(f"{compact(viewers)} WATCHING", 26, (255, 255, 255, 235), 2), 192, 262)
+            if "handle" in sp:
+                overlay_label(frame, mono_label(sp["handle"], 24, (230, 235, 240, 220), 1), 80, 316)
+            n_total = len(self.comments)
+            if n_total:
+                now = lt if self.stop is None else min(lt, self.stop)
+                shown = min(int(now / self.every) + 1, n_total)
+                fade = 1.0 if self.stop is None or lt < self.stop else max(0.0, 1 - (lt - self.stop) / 1.0)
+                y = 1230
+                for i in range(shown - 1, max(shown - 6, -1), -1):
+                    who, what = self.comments[i]
+                    age = now - i * self.every
+                    rise = ease(min(age / 0.3, 1.0), "out")
+                    alpha = fade * rise * (1.0 - 0.15 * (shown - 1 - i))
+                    y -= what.shape[0] + who.shape[0] - 10
+                    yy = y + int(20 * (1 - rise))
+                    overlay_label(frame, who, 80, yy, alpha)
+                    overlay_label(frame, what, 80, yy + who.shape[0] - 16, alpha)
+        elif self.kind == "phone":
+            self.card.draw(frame, lt - self.at)
+
+
+def held_time(shot, lt):
+    """The picture's own time: an alert with "hold" freezes the picture as it lands."""
+    al = shot.get("alert")
+    if not al or not al.get("hold"):
+        return lt
+    at, hold = local_time(shot, al.get("at", 0)), float(al["hold"])
+    if lt < at:
+        return lt
+    return at if lt < at + hold else lt - hold
+
+
+def shot_picture(assets, shot, lt, state, vig):
+    """The picture of an ordinary shot at shot-local time lt, before captions and grain."""
+    layers = shot["images"]
+    starts = [local_time(shot, layer.get("from", 0)) for layer in layers]
+    li = 0
+    for i, s0 in enumerate(starts):
+        if lt >= s0:
+            li = i
+    l0 = starts[li]
+    l1 = starts[li + 1] if li + 1 < len(layers) else shot["_dur"]
+    if "clip_at" in layers[li]:
+        layers[li]["_clip_offset"] = local_time(shot, layers[li]["clip_at"]) - l0
+    if "clip_map" in layers[li]:
+        layers[li]["_clip_vo"] = local_time(shot, "vo+0") - l0
+    frame = render_layer(assets, layers[li], lt - l0, l1 - l0, state) * vig
+    flash = layers[li].get("flash", 0)
+    if flash and lt - l0 < 0.1:
+        frame += (255 - frame) * flash * (1 - (lt - l0) / 0.1)
+    return frame
+
+
+def close_clips(state):
+    for key, value in state.items():          # stop clip decoders that still have frames left
+        if key[0] == "clip":
+            value.proc.stdout.close()
+            value.proc.kill()
+            value.proc.wait()
+
+
+def verse_base(edit, assets, index, vig):
+    """What a verse card freezes: its "bg" still, or the last frame of the shot before it."""
+    shot = edit["shots"][index]
+    if shot.get("bg"):
+        layer = {"img": shot["bg"], "still_only": True, "par": False, "move": {"z": [1.0, 1.0]}}
+        return render_layer(assets, layer, 0.0, 1.0, {}) * vig
+    prev = edit["shots"][index - 1] if index > 0 else None
+    if not prev or prev.get("type", "shot") != "shot":
+        raise SystemExit(f"verse shot {shot['id']} needs an ordinary shot before it, or a \"bg\" still")
+    state = {}
+    frame = shot_picture(assets, prev, prev["_dur"] - 1.0 / FPS, state, vig)
+    close_clips(state)
+    return frame
+
+
 def render_shot(job):
     edit, root, index, out_path, grain = job
     cv2.setNumThreads(1)                     # the shots already run in parallel
@@ -532,9 +1150,20 @@ def render_shot(job):
                             "-x264-params", "threads=2", "-pix_fmt", "yuv420p", out_path],
                            stdin=subprocess.PIPE)
     kind = shot.get("type", "shot")
-    cap = rgba(caption_image(shot["cap"])) if shot.get("cap") else None
+    glass = edit.get("caption_style") == "glass"
+    cap = None
+    if shot.get("cap"):
+        cap = GlassCaption(edit, index) if glass else rgba(caption_image(shot["cap"]))
     title = rgba(title_image(shot["title"], shot["sub"])) if kind == "title" else None
     card = rgba(card_image(shot["lines"])) if kind == "card" else None
+    verse = VerseCard(shot) if kind == "verse" else None
+    lens = Lens(shot) if shot.get("lens") else None
+    alert = None
+    if shot.get("alert"):
+        al = shot["alert"]
+        alert = (Card(al.get("title", ""), al.get("text", ""), (255, 90, 90), kind="alert", y=al.get("y", 400)),
+                 local_time(shot, al.get("at", 0)))
+    base = verse_base(edit, assets, index, vig) if kind == "verse" else None
     state = {}
     f0, f1 = frame_range(shot)
     for f in range(f0, f1):
@@ -557,24 +1186,21 @@ def render_shot(job):
             overlay(frame, ti, (W - ti.shape[1]) // 2, (H - ti.shape[0]) // 2 - 80, snap)
             if lt < 0.12:
                 frame += (255 - frame) * 0.55 * (1 - lt / 0.12)
+        elif kind == "verse":
+            frame = verse.frame(base, lt)
         else:
-            layers = shot["images"]
-            starts = [local_time(shot, layer.get("from", 0)) for layer in layers]
-            li = 0
-            for i, s0 in enumerate(starts):
-                if lt >= s0:
-                    li = i
-            l0 = starts[li]
-            l1 = starts[li + 1] if li + 1 < len(layers) else shot["_dur"]
-            if "clip_at" in layers[li]:
-                layers[li]["_clip_offset"] = local_time(shot, layers[li]["clip_at"]) - l0
-            if "clip_map" in layers[li]:
-                layers[li]["_clip_vo"] = local_time(shot, "vo+0") - l0
-            frame = render_layer(assets, layers[li], lt - l0, l1 - l0, state) * vig
-            flash = layers[li].get("flash", 0)
-            if flash and lt - l0 < 0.1:
-                frame += (255 - frame) * flash * (1 - (lt - l0) / 0.1)
-            if cap is not None:
+            pt = held_time(shot, lt)
+            if lens:
+                pt = lens.picture_time(pt)
+            frame = shot_picture(assets, shot, pt, state, vig)
+            if lens:
+                frame = lens.grade(frame)
+                lens.draw(frame, lt)
+            if alert:
+                alert[0].draw(frame, lt - alert[1])
+            if glass and cap is not None:
+                cap.draw(frame, lt)
+            elif cap is not None:
                 c0 = local_time(shot, shot.get("cap_at", "vo+0"))
                 if lt >= c0:
                     a = min((lt - c0) / 0.15, 1.0)
@@ -584,11 +1210,7 @@ def render_shot(job):
             frame += grains[f % len(grains)]
         enc.stdin.write(np.clip(frame, 0, 255).astype(np.uint8).tobytes())
     enc.stdin.close()
-    for key, value in state.items():          # stop clip decoders that still have frames left
-        if key[0] == "clip":
-            value.proc.stdout.close()
-            value.proc.kill()
-            value.proc.wait()
+    close_clips(state)
     if enc.wait() != 0:
         raise RuntimeError(f"encode failed for shot {shot['id']}")
     return shot["id"]
@@ -718,6 +1340,13 @@ def render_audio(edit, root, total, mix_path, stem_path):
         gain = db(cue["lufs"] - lufs(clip[:min(len(clip), 60 * SR)]))
         place(music, part, t0, gain, cue.get("fade_in", 0), cue.get("fade_out", 0))
     music *= duck_curve(vo, mix["duck_db"])
+    for shot in edit["shots"]:                     # the verse is heard in quiet: the music bows out
+        if shot.get("type") == "verse":
+            a = int(shot["_t0"] * SR)
+            b = min(int((shot["_t0"] + shot["_dur"]) * SR), len(music))
+            k = min(int(0.4 * SR), b - a)
+            music[a:a + k] *= np.linspace(1, 0, k, dtype=np.float32)[:, None]
+            music[a + k:b] = 0
 
     for shot in edit["shots"]:
         end = shot["_t0"] + shot["_dur"]
@@ -769,18 +1398,54 @@ def srt_time(t):
 
 def write_srt(edit, path):
     rows = []
-    for shot in edit["shots"]:
+    glass = edit.get("caption_style") == "glass"
+    for i, shot in enumerate(edit["shots"]):
+        if shot.get("type") == "verse":
+            disp, verse = kjv(shot["verse"])
+            a = shot["_t0"] + VerseCard.RISE_AT
+            b = shot["_t0"] + shot["_dur"]
+            rows.append(f"{len(rows) + 1}\n{srt_time(a)} --> {srt_time(b)}\n\u201c{verse}\u201d\n{disp} \u00b7 KJV\n")
+            continue
         if not shot.get("cap"):
             continue
         a = shot["_t0"] + local_time(shot, shot.get("cap_at", "vo+0"))
+        prev = edit["shots"][i - 1] if i > 0 else {}
+        if glass and shot.get("speaker") and prev.get("cap") and prev.get("speaker") == shot["speaker"] \
+                and "cap_at" not in shot:
+            a = shot["_t0"]                        # the panel stayed up from the shot before
         b = shot["_t0"] + shot["_dur"]
-        text = curly(shot["cap"]).replace(" · ", "\n")
+        text = curly(shot["cap"]).replace(" · ", "\n", 1)
+        if glass and shot.get("speaker"):
+            text = f"{shot['speaker']}: {text}"
         rows.append(f"{len(rows) + 1}\n{srt_time(a)} --> {srt_time(b)}\n{text}\n")
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(rows))
 
 
 # ---------------------------------------------------------------- main
+
+def attach_word_times(edit, edit_path):
+    """Use render/<name>.words.json (from time_words.py) for shots whose caption and voice are unchanged."""
+    path = os.path.splitext(edit_path)[0] + ".words.json"
+    if edit.get("caption_style") != "glass" or not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        timed = json.load(f)
+    used, stale = 0, []
+    for shot in edit["shots"]:
+        entry = timed.get(str(shot["id"]))
+        if not entry or not shot.get("cap") or not shot.get("_vo_path"):
+            continue
+        with open(shot["_vo_path"], "rb") as f:
+            same = entry.get("cap") == shot["cap"] and entry.get("crc") == zlib.crc32(f.read())
+        if same:
+            shot["_cap_words"] = entry["times"]
+            used += 1
+        else:
+            stale.append(str(shot["id"]))
+    print(f"  word timings for {used} shot(s)" +
+          (f"; out of date for shot(s) {', '.join(stale)} (run time_words.py again)" if stale else ""))
+
 
 def main():
     edit_path = os.path.abspath(sys.argv[1])
@@ -794,6 +1459,7 @@ def main():
     name = os.path.splitext(os.path.basename(edit_path))[0]
     total = layout(edit, root)
     print(f"{name}: {len(edit['shots'])} shots, {total:.2f} s")
+    attach_word_times(edit, edit_path)
     indices = [i for i, s in enumerate(edit["shots"]) if only is None or str(s["id"]) in only]
 
     with tempfile.TemporaryDirectory() as tmp:

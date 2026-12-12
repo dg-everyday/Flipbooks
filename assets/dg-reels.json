@@ -1,7 +1,7 @@
 {
     "series": "Daily Grace Reels",
     "playlist_id": "",
-    "current_drama_id": "father-who-ran",
+    "current_drama_id": "300",
     "dramas": [
         {
             "id": "framed",
@@ -225,6 +225,81 @@
                     "release": "2026-12-11T00:00:00+08:00",
                     "duration": 435,
                     "cover": "assets/images/reels/father-who-ran/full.webp"
+                }
+            ]
+        },
+        {
+            "id": "300",
+            "title": "300",
+            "passage": "Judges 6–7",
+            "description": "Gideon is a farmer hiding his wheat from the Midianites when he is called to save Israel. Thirty-two thousand men come out to follow him, and the LORD says they are too many. A four-part vertical drama from Judges 6 and 7, King James Version.",
+            "cover": "assets/images/reels/300/cover.webp",
+            "playlist_id": "PLMY-Slmq3zC8",
+            "episodes": [
+                {
+                    "id": "ep1",
+                    "part": 1,
+                    "title": "Too Many",
+                    "name": "300 · Part 1: Too Many",
+                    "passage": "Judges 6:1–7:4",
+                    "description": "For seven years Midian has overrun Israel. Gideon, the least in his father's house, is threshing wheat in secret when he is sent to save his people. He blows a trumpet, and tribe after tribe comes to meet him. Now thirty-two thousand men are camped by the well of Harod, with the enemy filling the valley below, and the LORD tells Gideon they are too many. Whoever is afraid may go home. Twenty-two thousand leave.",
+                    "youtube_id": "bflvHhB_Zf4",
+                    "showing_date": "2026-12-14",
+                    "release": "2026-12-14T00:00:00+08:00",
+                    "duration": 111,
+                    "cover": "assets/images/reels/300/ep1.webp"
+                },
+                {
+                    "id": "ep2",
+                    "part": 2,
+                    "title": "The Water Test",
+                    "name": "300 · Part 2: The Water Test",
+                    "passage": "Judges 7:4–9",
+                    "description": "Ten thousand men are left, and the LORD says they are still too many. Gideon brings them down to the water to drink. Those who lap, putting their hand to their mouth, are set by themselves; all the rest bow down on their knees. Only three hundred lapped. The Bible never says why they were the ones kept. The rest go home, and that same night the LORD tells Gideon to go down against the host of Midian.",
+                    "youtube_id": "wmPKEo2Rjhw",
+                    "showing_date": "2026-12-15",
+                    "release": "2026-12-15T00:00:00+08:00",
+                    "duration": 112,
+                    "cover": "assets/images/reels/300/ep2.webp"
+                },
+                {
+                    "id": "ep3",
+                    "part": 3,
+                    "title": "The Barley Loaf",
+                    "name": "300 · Part 3: The Barley Loaf",
+                    "passage": "Judges 7:10–15",
+                    "description": "That same night, the LORD tells Gideon to go down against the host of Midian, and says that if he fears to go down, he can take his servant Phurah with him. The Bible does not say he was afraid. It says he took Phurah. In the dark the two of them creep to the edge of a camp lying in the valley like grasshoppers for multitude. Inside a tent, a soldier tells his fellow a dream: a cake of barley bread tumbled into the camp and knocked a tent flat. His fellow answers that it is nothing else save the sword of Gideon. Gideon hears his own name in an enemy's mouth, worships right there, and goes back to wake the three hundred.",
+                    "youtube_id": "kR-IhTV6gNA",
+                    "showing_date": "2026-12-16",
+                    "release": "2026-12-16T00:00:00+08:00",
+                    "duration": 124,
+                    "cover": "assets/images/reels/300/ep3.webp"
+                },
+                {
+                    "id": "ep4",
+                    "part": 4,
+                    "title": "The Sword of the LORD",
+                    "name": "300 · Part 4: The Sword of the LORD",
+                    "passage": "Judges 7:16–22",
+                    "description": "The final part. Gideon divides the three hundred into three companies and gives every man a trumpet, an empty pitcher, and a lamp hidden inside it. \"Look on me, and do likewise.\" In the middle watch, just as the guard has changed, they blow the trumpets, break the pitchers, and the lamps blaze all round the camp. With a lamp in the left hand and a trumpet in the right, not one of them has a hand free to hold a sword. They stand every man in his place, and the whole host runs. The LORD had said it at the water: by the three hundred will I save you. And no one could say, \"Mine own hand hath saved me.\"",
+                    "youtube_id": "HAbYwCHBW6E",
+                    "showing_date": "2026-12-17",
+                    "release": "2026-12-17T00:00:00+08:00",
+                    "duration": 135,
+                    "cover": "assets/images/reels/300/ep4.webp"
+                },
+                {
+                    "id": "full",
+                    "kind": "full",
+                    "title": "The Full Story",
+                    "name": "300 · The Full Story",
+                    "passage": "Judges 6–7",
+                    "description": "Midian has ruled Israel for seven years, and Gideon gathers an army. Then the LORD says it is too many. Twenty-two thousand go home; at the water, all but three hundred are sent away. In the night Gideon creeps into the enemy camp and hears a soldier's dream about a loaf of barley bread. Then three hundred men with trumpets, pitchers and lamps surround an army that could not be counted. All four parts of 300 in one video, from Judges 6 and 7, King James Version.",
+                    "youtube_id": "ho-BJgqUQU8",
+                    "showing_date": "2026-12-18",
+                    "release": "2026-12-18T00:00:00+08:00",
+                    "duration": 467,
+                    "cover": "assets/images/reels/300/full.webp"
                 }
             ]
         }

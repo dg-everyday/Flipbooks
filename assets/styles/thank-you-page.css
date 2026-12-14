@@ -25,6 +25,7 @@
 }
 
 .thanks-header {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: 6px;
@@ -42,6 +43,65 @@
     );
     border-bottom: 2px solid #b07a1c;
 }
+/* Share, at the header's top left: the app's red round share button, as on
+   the support card, the poster, the stories and the Reels. */
+.thanks-share {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--action, #c62828);
+    color: var(--action-ink, #fff);
+    box-shadow: var(--action-shadow, 0 5px 14px rgb(0 0 0 / 35%));
+    cursor: pointer;
+}
+.thanks-share svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+}
+.thanks-share:hover,
+.thanks-share:focus-visible {
+    background: var(--action-hover, #a91f1f);
+}
+.thanks-share:hover svg,
+.thanks-share:focus-visible svg {
+    transform: scale(1.08);
+}
+.thanks-share:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+/* "Link copied", under the share button, where there is no share sheet. */
+.share-note {
+    position: absolute;
+    top: 60px;
+    left: 10px;
+    z-index: 1;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    pointer-events: none;
+}
+.share-note:empty {
+    display: none;
+}
+
 .thanks-header img {
     width: min(230px, 70%);
     height: auto;
@@ -130,5 +190,8 @@
 @media (prefers-reduced-motion: reduce) {
     .thanks-card {
         animation: none;
+    }
+    .thanks-share svg {
+        transition: none;
     }
 }

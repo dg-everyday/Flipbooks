@@ -105,3 +105,28 @@ test.describe("the standalone page", () => {
         expect(await page.evaluate(() => sessionStorage.getItem("dailygrace:shared-visit"))).toBe("1");
     });
 });
+
+test.describe("scrolling", () => {
+    // Mobile WebKit has no mouse wheel; a wheel over an element follows the
+    // same scroll chain as a finger on it.
+    test.skip(({ browserName, isMobile }) => browserName === "webkit" && isMobile, "no mouse wheel in mobile WebKit");
+
+    test("a scroll that starts on the standalone page's card moves the page", async ({ page }) => {
+        await page.goto("/apps/pages/support.html");
+        const card = page.locator("support-dialog[page] article");
+        await expect(card).toBeVisible();
+        const box = await card.boundingBox();
+        await page.mouse.move(box.x + box.width / 2, box.y + 200);
+        await page.mouse.wheel(0, 600);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    });
+
+    test("the popup scrolls inside itself and leaves the page still", async ({ page }) => {
+        await page.locator("support-dialog").evaluate((el) => el.open());
+        const box = await dialog(page).boundingBox();
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+        await page.mouse.wheel(0, 600);
+        await expect.poll(() => dialog(page).evaluate((d) => d.scrollTop)).toBeGreaterThan(100);
+        expect(await page.evaluate(() => scrollY)).toBe(0);
+    });
+});

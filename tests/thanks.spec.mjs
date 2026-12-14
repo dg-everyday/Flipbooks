@@ -98,6 +98,18 @@ test.describe("the page", () => {
         expect(text).not.toMatch(/₱\s?\d|\$\s?\d|PHP\s?\d/);
     });
 
+    test("a scroll that starts on the card moves the page", async ({ page, browserName, isMobile }) => {
+        test.skip(browserName === "webkit" && isMobile, "no mouse wheel in mobile WebKit");
+        // Enough names that the page is taller than any test screen.
+        const many = Array.from({ length: 40 }, (_, i) => ({ name: `Supporter ${i + 1}`, date: daysAgo(i % 25) }));
+        await serveThanks(page, many);
+        await page.goto("/apps/pages/thank-you.html");
+        const box = await page.locator(".thanks-card").boundingBox();
+        await page.mouse.move(box.x + box.width / 2, box.y + 200);
+        await page.mouse.wheel(0, 400);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(50);
+    });
+
     test("is not shown with no one to thank: the reader goes home", async ({ page }) => {
         await page.route(/dailygrace\.faith\/media\//, (route) => route.fulfill({ status: 404 }));
         await serveThanks(page, OLD);

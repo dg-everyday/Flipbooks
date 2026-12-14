@@ -58,12 +58,16 @@ const STYLES = /* css */ `
     padding: 0;
     border: 0;
     border-radius: 18px;
-    overflow: auto;
-    overscroll-behavior: contain;
     color: #10253b;
     background: #fffaf1;
     box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
     font: 400 1.0625rem/1.5 'Strait', 'Roboto', Arial, sans-serif;
+  }
+  /* The popup scrolls inside itself, and a scroll that reaches its end stops
+     there instead of moving the page underneath. */
+  dialog.card {
+    overflow: auto;
+    overscroll-behavior: contain;
   }
   dialog::backdrop { background: rgb(0 27 52 / 70%); }
   /* The slim gold scrollbar of Help and About (study-guide-menu.js): a thin
@@ -93,7 +97,14 @@ const STYLES = /* css */ `
     width: min(560px, 100%);
     max-height: none;
     margin: 0 auto;
+    /* Clips the gold header to the rounded corners without making the card a
+       scroll box of its own: a swipe on it (most of a phone's screen) scrolls
+       the page. "hidden" would make it one, and the popup's
+       overscroll-behavior: contain then held every swipe there, so in
+       Messenger's browser the page would not scroll at all (2026-12-14).
+       Browsers without "clip" keep "hidden", now with no contain to trap it. */
     overflow: hidden;
+    overflow: clip;
     box-shadow: 0 10px 30px rgb(16 37 59 / 14%);
     animation: support-in .28s cubic-bezier(.2, .9, .25, 1);
   }

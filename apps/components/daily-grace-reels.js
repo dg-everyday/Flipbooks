@@ -11,7 +11,7 @@
  * next part. Parts that are out play;
  * a part still to come shows when it arrives ("Wed 7 PM"). Other dramas with
  * parts out are listed under "More reels"; when they would take a second line, only the two
- * newest show (the one Now Showing kept among them; one, or none, on a narrow screen), with a "Reels archive" pill to the shelf
+ * newest show (the one Now Showing kept among them; the newest alone on a narrow screen), with a "More reels →" pill to the shelf
  * page (`shelf-page`, default apps/pages/daily-grace-reels.html). The card stays hidden until a part
  * is out, so it never shows empty.
  *
@@ -889,8 +889,8 @@ export class DailyGraceReels extends HTMLElement {
 
     /**
      * "More reels": every other drama when they fit on one line; when they would wrap, the two
-     * newest (the one Now Showing kept among them) and a pill to the shelf page, or fewer if even
-     * that would wrap.
+     * newest (the one Now Showing kept among them) and a pill to the shelf page; if even that
+     * would wrap, the newest alone and the pill. At least one drama always shows.
      */
     #fillMore() {
         const more = this.#root.querySelector(".more");
@@ -905,23 +905,17 @@ export class DailyGraceReels extends HTMLElement {
         if (others.length <= 2 || !wraps(more)) {
             return;
         }
-        // Two dramas and the archive pill; on a narrow screen one, or the pill alone, so it stays one line.
+        // Two dramas and the archive pill; on a narrow screen the newest alone, which may still wrap.
         const newest = others[others.length - 1];
         const showing = others.find((item) => item.id === this.#current);
-        const archive = `<a class="other archive" href="${escapeHtml(this.#shelfUrl().href)}">Reels archive&nbsp;<span aria-hidden="true">→</span></a>`;
-        for (const count of [2, 1, 0]) {
-            let picks = others.slice(others.length - count);
-            if (count === 2 && showing && !picks.includes(showing)) {
-                picks = others.filter((item) => item === showing || item === newest);
-            } else if (count === 1 && showing) {
-                picks = [showing];
-            } else if (count === 0) {
-                picks = [];
-            }
-            more.innerHTML = label + picks.map(pill).join("") + archive;
-            if (!wraps(more)) {
-                return;
-            }
+        const archive = `<a class="other archive" href="${escapeHtml(this.#shelfUrl().href)}">More reels&nbsp;<span aria-hidden="true">→</span></a>`;
+        let picks = others.slice(-2);
+        if (showing && !picks.includes(showing)) {
+            picks = others.filter((item) => item === showing || item === newest);
+        }
+        more.innerHTML = label + picks.map(pill).join("") + archive;
+        if (wraps(more)) {
+            more.innerHTML = label + pill(newest) + archive;
         }
     }
 

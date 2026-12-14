@@ -131,6 +131,9 @@ const STYLES = /* css */ `
     text-decoration-color: rgba(0,27,52,.35);
   }
   .footer-link:hover { text-decoration-color: currentColor; }
+  /* The words and the arrow in one piece, so one unbroken underline runs
+     under both (as two flex items, each had its own, with a gap between). */
+  .footer-link-text { white-space: nowrap; }
   /* "Support Daily Grace" is a button that reads as the link above it. */
   button.footer-link {
     /* On a line of its own, under the closing words, at any width. */
@@ -255,12 +258,10 @@ const TEMPLATE = /* html */ `
                 for every day.
             </p>
             <button class="footer-link footer-support" type="button" aria-haspopup="dialog" hidden
-                >Support Daily Grace
-                <span aria-hidden="true">→</span></button
+                ><span class="footer-link-text">Support Daily Grace&nbsp;<span aria-hidden="true">→</span></span></button
             >
             <a class="footer-link footer-thanks" href="${THANKS_URL}" hidden
-                >Thank you to our supporters
-                <span aria-hidden="true">→</span></a
+                ><span class="footer-link-text">Thank you to our supporters&nbsp;<span aria-hidden="true">→</span></span></a
             >
         </div>
         <figure class="footer-qr">

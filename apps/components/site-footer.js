@@ -3,7 +3,9 @@
  *
  * The DG emblem beside the closing words (it moved here from the top of the
  * page, where the reader's avatar now shows), the way to Support Daily
- * Grace, and the QR code on a
+ * Grace, then "Thank you to our supporters" (shown only while
+ * assets/thanks.json has a gift from the past month, read by
+ * assets/scripts/thanks.js), and the QR code on a
  * white tile that keeps it scannable over the photo; a tap on the code opens
  * the sponsorship splash. Under them, the brand and tagline, and a link to
  * Our mission with small black Facebook, YouTube and TikTok icons under it (they open
@@ -29,6 +31,7 @@
  */
 
 import { registerFonts } from "../../assets/scripts/fonts.js";
+import { loadRecentDonors } from "../../assets/scripts/thanks.js?v=20261214-1";
 
 const asset = (path) => new URL(path, import.meta.url).href;
 
@@ -37,6 +40,7 @@ const PHOTO_URL = asset("../../assets/images/hero-1440.webp");
 const QR_URL = asset("../../assets/images/qr.png");
 const EMBLEM_URL = asset("../../assets/images/dg-icon-gold-256.webp");
 const MISSION_URL = asset("../pages/mission-statement.html");
+const THANKS_URL = asset("../pages/thank-you.html");
 const FACEBOOK_URL = "https://www.facebook.com/dailygrace.everyday/";
 const YOUTUBE_URL = "https://www.youtube.com/@dailygrace.everyday";
 const TIKTOK_URL = "https://www.tiktok.com/@faithgrace0811";
@@ -139,6 +143,12 @@ const STYLES = /* css */ `
     cursor: pointer;
   }
   button.footer-link[hidden] { display: none; }
+  /* "Thank you to our supporters", on its own line under Support. */
+  a.footer-thanks { display: flex; width: fit-content; }
+  /* Support and Thank you read as one pair: still easy to tap (32px), with
+     less space between them than two full 44px rows. */
+  button.footer-support, a.footer-thanks { min-height: 32px; }
+  a.footer-thanks[hidden] { display: none; }
   button.footer-link:focus-visible {
     outline: 2px solid var(--navy);
     outline-offset: 4px;
@@ -248,6 +258,10 @@ const TEMPLATE = /* html */ `
                 >Support Daily Grace
                 <span aria-hidden="true">→</span></button
             >
+            <a class="footer-link footer-thanks" href="${THANKS_URL}" hidden
+                >Thank you to our supporters
+                <span aria-hidden="true">→</span></a
+            >
         </div>
         <figure class="footer-qr">
             <button
@@ -301,6 +315,8 @@ const TEMPLATE = /* html */ `
 </footer>`;
 
 export class SiteFooter extends HTMLElement {
+    #thanksChecked = false;
+
     constructor() {
         super();
         const root = this.attachShadow({ mode: "open" });
@@ -327,6 +343,17 @@ export class SiteFooter extends HTMLElement {
                     ?.open?.();
             });
         }
+        this.#showThanks();
+    }
+
+    /** The thank-you link, once there is someone from the past month to thank. */
+    async #showThanks() {
+        if (this.#thanksChecked) {
+            return;
+        }
+        this.#thanksChecked = true;
+        const names = await loadRecentDonors();
+        this.shadowRoot.querySelector(".footer-thanks").hidden = names.length === 0;
     }
 }
 

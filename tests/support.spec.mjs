@@ -39,6 +39,7 @@ test("the footer's link opens it, with both ways to give", async ({ page }) => {
         /assets\/images\/ecv-gcash-qr\.png$/,
     );
     await expect(dialog(page)).toContainText("There is no set amount");
+    await expect(dialog(page).locator(".give-note")).toContainText("please write Daily Grace in the message or note");
     await expect(dialog(page).locator("cite")).toHaveText("2 Corinthians 9:7 (KJV)");
 
     await dialog(page).getByRole("button", { name: "Close" }).click();

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover"
+        />
+        <!-- Names of real people: kept out of search results. -->
+        <meta name="robots" content="noindex" />
+        <meta
+            name="description"
+            content="Thank you to everyone who helps keep Daily Grace free."
+        />
+        <meta name="theme-color" content="#001b34" />
+
+        <title>Daily Grace — Thank You</title>
+        <link rel="icon" type="image/x-icon" href="../../favicon.ico" />
+        <link
+            rel="apple-touch-icon"
+            href="../../assets/images/apple-touch-icon.png"
+        />
+        <link
+            rel="preload"
+            href="../../assets/fonts/GermaniaOne-Regular.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="../../assets/fonts/Strait-Regular.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="stylesheet"
+            href="../../assets/styles/study-page.css?v=20261016-6"
+        />
+        <link
+            rel="stylesheet"
+            href="../../assets/styles/thank-you-page.css?v=20261214-1"
+        />
+    </head>
+    <body>
+        <div class="topbar">
+            <a class="brand" href="thank-you.html" aria-label="Thank You">
+                <img
+                    class="brand-logo"
+                    src="../../assets/images/daily-grace-white-480.webp"
+                    alt="Daily Grace"
+                    width="480"
+                    height="160"
+                />
+                <span class="brand-pill">Thank You</span>
+            </a>
+            <a
+                class="home"
+                href="../../index.html"
+                aria-label="Home"
+                title="Home"
+            >
+                <svg
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="m3 10 9-7 9 7"></path>
+                    <path d="M5 9v12h14V9M9 21v-8h6v8"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Shown once assets/thanks.json has names from the past month
+             (scripts/thank-you.js); with none, the reader is sent home. -->
+        <main class="thanks" hidden>
+            <article class="thanks-card" aria-labelledby="thanks-title">
+                <header class="thanks-header">
+                    <img
+                        src="../../assets/images/daily-grace-banner-02.webp"
+                        alt="Daily Grace"
+                        width="1200"
+                        height="400"
+                    />
+                    <p class="eyebrow">With grateful hearts</p>
+                    <h1 id="thanks-title">Thank You</h1>
+                </header>
+                <div class="thanks-body">
+                    <p class="lead">
+                        Daily Grace stays free for everyone because of people
+                        like these. Their gifts this past month help bring a
+                        new verse, reflection, poster, comic, narration and
+                        prayer to every reader, every day.
+                    </p>
+
+                    <h2 id="names-title">Our supporters this month</h2>
+                    <ul class="names" aria-labelledby="names-title"></ul>
+                    <p class="names-note">
+                        And to everyone who gave quietly, shared Daily Grace
+                        with a friend or kept it in prayer: thank you. You are
+                        part of Daily Grace too.
+                    </p>
+
+                    <section class="prayer" aria-labelledby="prayer-title">
+                        <h2 id="prayer-title">A prayer of thanks</h2>
+                        <p>
+                            Heavenly Father, thank You for each one named here,
+                            and for every gift given with a willing heart. You
+                            see what is done in secret; bless them with Your
+                            peace. Fill their homes with Your grace, meet every
+                            need they carry, and let the good they have sown
+                            come back to them many times over. May every reader
+                            they helped to reach find You in Your Word. Keep
+                            them close to You today and always. Amen.
+                        </p>
+                    </section>
+
+                    <a class="thanks-support" href="support.html">
+                        Would you like to help too? Support Daily
+                        Grace&nbsp;<span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+        </main>
+
+        <footer class="page-footer" hidden>
+            Names are shown for one month after a gift, as each giver agreed.
+        </footer>
+
+        <script type="module" src="scripts/thank-you.js?v=20261214-1"></script>
+    </body>
+</html>

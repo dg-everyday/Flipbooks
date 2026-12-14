@@ -182,6 +182,16 @@ const STYLES = /* css */ `
   .way-name { font-weight: 700; color: #001b34; }
   .way-detail { font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; }
   .way-note { color: #5b6878; font-size: .95rem; }
+  /* Under the ways to give: write "Daily Grace" in the gift's message. */
+  .give-note {
+    padding: 12px 16px;
+    border: 1px dashed rgb(198 146 46 / 70%);
+    border-radius: 12px;
+    background: #fdf3dc;
+    font-size: 1rem;
+  }
+  .give-note strong { color: #001b34; }
+  .give-note q { font-weight: 700; color: #001b34; quotes: "“" "”"; }
   /* The QR code keeps its white quiet zone, so any scanner reads it. */
   .qr {
     justify-self: center;
@@ -255,6 +265,11 @@ const template = (page) => /* html */ `
         <span class="way-note">Scan it with the GCash app to donate.</span>
       </div>
     </div>
+    <p class="give-note">
+      <strong>A small request:</strong> when you send your gift, please write
+      <q>Daily Grace</q> in the message or note. That way I know it is for
+      Daily Grace and can thank you personally.
+    </p>
 
     <h3>Other ways to help</h3>
     <ul class="other">

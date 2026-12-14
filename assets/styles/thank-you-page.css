@@ -1,0 +1,134 @@
+/* thank-you.html: the supporters of the past month on the same card as
+   "Help keep Daily Grace free" (support-dialog.js): a burnished-gold header
+   with the navy logo, cream paper below. On top of study-page.css. */
+
+.thanks {
+    padding: 20px 12px 8px;
+}
+.thanks-card {
+    width: min(560px, 100%);
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 18px;
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 0 10px 30px rgb(16 37 59 / 14%);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    animation: thanks-in 0.28s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+@keyframes thanks-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+    }
+}
+
+.thanks-header {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 26px 24px 18px;
+    text-align: center;
+    background: linear-gradient(
+        90deg,
+        #e1aa37 0%,
+        #dda742 20%,
+        #fed86e 35%,
+        #fdecae 50%,
+        #f9d06e 65%,
+        #f3c364 80%,
+        #c5861d 100%
+    );
+    border-bottom: 2px solid #b07a1c;
+}
+.thanks-header img {
+    width: min(230px, 70%);
+    height: auto;
+}
+.thanks-header .eyebrow {
+    margin: 0;
+    color: #4a3006;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.thanks-header h1 {
+    color: var(--navy);
+    font-size: clamp(2rem, 1.6rem + 2vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.thanks-body {
+    display: grid;
+    gap: 14px;
+    padding: 20px 24px 26px;
+}
+.thanks-body p {
+    margin: 0;
+}
+.thanks-body .lead {
+    font-size: 1.15rem;
+}
+.thanks-body h2 {
+    margin-top: 8px;
+    color: var(--navy);
+    font-size: 1.35rem;
+}
+
+/* The names: gold-edged pills that wrap, newest first. */
+.names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.names li {
+    padding: 8px 16px;
+    border: 1px solid rgb(198 146 46 / 45%);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgb(16 37 59 / 6%);
+}
+.names-note {
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+/* The prayer at the bottom, on the warm panel of the support card's verse. */
+.prayer {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 16px 18px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    background: #f3ead7;
+}
+.prayer h2 {
+    margin: 0;
+}
+
+.thanks-support {
+    justify-self: start;
+    margin-top: 4px;
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgb(0 27 52 / 35%);
+    text-underline-offset: 4px;
+}
+.thanks-support:hover {
+    text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .thanks-card {
+        animation: none;
+    }
+}

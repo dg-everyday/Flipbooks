@@ -98,6 +98,23 @@ test.describe("the page", () => {
         expect(text).not.toMatch(/₱\s?\d|\$\s?\d|PHP\s?\d/);
     });
 
+    test("its red share button copies the page's link where there is no share sheet", async ({ page }) => {
+        await serveThanks(page, RECENT);
+        await page.addInitScript(() => {
+            delete Navigator.prototype.share;
+            window.__copied = null;
+            Object.defineProperty(navigator, "clipboard", {
+                value: { writeText: async (text) => { window.__copied = text; } },
+            });
+        });
+        await page.goto("/apps/pages/thank-you.html");
+        const button = page.getByRole("button", { name: "Share this page" });
+        await expect(button).toBeVisible();
+        await button.click();
+        await expect.poll(() => page.evaluate(() => window.__copied)).toBe("https://dailygrace.faith/apps/pages/thank-you.html");
+        await expect(page.locator(".share-note")).toHaveText("Link copied");
+    });
+
     test("a scroll that starts on the card moves the page", async ({ page, browserName, isMobile }) => {
         test.skip(browserName === "webkit" && isMobile, "no mouse wheel in mobile WebKit");
         // Enough names that the page is taller than any test screen.

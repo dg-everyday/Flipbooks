@@ -866,7 +866,7 @@ test("More reels lists every other drama when they fit on one line", async ({ pa
     expect(row.oneLine).toBe(true);
 });
 
-test("More reels that would wrap shows the newest, Now Showing kept, and a More reels → pill; never fewer than one", async ({ page }) => {
+test("More reels that would wrap shows the newest, Now Showing kept, and a More… pill; never fewer than one", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await page.setViewportSize({ width: 1400, height: 900 });
     await setUp(page, { data: MANY });
@@ -877,7 +877,13 @@ test("More reels that would wrap shows the newest, Now Showing kept, and a More 
     const seen = new Set();
     for (const width of [900, 760, 640, 560, 480, 420, 360, 320]) {
         await page.setViewportSize({ width, height: 900 });
-        await expect.poll(async () => (await moreRow(page)).pills.length, { message: `pills at ${width}px` }).toBeGreaterThan(0);
+        // Settled once refitted: on one line, or down to the newest alone.
+        await expect
+            .poll(async () => {
+                const row = await moreRow(page);
+                return row.oneLine || row.pills.length === 1;
+            }, { message: `refitted at ${width}px` })
+            .toBe(true);
         const row = await moreRow(page);
         seen.add(row.pills.length);
         if (row.pills.length === 4) {
@@ -886,7 +892,7 @@ test("More reels that would wrap shows the newest, Now Showing kept, and a More 
             continue;
         }
         expect(row.archive, `archive pill at ${width}px`).toMatch(/\/apps\/pages\/daily-grace-reels\.html$/);
-        expect(row.archiveText).toBe("More reels →");
+        expect(row.archiveText).toBe("More…");
         if (row.pills.length === 2) {
             expect(row.oneLine, `two on one line at ${width}px`).toBe(true);
             expect(row.pills).toEqual(["The Second Reel", "The Fourth Reel"]);

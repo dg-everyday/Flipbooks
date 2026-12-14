@@ -46,7 +46,7 @@ and offer to build an edit list for it first.
      Scripture wording; a gloss such as `· Victuals are food.` after a reference may stay.
 
 3. **One lens, where it fits.** Lenses are machines, so match them to the story's world:
-   - Modern stories (House of Bondage and the like): any of `cctv`, `bodycam`, `drone`,
+   - Modern stories (Escaping Valthoria and the like): any of `cctv`, `bodycam`, `drone`,
      `livestream`, `phone`, where the scene is plausibly seen through that device.
    - Bible-era stories: only `drone`, on a high, wide shot (a column, a camp, a valley).
      Tell the user the others were left out because they would be anachronistic.
@@ -68,8 +68,8 @@ and offer to build an edit list for it first.
      database, never typed. An unknown reference stops the render.
    - The card freezes the previous shot's last frame. `verse_y` 0.62 keeps a face's eyes
      clear; 0.40 (the default) for a landscape. Do not go below 0.62 (app buttons).
-   - It adds about words/3 + 2.5 seconds (8–22 s). Say how long the episode becomes; House of
-     Bondage episodes must stay within 3:00.
+   - It adds about words/3 + 2.5 seconds (8–22 s). Say how long the episode becomes; Escaping
+     Valthoria episodes must stay within 3:00.
 
 6. **Time the words.** From the repo root:
    `PYTHONIOENCODING=utf-8 python -u tools/microdramas/time_words.py microdramas/<drama>/render/epN-glass.json`

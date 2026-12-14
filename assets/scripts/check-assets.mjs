@@ -36,6 +36,7 @@ const SOURCES = [
     "apps/pages/commandments-of-god.html",
     "apps/pages/following-gods-blueprint.html",
     "apps/pages/mission-statement.html",
+    "apps/pages/support.html",
     "apps/pages/did-you-know.html",
     "apps/pages/bible-sayings.html",
     "apps/pages/stickers.html",

@@ -60,7 +60,7 @@ Captions
                by time_words.py (Whisper); failing that, the words are spread evenly over the
                narration. "cap_light": false shows them all at once.
 
-Lenses (House of Bondage: "the House is seen through its own machines")
+Lenses (Escaping Valthoria: "the House is seen through its own machines")
   "lens": {"type": ...} on a shot changes how the picture is seen and adds that machine's readouts.
   Lens text is small mono type, kept inside the safe zones; captions sit on top of it.
     cctv       cold, drained, scan lines, the picture stutters at "fps" (12). "cam": "CAM 07",

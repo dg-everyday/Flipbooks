@@ -62,3 +62,45 @@ test("shows the GCash QR code, loaded and whole, with no number to copy", async 
     await expect(dialog(page).locator("button.copy")).toHaveCount(0);
     await expect(dialog(page)).not.toContainText("0998");
 });
+
+test("its share button copies the standalone page's link where there is no share sheet", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+    await page.evaluate(() => {
+        delete Navigator.prototype.share;
+        window.__copied = null;
+        navigator.clipboard.writeText = async (text) => {
+            window.__copied = text;
+        };
+    });
+    await page.locator("support-dialog").evaluate((el) => el.open());
+    await dialog(page).getByRole("button", { name: "Share this page" }).click();
+    await expect.poll(() => page.evaluate(() => window.__copied)).toBe("https://dailygrace.faith/apps/pages/support.html");
+    await expect(dialog(page).locator(".share-note")).toHaveText("Link copied");
+});
+
+test.describe("the standalone page", () => {
+    const card = (page) => page.locator("support-dialog[page] article");
+
+    test.beforeEach(async ({ page }) => {
+        await page.goto("/apps/pages/support.html");
+    });
+
+    test("shows the same card, in the page, with a share button and no close button", async ({ page }) => {
+        await expect(card(page)).toBeVisible();
+        await expect(card(page).getByRole("heading", { level: 1 })).toHaveText("Help keep Daily Grace free");
+        await expect(card(page).getByRole("link", { name: "Give with PayPal" })).toHaveAttribute(
+            "href",
+            "https://www.paypal.com/paypalme/edwinvillapando",
+        );
+        await expect(card(page).getByRole("img", { name: "GCash QR code for giving to Daily Grace" })).toBeAttached();
+        await expect(card(page).getByRole("button", { name: "Share this page" })).toBeVisible();
+        await expect(card(page).getByRole("button", { name: "Close" })).toHaveCount(0);
+        await expect(page.locator("support-dialog dialog")).toHaveCount(0);
+        const text = await card(page).textContent();
+        expect(text).not.toMatch(/₱\s?\d|\$\s?\d|PHP\s?\d/);
+    });
+
+    test("marks a visit from a shared link, so the home page asks nothing first", async ({ page }) => {
+        expect(await page.evaluate(() => sessionStorage.getItem("dailygrace:shared-visit"))).toBe("1");
+    });
+});

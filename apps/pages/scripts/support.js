@@ -7,7 +7,7 @@
  * the Bible trivia or the avatar picker (assets/scripts/shared-visit.js), as
  * with the other shared pages. A visit from within Daily Grace is not marked.
  */
-import "../../components/support-dialog.js?v=20261214-4";
+import "../../components/support-dialog.js?v=20261214-5";
 import { markSharedVisit } from "../../../assets/scripts/shared-visit.js";
 
 function cameFromDailyGrace() {

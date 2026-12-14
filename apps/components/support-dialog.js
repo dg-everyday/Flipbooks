@@ -279,7 +279,9 @@ const template = (page) => /* html */ `
     <p class="give-note">
       <strong>A small request:</strong> when you send your gift, please write
       <q>Daily Grace</q> in the message or note. That way I know it is for
-      Daily Grace and can thank you personally.
+      Daily Grace and can thank you personally. If you would like to be
+      thanked on our Thank You page, add the name or alias you would like
+      shown there.
     </p>
 
     <h3>Other ways to help</h3>

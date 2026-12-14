@@ -11,7 +11,7 @@
  * next part. Parts that are out play;
  * a part still to come shows when it arrives ("Wed 7 PM"). Other dramas with
  * parts out are listed under "More reels"; when they would take a second line, only the two
- * newest show (the one Now Showing kept among them; the newest alone on a narrow screen), with a "More reels →" pill to the shelf
+ * newest show (the one Now Showing kept among them; the newest alone on a narrow screen), with a "More…" pill to the shelf
  * page (`shelf-page`, default apps/pages/daily-grace-reels.html). The card stays hidden until a part
  * is out, so it never shows empty.
  *
@@ -908,7 +908,7 @@ export class DailyGraceReels extends HTMLElement {
         // Two dramas and the archive pill; on a narrow screen the newest alone, which may still wrap.
         const newest = others[others.length - 1];
         const showing = others.find((item) => item.id === this.#current);
-        const archive = `<a class="other archive" href="${escapeHtml(this.#shelfUrl().href)}">More reels&nbsp;<span aria-hidden="true">→</span></a>`;
+        const archive = `<a class="other archive" href="${escapeHtml(this.#shelfUrl().href)}" aria-label="All Daily Grace Reels">More…</a>`;
         let picks = others.slice(-2);
         if (showing && !picks.includes(showing)) {
             picks = others.filter((item) => item === showing || item === newest);

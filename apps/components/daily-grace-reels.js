@@ -10,7 +10,9 @@
  * the arrow keys; no scrollbar and no buttons), moved along to the reader's
  * next part. Parts that are out play;
  * a part still to come shows when it arrives ("Wed 7 PM"). Other dramas with
- * parts out are listed under "More reels". The card stays hidden until a part
+ * parts out are listed under "More reels"; when they would take a second line, only the two
+ * newest show (the one Now Showing kept among them; one, or none, on a narrow screen), with a "Reels archive" pill to the shelf
+ * page (`shelf-page`, default apps/pages/daily-grace-reels.html). The card stays hidden until a part
  * is out, so it never shows empty.
  *
  * Tapping the cover or a chip opens the player: a full-screen sheet with the
@@ -298,6 +300,8 @@ const STYLES = /* css */ `
     background: transparent;
     cursor: pointer;
   }
+  a.other { display: inline-flex; align-items: center; color: inherit; font-weight: 600; text-decoration: none; }
+  a.other:hover { background: rgb(255 255 255 / 10%); }
 
   /* The player: a full-screen sheet over the page. */
   /* Sized to the window (100%, not 100vw, which counts the page's scrollbar and overflows). */
@@ -537,6 +541,16 @@ export function isOut(episode, now, preview = false) {
     return episode.releaseAt <= now;
 }
 
+/** Whether a wrapping row has gone onto a second line (never while it has no width, unshown). */
+function wraps(row) {
+    const items = [...row.children];
+    if (row.offsetWidth === 0 || items.length < 2) {
+        return false;
+    }
+    const firstBottom = items[0].getBoundingClientRect().bottom;
+    return items.some((item) => item.getBoundingClientRect().top >= firstBottom);
+}
+
 function readWatched() {
     try {
         const saved = JSON.parse(localStorage.getItem(WATCHED_KEY));
@@ -581,6 +595,9 @@ export class DailyGraceReels extends HTMLElement {
     #requested = null;
     // The page's own overflow style while the player holds it still (null when it doesn't).
     #pageOverflow = null;
+    // The dramas listed under "More reels", and the row's width when they were last fitted to it.
+    #others = [];
+    #moreWidth = 0;
 
     constructor() {
         super();
@@ -646,7 +663,16 @@ export class DailyGraceReels extends HTMLElement {
             }
         });
         this.#setUpRail(parts);
-        this.#root.querySelector(".more").addEventListener("click", (event) => {
+        const more = this.#root.querySelector(".more");
+        // A new width (a turned phone, a resized window) fits "More reels" to it again.
+        new ResizeObserver(([entry]) => {
+            const width = Math.round(entry.contentRect.width);
+            if (width !== this.#moreWidth) {
+                this.#moreWidth = width;
+                this.#fillMore();
+            }
+        }).observe(more);
+        more.addEventListener("click", (event) => {
             const other = event.target.closest(".other");
             if (other) {
                 this.#dramaId = other.dataset.drama;
@@ -854,16 +880,58 @@ export class DailyGraceReels extends HTMLElement {
         );
         this.#bringIntoView(root.querySelector(".part.next"));
 
-        const more = root.querySelector(".more");
-        const others = live.filter((item) => item.id !== drama.id);
-        more.hidden = others.length === 0;
-        more.innerHTML =
-            (others.length ? `<span>More reels:</span>` : "") +
-            others
-                .map((item) => `<button class="other" type="button" data-drama="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`)
-                .join("");
+        this.#others = live.filter((item) => item.id !== drama.id);
+        root.querySelector(".more").hidden = this.#others.length === 0;
+        this.#fillMore();
 
         this.#openRequested(drama, out);
+    }
+
+    /**
+     * "More reels": every other drama when they fit on one line; when they would wrap, the two
+     * newest (the one Now Showing kept among them) and a pill to the shelf page, or fewer if even
+     * that would wrap.
+     */
+    #fillMore() {
+        const more = this.#root.querySelector(".more");
+        const others = this.#others;
+        if (others.length === 0) {
+            more.innerHTML = "";
+            return;
+        }
+        const label = `<span>More reels:</span>`;
+        const pill = (item) => `<button class="other" type="button" data-drama="${escapeHtml(item.id)}">${escapeHtml(item.title)}</button>`;
+        more.innerHTML = label + others.map(pill).join("");
+        if (others.length <= 2 || !wraps(more)) {
+            return;
+        }
+        // Two dramas and the archive pill; on a narrow screen one, or the pill alone, so it stays one line.
+        const newest = others[others.length - 1];
+        const showing = others.find((item) => item.id === this.#current);
+        const archive = `<a class="other archive" href="${escapeHtml(this.#shelfUrl().href)}">Reels archive&nbsp;<span aria-hidden="true">→</span></a>`;
+        for (const count of [2, 1, 0]) {
+            let picks = others.slice(others.length - count);
+            if (count === 2 && showing && !picks.includes(showing)) {
+                picks = others.filter((item) => item === showing || item === newest);
+            } else if (count === 1 && showing) {
+                picks = [showing];
+            } else if (count === 0) {
+                picks = [];
+            }
+            more.innerHTML = label + picks.map(pill).join("") + archive;
+            if (!wraps(more)) {
+                return;
+            }
+        }
+    }
+
+    /** The shelf page's address: every drama, each as a card. */
+    #shelfUrl() {
+        const page = new URL(this.getAttribute("shelf-page") || "apps/pages/daily-grace-reels.html", document.baseURI);
+        if (this.#preview) {
+            page.searchParams.set("reels-preview", "");
+        }
+        return page;
     }
 
     /** The thumbnails of a drama's parts, for its strip. */

@@ -78,6 +78,16 @@ if ($DryRun) {
 
 if ($changes.Count -gt 0) {
     git add -A
+    # Never publish a secret: stop if a staged file looks like a token, key or password file.
+    $secret = '(^|/)(\.env(\..*)?|.*token.*|.*secret.*|.*password.*|credentials.*|.*\.(pem|key|pfx|p12))$'
+    $risky = @(git diff --cached --name-only | Where-Object { $_ -match $secret })
+    if ($risky.Count -gt 0) {
+        git reset --quiet
+        Write-Host 'ERROR: these files look like secrets, so nothing was committed:' -ForegroundColor Red
+        $risky | ForEach-Object { Write-Host "  $_" -ForegroundColor Red }
+        Write-Host 'Add them to .gitignore (or rename them if they are not secret) and run again.' -ForegroundColor Red
+        exit 1
+    }
     git commit -m $Message
 }
 git push origin $Branch

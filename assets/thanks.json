@@ -1,16 +1,8 @@
 {
     "_note": "Supporters thanked on apps/pages/thank-you.html. Add one entry per gift: the name as the giver agreed to be shown, and the date given (YYYY-MM-DD). A name shows for one month after its date; with none inside the month, the page and its footer link are hidden. Never add amounts.",
-    "donors": [
-        { "name": "Maria S.", "date": "2026-12-01" },
-        { "name": "Joshua R.", "date": "2026-12-02" },
-        { "name": "Grace L.", "date": "2026-12-03" },
-        { "name": "Daniel M.", "date": "2026-12-04" },
-        { "name": "Ruth A.", "date": "2026-12-05" },
-        { "name": "Samuel T.", "date": "2026-12-07" },
-        { "name": "Esther C.", "date": "2026-12-08" },
-        { "name": "Paolo D.", "date": "2026-12-09" },
-        { "name": "Hannah B.", "date": "2026-12-10" },
-        { "name": "Miguel F.", "date": "2026-12-12" },
-        { "name": "Lydia G.", "date": "2026-12-13" }
-    ]
+    "donors": [],
+    "_example": {
+        "name": "Maria S.",
+        "date": "2026-12-01"
+    }
 }

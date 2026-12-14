@@ -138,6 +138,12 @@ their bookmarks with the homepage's cards.
 - **`apps/pages/support.html`** — "Help keep Daily Grace free" on its own
   page (`<support-dialog page>`), the link the support card's share button
   sends.
+- **`apps/pages/thank-you.html`** — Thank You: the supporters whose gift is
+  inside the past month, from `assets/thanks.json` (`{ name, date }`, date as
+  YYYY-MM-DD; read by `assets/scripts/thanks.js`), with a prayer of thanks at
+  the bottom. Linked from the footer under Support Daily Grace. With no one
+  inside the month, the footer link is hidden and the page sends the reader
+  home. Not indexed by search engines (it names real people).
 - **`apps/pages/daily-grace-kids.html`** — the Daily Grace Kids hub: the
   `<kids-card>` into the kids app, then two shelves of stories,
   `<young-kids-stories>` ("Kids Stories for Rugrats", a notebook that turns

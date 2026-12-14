@@ -1,0 +1,8 @@
+{
+    "_note": "Supporters thanked on apps/pages/thank-you.html. Add one entry per gift: the name as the giver agreed to be shown, and the date given (YYYY-MM-DD). A name shows for one month after its date; with none inside the month, the page and its footer link are hidden. Never add amounts.",
+    "donors": [],
+    "_example": {
+        "name": "Maria S.",
+        "date": "2026-12-01"
+    }
+}

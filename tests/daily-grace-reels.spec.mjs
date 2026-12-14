@@ -848,6 +848,7 @@ async function moreRow(page) {
         return {
             pills: [...row.querySelectorAll("button.other")].map((item) => item.textContent),
             archive: row.querySelector("a.other")?.getAttribute("href") ?? null,
+            archiveText: row.querySelector("a.other")?.textContent.replace(/\s+/g, " ").trim() ?? null,
             oneLine: Math.max(...tops) - Math.min(...tops) < 10,
         };
     });
@@ -865,7 +866,7 @@ test("More reels lists every other drama when they fit on one line", async ({ pa
     expect(row.oneLine).toBe(true);
 });
 
-test("More reels that would wrap keeps one line: the newest, Now Showing kept, and a Reels archive pill", async ({ page }) => {
+test("More reels that would wrap shows the newest, Now Showing kept, and a More reels → pill; never fewer than one", async ({ page }) => {
     await page.clock.setFixedTime(new Date("2026-12-15T20:00:00+08:00"));
     await page.setViewportSize({ width: 1400, height: 900 });
     await setUp(page, { data: MANY });
@@ -873,26 +874,28 @@ test("More reels that would wrap keeps one line: the newest, Now Showing kept, a
     await page.goto(`${PAGE}?reel=d5`);
     await expect(card(page).locator(".title")).toHaveText("The Fifth Reel");
 
-    let sawTwo = false;
+    const seen = new Set();
     for (const width of [900, 760, 640, 560, 480, 420, 360, 320]) {
         await page.setViewportSize({ width, height: 900 });
-        await expect.poll(async () => (await moreRow(page)).oneLine, { message: `one line at ${width}px` }).toBe(true);
+        await expect.poll(async () => (await moreRow(page)).pills.length, { message: `pills at ${width}px` }).toBeGreaterThan(0);
         const row = await moreRow(page);
+        seen.add(row.pills.length);
         if (row.pills.length === 4) {
             expect(row.archive).toBeNull();
+            expect(row.oneLine).toBe(true);
             continue;
         }
         expect(row.archive, `archive pill at ${width}px`).toMatch(/\/apps\/pages\/daily-grace-reels\.html$/);
-        expect(row.pills.length).toBeLessThanOrEqual(2);
+        expect(row.archiveText).toBe("More reels →");
         if (row.pills.length === 2) {
-            sawTwo = true;
+            expect(row.oneLine, `two on one line at ${width}px`).toBe(true);
             expect(row.pills).toEqual(["The Second Reel", "The Fourth Reel"]);
-        }
-        if (row.pills.length === 1) {
-            expect(row.pills).toEqual(["The Second Reel"]);
+        } else {
+            // Even two would wrap: the newest stays.
+            expect(row.pills).toEqual(["The Fourth Reel"]);
         }
     }
-    expect(sawTwo).toBe(true);
+    expect([...seen].sort()).toEqual([1, 2, 4]);
 
     // Back to a wide window: every drama again.
     await page.setViewportSize({ width: 1400, height: 900 });

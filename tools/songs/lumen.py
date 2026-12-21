@@ -52,6 +52,14 @@ THEMES = {
     "dawn": {"cream": (255, 251, 244), "ink": (36, 28, 104), "wait": (36, 28, 104), "wait_a": 1.0, "next": (92, 86, 156),
              "sung": ((0, 104, 204), (0, 158, 148)), "gold": (236, 160, 40), "glow": (255, 214, 130),
              "halo_a": 0.94, "cur_c": 1345, "title_y": 1300},
+    # A Hairline Away: deep wine words turning emerald to blue (a green light: the way opened), set under the toll gate
+    "greenlight": {"cream": (255, 251, 246), "ink": (96, 16, 56), "wait": (96, 16, 56), "wait_a": 1.0, "next": (142, 82, 112),
+                   "sung": ((0, 134, 110), (0, 102, 198)), "gold": (238, 164, 36), "glow": (255, 212, 124),
+                   "halo_a": 0.94, "cur_c": 1240, "title_y": 1230},
+    # Love Kneels Down: deep plum words turning cobalt to violet over a warm terracotta room; set low, under the basin
+    "linen": {"cream": (255, 251, 246), "ink": (64, 18, 72), "wait": (64, 18, 72), "wait_a": 1.0, "next": (130, 90, 140),
+              "sung": ((20, 96, 196), (128, 52, 200)), "gold": (236, 160, 36), "glow": (255, 212, 124),
+              "halo_a": 0.94, "cur_c": 1400, "title_y": 1360, "title_k": 1},
 }
 
 
@@ -439,7 +447,7 @@ class TitleCard:
         self.end, self.theme = end, theme
         words = title.split()
         # "Your Road / Is My Road": the first part upright in ink, the rest in italic light
-        k = max(1, (len(words) + 1) // 2)
+        k = theme.get("title_k") or max(1, (len(words) + 1) // 2)     # how many words on the first row
         if "is" in [w.lower() for w in words[1:]]:
             k = [w.lower() for w in words].index("is", 1)
         size = 176

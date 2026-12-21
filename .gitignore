@@ -26,6 +26,9 @@ tools/bible-walk/narration/**/*.mp4
 # Vertical microdrama series (plans, images, audio, renders); published to YouTube, Facebook and TikTok
 /microdramas/
 
+# Daily Grace Music (lyrics, music, clips, karaoke videos); several files are over GitHub's 100 MB limit
+/songs/
+
 # Secrets: access tokens and keys never go in the repo (tools/commit-n-push.ps1 commits everything else).
 .fb_page_token
 *.token

@@ -47,7 +47,8 @@ Captions
   "cap" is the shot's caption; "quote · reference" puts the reference on a line of its own. It
   appears with the narration, or at "cap_at". By default captions are white type with a dark
   outline. "caption_style": "glass" at the top of the edit list puts them instead on a panel of
-  frosted, tinted LCD glass that blurs the moving picture behind it (Inter and IBM Plex Mono, from
+  clear, lightly tinted LCD glass that shows the moving picture behind it, only slightly softened,
+  with a dark halo behind the letters so they stay readable (Inter and IBM Plex Mono, from
   tools/microdramas/fonts). Glass captions also take, per shot:
     speaker    a name shown in a chip in that speaker's colour ("speakers": {"NADI": [92, 200, 255]}
                at the top sets the colours; others get a fixed colour of their own). A shot that
@@ -104,7 +105,9 @@ OWN_FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 KJV_DB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
                                        "assets", "db", "dailygrace.db"))
 GLASS_X, GLASS_W, GLASS_PAD = 80, 820, 38          # glass captions: left-aligned, clear of the buttons
-GLASS_TINT = {"house": (14, 26, 38, 120), "outside": (22, 22, 22, 110), "tent": (60, 38, 14, 110)}
+GLASS_TINT = {"house": (14, 26, 38, 55), "outside": (22, 22, 22, 50), "tent": (60, 38, 14, 50)}
+GLASS_BLUR, GLASS_DIM = 4, 0.86   # clear glass: the picture shows through, lightly softened;
+                                  # a dark halo behind the letters keeps the type readable
 GLASS_COLOURS = [(92, 200, 255), (232, 196, 120), (255, 128, 150), (120, 230, 170), (190, 160, 255),
                  (255, 170, 90), (150, 220, 255), (240, 230, 140)]
 UPSCALE = 2                    # stills are upscaled once so slow zooms stay sharp
@@ -632,15 +635,25 @@ def glass_layers(w, h, tint, radius=26, accent=None):
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
     pad = 60
     sh = Image.new("L", (w + 2 * pad, h + 2 * pad), 0)
-    ImageDraw.Draw(sh).rounded_rectangle([pad + 6, pad, pad + w + 6, pad + h], radius=radius, fill=120)
+    ImageDraw.Draw(sh).rounded_rectangle([pad + 6, pad, pad + w + 6, pad + h], radius=radius, fill=60)
     sh = sh.filter(ImageFilter.GaussianBlur(26))
     shadow = np.zeros((h + 2 * pad, w + 2 * pad, 4), np.float32)
     shadow[..., 3] = np.asarray(sh).astype(np.float32)
     return rgba(skin), (np.asarray(mask).astype(np.float32) / 255.0)[..., None], shadow, pad
 
 
-def glass_pane(frame, x, y, w, h, skin, sigma, dim):
-    """The picture behind (x, y, w, h), frosted and tinted (a float array of that size)."""
+def with_halo(*imgs, strength=0.62):
+    """Put a soft dark halo, taken from the first image's letters, under every image (PIL RGBA), so
+    type reads on clear glass over a bright picture. One halo for all keeps dim/lit swaps seamless."""
+    halo = imgs[0].getchannel("A").filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(7))
+    halo = halo.point(lambda v: int(v * strength))
+    base = Image.new("RGBA", imgs[0].size, (0, 0, 0, 0))
+    base.putalpha(halo)
+    return [Image.alpha_composite(base, img) for img in imgs]
+
+
+def glass_pane(frame, x, y, w, h, skin, sigma=GLASS_BLUR, dim=GLASS_DIM):
+    """The picture behind (x, y, w, h), lightly softened and tinted (a float array of that size)."""
     pane = cv2.GaussianBlur(frame[y:y + h, x:x + w], (0, 0), sigma) * dim
     sa = skin[..., 3:4] / 255.0
     return pane * (1 - sa) + skin[..., :3] * sa
@@ -707,11 +720,12 @@ class GlassCaption:
             x = GLASS_PAD
             for word in line:
                 wl = ld.textlength(word, font=body)
-                dd.text((x, y), word, font=body, fill=(255, 255, 255, 120))
+                dd.text((x, y), word, font=body, fill=(255, 255, 255, 165))
                 ld.text((x, y), word, font=body, fill=(255, 255, 255, 255))
                 self.boxes.append((int(x) - 2, y, int(x + wl) + 3, y + line_h))
                 x += wl + ld.textlength(" ", font=body)
             y += line_h
+        lit, dim = with_halo(lit, dim)
         self.dim, self.lit, self.colour = rgba(dim), rgba(lit), np.array(colour, np.float32)
 
         self.times = word_times(shot, words)
@@ -743,7 +757,7 @@ class GlassCaption:
         x, y = GLASS_X, self.bottom - self.h + int(round(12 * (1 - a)))
         overlay(frame, self.shadow, x - self.pad, y - self.pad + 18, a)
         region = frame[y:y + self.h, x:x + self.w]
-        pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 13, 0.62)
+        pane = glass_pane(frame, x, y, self.w, self.h, self.skin)
         text = self.text_at(lt)
         ta = text[..., 3:4] / 255.0
         pane = pane * (1 - ta) + text[..., :3] * ta
@@ -770,7 +784,7 @@ class VerseCard:
         mono = font("PlexMono-SemiBold.ttf", 26)
         w, h = GLASS_W, 58 + line_h * len(lines) + 92
         self.w, self.h = w, h
-        self.skin, self.mask, self.shadow, self.pad = glass_layers(w, h, (90, 58, 20, 120), radius=30)
+        self.skin, self.mask, self.shadow, self.pad = glass_layers(w, h, (90, 58, 20, 70), radius=30)
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
         y = 52
@@ -783,7 +797,7 @@ class VerseCard:
         for c in label:
             d.text((cx, y + 24), c, font=mono, fill=(240, 200, 130, 255))
             cx += d.textlength(c, font=mono) + 4
-        self.text = rgba(img)
+        self.text = rgba(with_halo(img)[0])
         centre = int(shot.get("verse_y", 0.40) * H)
         self.top = min(max(centre - h // 2, 250), CAPTION_BOTTOM - h)
         tex = np.asarray(lcd_grid(W, H, 2.2)).astype(np.float32)
@@ -813,7 +827,7 @@ class VerseCard:
             x, y = GLASS_X, self.top + int(round(20 * (1 - a)))
             overlay(frame, self.shadow, x - self.pad, y - self.pad + 18, a)
             region = frame[y:y + self.h, x:x + self.w]
-            pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 17, 0.8)
+            pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 6)
             ta = self.text[..., 3:4] / 255.0
             pane = pane * (1 - ta) + self.text[..., :3] * ta
             m = self.mask * a
@@ -900,7 +914,7 @@ class Card:
         w, h = GLASS_W, 34 + 40 + 56 * len(lines) + extra + 26
         self.w, self.h, self.y, self.kind, self.length = w, h, y, kind, length
         self.skin, self.mask, self.shadow, self.pad = glass_layers(
-            w, h, (40, 8, 10, 140) if kind == "alert" else (14, 22, 32, 130), radius=22, accent=accent)
+            w, h, (40, 8, 10, 85) if kind == "alert" else (14, 22, 32, 65), radius=22, accent=accent)
         img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
         mono = font("PlexMono-SemiBold.ttf", 26)
@@ -915,7 +929,7 @@ class Card:
         if kind == "call":
             for cx, col in ((GLASS_PAD + 40, (235, 70, 70)), (w - GLASS_PAD - 40, (60, 200, 110))):
                 d.ellipse([cx - 36, y0 + 14, cx + 36, y0 + 86], fill=col + (255,))
-        self.text = rgba(img)
+        self.text = rgba(with_halo(img)[0])
         self.wave_y = y0 + 10
         rng = np.random.default_rng(len(title) + len(text))
         self.bars = (0.25 + 0.75 * rng.random(46)) * 40
@@ -928,7 +942,7 @@ class Card:
         x, y = GLASS_X, self.y - int(round(24 * (1 - a)))
         overlay(frame, self.shadow, x - self.pad, y - self.pad + 18, a)
         region = frame[y:y + self.h, x:x + self.w]
-        pane = glass_pane(frame, x, y, self.w, self.h, self.skin, 13, 0.6)
+        pane = glass_pane(frame, x, y, self.w, self.h, self.skin)
         ta = self.text[..., 3:4] / 255.0
         pane = pane * (1 - ta) + self.text[..., :3] * ta
         if self.kind == "voice":                   # the waveform plays through as the note is heard
@@ -982,7 +996,9 @@ class Lens:
     def picture_time(self, lt):
         if self.kind == "cctv":
             fps = self.spec.get("fps", 12)
-            return math.floor(lt * fps) / fps
+            # a shot can start a hair before its first frame (lt slightly negative): rounding that
+            # down would ask a clip for a frame before its first one, so never go below zero
+            return max(math.floor(lt * fps) / fps, 0.0)
         return lt
 
     def grade(self, frame):
